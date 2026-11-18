@@ -180,7 +180,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **توضیح** | `VouchersView`, `VoucherEditView`, `VoucherDetailView`, `DashboardView`, `InventoryView`, `ReportsView` |
 | **معیار** | هر دو ستون مالی در هر جدول یک سبک |
 | **کامیت اجراکننده** | `feat(ui): H7 apply numeric cell style to all money columns` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 #### C2. I6 — paddingهای شبکه ۸px
 
@@ -190,7 +190,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چرا** | یکدستی DESIGN §5 |
 | **معیار** | بازبینی مقادیر `12/6/4` غیرمجاز در Views |
 | **کامیت اجراکننده** | `style(ui): I6 snap layout paddings to 8px grid` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 #### C3. تکمیل Settings (بدون تم تاریک)
 
@@ -200,7 +200,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چرا** | ACCEPTANCE پیشنهادی ۸.۱۰ |
 | **معیار** | تغییر فونت → کل اپ؛ ری‌استارت → ترجیح می‌ماند |
 | **کامیت اجراکننده** | `feat(ui): persist and apply font size and date format settings` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 #### C4. بستن هاردکدهای I1/I3/I8 (در صورت باقی‌ماندن)
 
@@ -209,7 +209,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چه باید شود** | `rg` روی `#FDECEA`، `Foreground="White"`، `FontSize="20/22"` در Views؛ جایگزینی با resource |
 | **چرا** | اثبات «بسته‌شده» پس از P1 |
 | **کامیت** | `fix(ui): close remaining hardcoded colors and font sizes` (فقط اگر چیزی مانده باشد) |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 ---
 
@@ -381,7 +381,7 @@ flowchart TD
 
 - [x] A1–A3 انجام و کامیت‌شده  
 - [x] B1–B4 انجام و کامیت‌شده  
-- [ ] C1–C3 (و C4 در صورت نیاز)  
+- [x] C1–C4 انجام و کامیت‌شده  
 - [ ] D1–D3 (و D4/D5 در صورت نقص)  
 - [ ] E1/E3/E4 در صورت الزام کیفیت  
 - [ ] F1/F2 پس از ثبات  
