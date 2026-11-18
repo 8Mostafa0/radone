@@ -98,7 +98,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **توضیح** | سرصفحه، §۲.۷، §۲.۸، §۵ و §۷ را با واقعیت هم‌تراز کن؛ به جدول §۳ همین سند استناد بده |
 | **معیار** | هیچ «کامل/صفر/۶۹ سبزِ مطلق» بدون تاریخ/لاگ/git نماند |
 | **کامیت اجراکننده** | `docs: correct overstatements in PROJECT-PROGRESS-REPORT` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده — commit بعدی |
 
 #### A2. هم‌ترازی `docs/UI-UX-REMAINING-ACTIONS.md`
 
