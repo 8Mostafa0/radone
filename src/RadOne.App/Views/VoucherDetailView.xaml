@@ -68,7 +68,7 @@
                     <DataGridTextColumn Header="نام حساب" Binding="{Binding AccountName}" Width="*" />
                     <DataGridTextColumn Header="طرف" Binding="{Binding PartyName}" Width="140" />
                     <DataGridTextColumn Header="بدهکار" Binding="{Binding Debit, StringFormat=N0}" Width="120" ElementStyle="{StaticResource DataGrid.NumericCell}" />
-                    <DataGridTextColumn Header="بستانکار" Binding="{Binding Credit, StringFormat=N0}" Width="120" />
+                    <DataGridTextColumn Header="بستانکار" Binding="{Binding Credit, StringFormat=N0}" Width="120" ElementStyle="{StaticResource DataGrid.NumericCell}" />
                     <DataGridTextColumn Header="شرح" Binding="{Binding Description}" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
