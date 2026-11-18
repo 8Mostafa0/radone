@@ -62,6 +62,16 @@
                     <Button x:Name="EndReopenBtn" Content="پایان بازگشایی" Style="{StaticResource Button.Primary}"
                             HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="EndReopen_Click" Visibility="Collapsed" />
 
+                    <!-- P2-4: چک‌لیست زنده ۵ گام بازگشایی -->
+                    <StackPanel x:Name="ReopenChecklist" Visibility="Collapsed" Margin="0,12,0,0">
+                        <TextBlock Text="چک‌لیست بازگشایی" Style="{StaticResource Text.Section}" Margin="0,0,0,8" />
+                        <CheckBox x:Name="Step1" Content="۱) سال فعال موقتاً بسته شد" IsEnabled="False" Margin="0,0,0,4" />
+                        <CheckBox x:Name="Step2" Content="۲) سال قبلی بازگشایی شد" IsEnabled="False" Margin="0,0,0,4" />
+                        <CheckBox x:Name="Step3" Content="۳) اصلاحات انجام شد" IsEnabled="False" Margin="0,0,0,4" />
+                        <CheckBox x:Name="Step4" Content="۴) سال قبلی دوباره بسته شد" IsEnabled="False" Margin="0,0,0,4" />
+                        <CheckBox x:Name="Step5" Content="۵) سال فعلی دوباره فعال شد" IsEnabled="False" Margin="0,0,0,4" />
+                    </StackPanel>
+
                     <Border Background="{StaticResource Brush.ActiveYear}" CornerRadius="8" Padding="12" Margin="0,16,0,0">
                         <TextBlock Text="بازگشایی فقط برای مدیر است و در ۵ گام با تأیید انجام می‌شود. تمام مراحل در تاریخچه ثبت می‌گردد."
                                    Style="{StaticResource Text.Caption}" TextWrapping="Wrap" />
