@@ -36,7 +36,7 @@
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="پیش‌نمایش" Style="{StaticResource Text.Caption}" />
                         <TextBlock x:Name="PreviewText" Text="1405-000001"
-                                   FontSize="22" FontWeight="Bold"
+                                   Style="{StaticResource Text.Section}"
                                    Foreground="{StaticResource Brush.Accent}" Margin="0,4,0,0" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
