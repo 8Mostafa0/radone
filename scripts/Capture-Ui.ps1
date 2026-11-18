@@ -112,27 +112,28 @@ function Capture-Window([IntPtr]$hwnd, [string]$path) {
     if ($hwnd -eq [IntPtr]::Zero) { Log "SKIP (no hwnd): $path"; return }
     [CapWin]::ShowWindow($hwnd, 9) | Out-Null
     [CapWin]::SetForegroundWindow($hwnd) | Out-Null
-    Start-Sleep -Milliseconds 250
+    Start-Sleep -Milliseconds 350
     $r = New-Object CapWin+RECT
     [CapWin]::GetWindowRect($hwnd, [ref]$r) | Out-Null
     $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
     if ($w -le 0 -or $h -le 0) { Log "SKIP (bad rect $w x $h): $path"; return }
 
+    # CopyFromScreen (درست) اول؛ PrintWindow فقط به‌عنوان فالبک (در WPF افقی برمی‌گرداند)
     $bmp = New-Object System.Drawing.Bitmap($w, $h)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
-    $hdc = $g.GetHdc()
-    $ok = [CapWin]::PrintWindow($hwnd, $hdc, 2)
-    $g.ReleaseHdc($hdc)
+    [CapWin]::SetForegroundWindow($hwnd) | Out-Null
+    Start-Sleep -Milliseconds 250
+    try { $g.CopyFromScreen($r.Left, $r.Top, 0, 0, (New-Object System.Drawing.Size($w, $h))) } catch { Log "copyfromscreen failed: $($_.Exception.Message)" }
     $g.Dispose()
     $blank = $true
     try { $blank = Test-Blank $bmp } catch { $blank = $true }
-    if (-not $ok -or $blank) {
+    if ($blank) {
         $bmp.Dispose()
         $bmp = New-Object System.Drawing.Bitmap($w, $h)
         $g = [System.Drawing.Graphics]::FromImage($bmp)
-        [CapWin]::SetForegroundWindow($hwnd) | Out-Null
-        Start-Sleep -Milliseconds 300
-        $g.CopyFromScreen($r.Left, $r.Top, 0, 0, (New-Object System.Drawing.Size($w, $h)))
+        $hdc = $g.GetHdc()
+        [CapWin]::PrintWindow($hwnd, $hdc, 2) | Out-Null
+        $g.ReleaseHdc($hdc)
         $g.Dispose()
     }
     $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
@@ -189,31 +190,39 @@ try {
     if (-not (Invoke-Element $lb)) { throw 'LoginButton not invokable' }
     Log 'login clicked'
 
-    # ۲) ویزارد (در صورت نمایش) یا مستقیم پنجره اصلی
-    $main = $null
-    $deadline = (Get-Date).AddSeconds(30)
-    while ((Get-Date) -lt $deadline -and -not $main) {
-        $wz = Wait-Window $pid2 '*شروع رادوان*' 2
-        if ($wz) {
-            Start-Sleep -Milliseconds 700
-            Capture-Window ([IntPtr]$wz.Current.NativeWindowHandle) (Join-Path $OutDir '02-first-run-wizard.png')
-            # «بعداً» فقط در قدم ۳ است؛ اگر دیده نشد چند بار «بعدی» بزن
-            $skip = Find-Element $wz 'SkipBtn'
-            for ($i = 0; $i -lt 3 -and -not $skip; $i++) {
-                $next = Find-Element $wz 'NextBtn'
-                Invoke-Element $next | Out-Null
-                Start-Sleep -Milliseconds 600
-                $skip = Find-Element $wz 'SkipBtn'
-            }
-            if ($skip) { Invoke-Element $skip | Out-Null; Log 'wizard: بعداً clicked' }
-            else { Log 'wizard: SkipBtn not found' }
-            Start-Sleep -Milliseconds 800
-        }
-        $main = Wait-Window $pid2 '*رادوان — نرم‌افزار حسابداری*' 3
-    }
+    # ۲) ابتدا پنجره اصلی، سپس ویزارد اولین اجرا (کمی بعد از نمایش main می‌آید)
+    $main = Wait-Window $pid2 '*رادوان — نرم‌افزار حسابداری*' 30
     if (-not $main) { throw 'main window not found' }
     Log 'main window ready'
-    Start-Sleep -Milliseconds 1500
+    Start-Sleep -Milliseconds 1000
+
+    $wz = Wait-Window $pid2 '*شروع رادوان*' 8
+    if ($wz) {
+        Start-Sleep -Milliseconds 800
+        Capture-Window ([IntPtr]$wz.Current.NativeWindowHandle) (Join-Path $OutDir '02-first-run-wizard.png')
+        # «بعداً» فقط در قدم ۳؛ اگر دیده نشد چند بار «بعدی»
+        $skip = Find-Element $wz 'SkipBtn'
+        for ($i = 0; $i -lt 3 -and -not $skip; $i++) {
+            $next = Find-Element $wz 'NextBtn'
+            Invoke-Element $next | Out-Null
+            Start-Sleep -Milliseconds 600
+            $skip = Find-Element $wz 'SkipBtn'
+        }
+        if ($skip) { Invoke-Element $skip | Out-Null; Log 'wizard: بعداً clicked' }
+        else { Log 'wizard: SkipBtn not found' }
+        # تا بسته شدن صبر کن
+        $dl2 = (Get-Date).AddSeconds(8)
+        while ((Get-Date) -lt $dl2) {
+            $still = $false
+            foreach ($w in (Get-AppWindows $pid2)) { if ($w.Current.Name -like '*شروع رادوان*') { $still = $true } }
+            if (-not $still) { break }
+            Start-Sleep -Milliseconds 400
+        }
+        Log 'wizard closed'
+        Start-Sleep -Milliseconds 800
+    } else { Log 'wizard not shown' }
+    # اگر بعد از ویزارد ناوبری به‌هم ریخته، دوباره پیشخوان
+    Start-Sleep -Milliseconds 500
 
     # ۳) تک‌تک صفحات ناوبری
     $pages = @(
