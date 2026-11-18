@@ -352,4 +352,11 @@
         </Setter>
     </Style>
 
+
+    <Style x:Key="DataGrid.NumericCell" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Persian}" />
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
 </ResourceDictionary>

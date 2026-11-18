@@ -16,32 +16,28 @@
                 <Border Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <TextBlock Text="جمع بدهکار" Style="{StaticResource Text.Caption}" />
-                        <TextBlock x:Name="KpiDebit" Text="0" Style="{StaticResource Text.Metric}"
-                                   FontSize="22" Margin="0,6,0,0" Foreground="{StaticResource Brush.Danger}" />
+                        <TextBlock x:Name="KpiDebit" Text="0" Style="{StaticResource Text.Metric}" Margin="0,6,0,0" Foreground="{StaticResource Brush.Danger}" />
                         <TextBlock Text="ریال — اسناد قطعی" Style="{StaticResource Text.Caption}" />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <TextBlock Text="جمع بستانکار" Style="{StaticResource Text.Caption}" />
-                        <TextBlock x:Name="KpiCredit" Text="0" Style="{StaticResource Text.Metric}"
-                                   FontSize="22" Margin="0,6,0,0" Foreground="{StaticResource Brush.Success}" />
+                        <TextBlock x:Name="KpiCredit" Text="0" Style="{StaticResource Text.Metric}" Margin="0,6,0,0" Foreground="{StaticResource Brush.Success}" />
                         <TextBlock Text="ریال — اسناد قطعی" Style="{StaticResource Text.Caption}" />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <TextBlock Text="اسناد این ماه" Style="{StaticResource Text.Caption}" />
-                        <TextBlock x:Name="KpiMonth" Text="0" Style="{StaticResource Text.Metric}"
-                                   FontSize="22" Margin="0,6,0,0" />
+                        <TextBlock x:Name="KpiMonth" Text="0" Style="{StaticResource Text.Metric}" Margin="0,6,0,0" />
                         <TextBlock Text="سند قطعی" Style="{StaticResource Text.Caption}" />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="اسناد موقت" Style="{StaticResource Text.Caption}" />
-                        <TextBlock x:Name="KpiDraft" Text="0" Style="{StaticResource Text.Metric}"
-                                   FontSize="22" Margin="0,6,0,0" Foreground="{StaticResource Brush.Warning}" />
+                        <TextBlock x:Name="KpiDraft" Text="0" Style="{StaticResource Text.Metric}" Margin="0,6,0,0" Foreground="{StaticResource Brush.Warning}" />
                         <TextBlock Text="نیازمند بررسی" Style="{StaticResource Text.Caption}" />
                     </StackPanel>
                 </Border>
@@ -52,21 +48,21 @@
                 <Border Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <TextBlock Text="درآمد سال" Style="{StaticResource Text.Caption}" />
-                        <TextBlock x:Name="KpiRevenue" Text="0" FontSize="20" FontWeight="Bold"
+                        <TextBlock x:Name="KpiRevenue" Text="0" FontWeight="Bold" Style="{StaticResource Text.Metric}"
                                    Margin="0,6,0,0" Foreground="{StaticResource Brush.Success}" />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}" Margin="0,0,12,0">
                     <StackPanel>
                         <TextBlock Text="هزینه سال" Style="{StaticResource Text.Caption}" />
-                        <TextBlock x:Name="KpiExpense" Text="0" FontSize="20" FontWeight="Bold"
+                        <TextBlock x:Name="KpiExpense" Text="0" FontWeight="Bold" Style="{StaticResource Text.Metric}"
                                    Margin="0,6,0,0" Foreground="{StaticResource Brush.Danger}" />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="سود/زیان خالص" Style="{StaticResource Text.Caption}" />
-                        <TextBlock x:Name="KpiNet" Text="0" FontSize="20" FontWeight="Bold"
+                        <TextBlock x:Name="KpiNet" Text="0" FontWeight="Bold" Style="{StaticResource Text.Metric}"
                                    Margin="0,6,0,0" />
                     </StackPanel>
                 </Border>
@@ -101,7 +97,7 @@
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <Border Background="#FDECEA" CornerRadius="6" VerticalAlignment="Bottom">
+                            <Border Background="{StaticResource Brush.DangerSoft}" CornerRadius="6" VerticalAlignment="Bottom">
                                 <Border x:Name="BarExpense" Height="10" Background="{StaticResource Brush.Danger}"
                                         VerticalAlignment="Bottom" CornerRadius="6" />
                             </Border>

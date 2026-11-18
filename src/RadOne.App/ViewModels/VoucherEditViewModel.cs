@@ -25,7 +25,7 @@ public partial class VoucherEditViewModel : ObservableObject
     public ObservableCollection<PartyOption> PartyOptions { get; } = new();
 
     [ObservableProperty] private string _title = "ثبت سند جدید";
-    [ObservableProperty] private string _date = "1405/08/12";
+    [ObservableProperty] private string _date = "";
     [ObservableProperty] private string? _description;
     [ObservableProperty] private string _numberPreview = "—";
     [ObservableProperty] private string _stateText = "موقت";
@@ -85,6 +85,9 @@ public partial class VoucherEditViewModel : ObservableObject
             AddRow();
             AddRow();
         }
+
+        if (string.IsNullOrWhiteSpace(Date))
+            Date = PersianFormat.Date(RadOne.Domain.Primitives.SolarDate.Today);
 
         Recalc();
     }

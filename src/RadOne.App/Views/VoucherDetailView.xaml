@@ -47,7 +47,7 @@
                     <TextBlock Text="وضعیت" Style="{StaticResource Text.Caption}" />
                     <Border x:Name="StateBadge" CornerRadius="10" Padding="10,4"
                             HorizontalAlignment="Right" Background="{StaticResource Brush.Accent}">
-                        <TextBlock x:Name="StateText" Text="—" Foreground="White"
+                        <TextBlock x:Name="StateText" Text="—" Foreground="{StaticResource Brush.OnAccent}"
                                    FontSize="12" FontWeight="SemiBold" />
                     </Border>
                 </StackPanel>
@@ -67,7 +67,7 @@
                     <DataGridTextColumn Header="کد حساب" Binding="{Binding AccountCode}" Width="90" />
                     <DataGridTextColumn Header="نام حساب" Binding="{Binding AccountName}" Width="*" />
                     <DataGridTextColumn Header="طرف" Binding="{Binding PartyName}" Width="140" />
-                    <DataGridTextColumn Header="بدهکار" Binding="{Binding Debit, StringFormat=N0}" Width="120" />
+                    <DataGridTextColumn Header="بدهکار" Binding="{Binding Debit, StringFormat=N0}" Width="120" ElementStyle="{StaticResource DataGrid.NumericCell}" />
                     <DataGridTextColumn Header="بستانکار" Binding="{Binding Credit, StringFormat=N0}" Width="120" />
                     <DataGridTextColumn Header="شرح" Binding="{Binding Description}" Width="*" />
                 </DataGrid.Columns>

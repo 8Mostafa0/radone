@@ -30,13 +30,13 @@ public partial class DashboardView : UserControl
         {
             var d = await _dashboard.GetAsync(_session.Company.Id, _session.ActiveFiscalYear?.Id);
 
-            KpiDebit.Text = d.TotalDebit.ToString("N0");
-            KpiCredit.Text = d.TotalCredit.ToString("N0");
-            KpiMonth.Text = d.VoucherCountThisMonth.ToString("N0");
-            KpiDraft.Text = d.DraftCount.ToString("N0");
-            KpiRevenue.Text = d.RevenueThisYear.ToString("N0");
-            KpiExpense.Text = d.ExpenseThisYear.ToString("N0");
-            KpiNet.Text = d.NetIncome.ToString("N0");
+            KpiDebit.Text = PersianFormat.Number(d.TotalDebit);
+            KpiCredit.Text = PersianFormat.Number(d.TotalCredit);
+            KpiMonth.Text = PersianFormat.Number(d.VoucherCountThisMonth);
+            KpiDraft.Text = PersianFormat.Number(d.DraftCount);
+            KpiRevenue.Text = PersianFormat.Number(d.RevenueThisYear);
+            KpiExpense.Text = PersianFormat.Number(d.ExpenseThisYear);
+            KpiNet.Text = PersianFormat.Number(d.NetIncome);
             KpiNet.Foreground = d.NetIncome >= 0
                 ? (System.Windows.Media.Brush)FindResource("Brush.Success")
                 : (System.Windows.Media.Brush)FindResource("Brush.Danger");

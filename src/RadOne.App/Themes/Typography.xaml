@@ -41,4 +41,13 @@
         <Setter Property="Foreground" Value="{StaticResource Brush.Ink}" />
     </Style>
 
+
+    <Style x:Key="Text.Numeric" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Persian}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Ink}" />
+    </Style>
 </ResourceDictionary>

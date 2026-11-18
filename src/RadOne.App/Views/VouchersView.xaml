@@ -45,7 +45,7 @@
                     <DataGridTextColumn Header="تاریخ" Binding="{Binding VoucherDate}" Width="100" />
                     <DataGridTextColumn Header="نوع" Binding="{Binding Kind}" Width="90" />
                     <DataGridTextColumn Header="وضعیت" Binding="{Binding State}" Width="90" />
-                    <DataGridTextColumn Header="بدهکار" Binding="{Binding TotalDebit, StringFormat=N0}" Width="120" />
+                    <DataGridTextColumn Header="بدهکار" Binding="{Binding TotalDebit, StringFormat=N0}" Width="120" ElementStyle="{StaticResource DataGrid.NumericCell}" />
                     <DataGridTextColumn Header="بستانکار" Binding="{Binding TotalCredit, StringFormat=N0}" Width="120" />
                     <DataGridTextColumn Header="شرح" Binding="{Binding Description}" Width="*" />
                     <DataGridTextColumn Header="مبدأ" Binding="{Binding Origin}" Width="70" />
