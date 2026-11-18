@@ -68,7 +68,7 @@ public partial class App : WpfApplication
             var db = scope.ServiceProvider.GetRequiredService<RadOneDbContext>();
             db.Database.EnsureCreated();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             MessageBox.Show(
                 "اتصال به دیتابیس برقرار نشد.\n\nتنظیمات connection.json را بررسی کنید.",
