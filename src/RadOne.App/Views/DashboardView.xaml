@@ -37,7 +37,7 @@
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="اسناد موقت" Style="{StaticResource Text.Caption}" />
-                        <TextBlock x:Name="KpiDraft" Text="0" Style="{StaticResource Text.Metric}" Margin="0,8,0,0" Foreground="{StaticResource Brush.Warning}" />
+                        <Border Cursor="Hand" MouseLeftButtonUp="DraftsCard_Click"><TextBlock x:Name="KpiDraft" Cursor="Hand" MouseLeftButtonUp="DraftsCard_Click" Text="0" Style="{StaticResource Text.Metric}" Margin="0,8,0,0" Foreground="{StaticResource Brush.Warning}" /></Border>
                         <TextBlock Text="نیازمند بررسی" Style="{StaticResource Text.Caption}" />
                     </StackPanel>
                 </Border>

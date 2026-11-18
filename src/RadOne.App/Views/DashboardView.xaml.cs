@@ -70,6 +70,13 @@ public partial class DashboardView : UserControl
         }
     }
 
+    private void DraftsCard_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (Window.GetWindow(this) is MainWindow mw)
+            mw.NavigateTo("vouchers");
+    }
+
+
 
     private void NewVoucher_Click(object sender, RoutedEventArgs e)
     {
