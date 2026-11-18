@@ -212,7 +212,9 @@
                                 CornerRadius="10"
                                 Padding="10,4"
                                 Margin="16,0,0,0"
-                                VerticalAlignment="Center">
+                                VerticalAlignment="Center"
+                                Cursor="Hand"
+                                MouseLeftButtonUp="FiscalYearBadge_Click">
                             <TextBlock x:Name="FiscalYearLabel"
                                        Text="سال فعال: —"
                                        FontSize="12"
@@ -224,13 +226,15 @@
                     <StackPanel Grid.Column="1"
                                 Orientation="Horizontal"
                                 VerticalAlignment="Center">
-                        <Border Background="{StaticResource Brush.Background}"
-                               CornerRadius="8"
-                               Padding="12,8"
-                               VerticalAlignment="Center">
-                            <TextBlock Text="🔍 جستجو…"
-                                       Style="{StaticResource Text.Caption}" />
-                        </Border>
+                        <TextBox x:Name="GlobalSearchBox"
+                                 Width="220"
+                                 Padding="10,8"
+                                 FontFamily="{StaticResource Font.Persian}"
+                                 FontSize="13"
+                                 BorderBrush="{StaticResource Brush.Border}"
+                                 BorderThickness="1"
+                                 Background="{StaticResource Brush.Background}"
+                                 KeyDown="GlobalSearch_KeyDown" />
                     </StackPanel>
                 </Grid>
             </Border>
@@ -246,10 +250,17 @@
                     BorderBrush="{StaticResource Brush.Border}"
                     BorderThickness="0,1,0,0"
                     Padding="24,0">
-                <TextBlock x:Name="StatusLabel"
-                           Text="آماده"
-                           Style="{StaticResource Text.Caption}"
-                           VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ProgressBar x:Name="BusyIndicator" Width="80" Height="4"
+                                 IsIndeterminate="True" Visibility="Collapsed"
+                                 Foreground="{StaticResource Brush.Accent}"
+                                 BorderThickness="0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StatusLabel"
+                               Text="آماده"
+                               Style="{StaticResource Text.Caption}"
+                               VerticalAlignment="Center"
+                               Margin="8,0,0,0" />
+                </StackPanel>
             </Border>
         </Grid>
     </Grid>

@@ -128,6 +128,90 @@ public static class PdfExporter
         return doc.GeneratePdf();
     }
 
+    public static byte[] Journal(JournalReport r)
+    {
+        var doc = Document.Create(container =>
+        {
+            container.Page(page =>
+            {
+                page.Size(PageSizes.A5.Landscape());
+                page.Margin(16);
+                page.DefaultTextStyle(t => t.FontSize(8));
+
+                page.Header().Text($"دفتر روزنامه — {r.FiscalYearLabel} — {r.FromDate} تا {r.ToDate}")
+                    .SemiBold().FontSize(11);
+
+                page.Content().Table(table =>
+                {
+                    table.ColumnsDefinition(c =>
+                    {
+                        c.RelativeColumn(1); c.RelativeColumn(1); c.RelativeColumn(0.8f);
+                        c.RelativeColumn(2); c.RelativeColumn(1); c.RelativeColumn(1);
+                    });
+
+                    table.Header(h =>
+                    {
+                        foreach (var t in new[] { "تاریخ", "شماره", "نوع", "حساب", "بدهکار", "بستانکار" })
+                            h.Cell().Background("#EEEEEE").Padding(2).Text(t).SemiBold();
+                    });
+
+                    foreach (var row in r.Rows)
+                    {
+                        table.Cell().Padding(2).Text(row.Date);
+                        table.Cell().Padding(2).Text(row.VoucherNo);
+                        table.Cell().Padding(2).Text(row.Kind);
+                        table.Cell().Padding(2).Text($"{row.AccountCode} {row.AccountName}");
+                        table.Cell().Padding(2).AlignRight().Text(row.Debit.ToString("N0"));
+                        table.Cell().Padding(2).AlignRight().Text(row.Credit.ToString("N0"));
+                    }
+                });
+            });
+        });
+        return doc.GeneratePdf();
+    }
+
+    public static byte[] AccountBalances(AccountBalanceReport r)
+    {
+        var doc = Document.Create(container =>
+        {
+            container.Page(page =>
+            {
+                page.Size(PageSizes.A5.Landscape());
+                page.Margin(16);
+                page.DefaultTextStyle(t => t.FontSize(8));
+
+                page.Header().Text($"مانده حساب‌ها — {r.FiscalYearLabel} تا {r.ToDate}")
+                    .SemiBold().FontSize(11);
+
+                page.Content().Table(table =>
+                {
+                    table.ColumnsDefinition(c =>
+                    {
+                        c.RelativeColumn(1); c.RelativeColumn(2);
+                        c.RelativeColumn(1); c.RelativeColumn(1); c.RelativeColumn(1);
+                    });
+
+                    table.Header(h =>
+                    {
+                        foreach (var t in new[] { "کد", "نام حساب", "ابتدای بدهکار", "حرکت", "پایان" })
+                            h.Cell().Background("#EEEEEE").Padding(3).Text(t).SemiBold();
+                    });
+
+                    foreach (var row in r.Rows)
+                    {
+                        table.Cell().Padding(3).Text(row.AccountCode);
+                        table.Cell().Padding(3).Text(row.AccountName);
+                        table.Cell().Padding(3).AlignRight().Text(row.ClosingDebit.ToString("N0"));
+                        table.Cell().Padding(3).AlignRight().Text((row.PeriodDebit + row.PeriodCredit).ToString("N0"));
+                        table.Cell().Padding(3).AlignRight().Text(row.ClosingDebit.ToString("N0"));
+                    }
+                });
+            });
+        });
+        return doc.GeneratePdf();
+    }
+
+
     public static byte[] Voucher(VoucherDto v)
     {
         var doc = Document.Create(container =>

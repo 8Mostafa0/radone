@@ -123,6 +123,62 @@ public partial class FiscalYearsView : UserControl
         }
     }
 
+    private async void AutoClosing_Click(object sender, RoutedEventArgs e)
+    {
+        if (_session.ActiveFiscalYear is null) return;
+        try
+        {
+            var auto = App.Get<Application.Abstractions.IAutoVoucherService>();
+            var preview = await auto.BuildClosingPreviewAsync(_session.ActiveFiscalYear.Id);
+            if (preview.Lines.Count == 0)
+            {
+                MessageBox.Show("حساب درآمد/هزینه‌ای با مانده وجود ندارد.", "اختتامیه");
+                return;
+            }
+            var result = MessageBox.Show(
+                $"پیش‌نمایش اختتامیه سال {preview.FiscalYearLabel}: {preview.Lines.Count} ردیف\n" +
+                $"جمع: {PersianFormat.Number(preview.TotalDebit)}\n\nسند موقت ساخته شود؟",
+                "اختتامیه خودکار",
+                MessageBoxButton.OKCancel, MessageBoxImage.Question);
+            if (result != MessageBoxResult.OK) return;
+
+            var dto = await auto.CommitClosingAsync(_session.ActiveFiscalYear.Id, _session.UserId ?? 1);
+            StatusText.Text = $"سند اختتامیه {PersianFormat.ToDigits(dto.VoucherNoText)} ساخته شد.";
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ErrorTranslator.ToFarsi(ex), "اختتامیه", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private async void AutoOpening_Click(object sender, RoutedEventArgs e)
+    {
+        if (_session.ActiveFiscalYear is null) return;
+        try
+        {
+            var auto = App.Get<Application.Abstractions.IAutoVoucherService>();
+            var preview = await auto.BuildOpeningPreviewAsync(_session.ActiveFiscalYear.Id);
+            if (preview.Lines.Count == 0)
+            {
+                MessageBox.Show("مانده‌ای برای افتتاحیه وجود ندارد.", "افتتاحیه");
+                return;
+            }
+            var result = MessageBox.Show(
+                $"پیش‌نمایش افتتاحیه سال {preview.FiscalYearLabel}: {preview.Lines.Count} ردیف\n\nسند موقت ساخته شود؟",
+                "افتتاحیه خودکار",
+                MessageBoxButton.OKCancel, MessageBoxImage.Question);
+            if (result != MessageBoxResult.OK) return;
+
+            var dto = await auto.CommitOpeningAsync(_session.ActiveFiscalYear.Id, _session.UserId ?? 1);
+            StatusText.Text = $"سند افتتاحیه {PersianFormat.ToDigits(dto.VoucherNoText)} ساخته شد.";
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ErrorTranslator.ToFarsi(ex), "افتتاحیه", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+
 
     private void NewYear_Click(object sender, RoutedEventArgs e)
     {

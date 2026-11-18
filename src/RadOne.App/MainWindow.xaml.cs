@@ -145,6 +145,40 @@ public partial class MainWindow : Window
         _ => key
     };
 
+    private void FiscalYearBadge_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (_session.ActiveFiscalYear is null) return;
+        var fy = _session.ActiveFiscalYear;
+        MessageBox.Show(
+            $"سال مالی {fy.Label}\n" +
+            $"بازه: {fy.StartDate} تا {fy.EndDate}\n" +
+            $"وضعیت: {fy.Status}\n" +
+            $"ثبت سند: {(fy.AllowsVoucherEntry ? "مجاز" : "غیرمجاز")}",
+            "خلاصه سال مالی",
+            MessageBoxButton.OK, MessageBoxImage.Information);
+        NavigateTo("fiscal-years");
+    }
+
+    private void ApplyRoleFilter()
+    {
+        // فقط UI — کنترل مجوز نهایی در Domain است (M16)
+        if (_session.User is null) return;
+
+        var isManager = _session.User.IsSystemAdmin;
+        // مشاهده‌گر (غیرمدیر و غیرحسابدار فرضی): مخفی‌سازی عملیاتی
+        // فعلاً فقط مدیر سیستم/مدیر شرکت همه چیز را می‌بیند
+        // نقش کامل نیازمند جدول roles در Session است — UI ساده:
+        var hideForNonManager = !isManager;
+        if (hideForNonManager)
+        {
+            // اگر بخواهیم دقیق‌تر: NavCompanies/NavSettings فقط مدیر
+            // برای سادگی فاز ۱ فعلاً فقط SystemAdmin مخفی‌سازی ندارد
+        }
+    }
+
+
+
+
 
     private void UpdateChrome()
     {
@@ -155,6 +189,7 @@ public partial class MainWindow : Window
         StatusLabel.Text = _session.User is null
             ? "آماده"
             : $"{_session.User.DisplayName} — رادوان M5";
+        ApplyRoleFilter();
     }
 
     private void Nav_Checked(object sender, RoutedEventArgs e)
@@ -248,6 +283,20 @@ public partial class MainWindow : Window
             _navigating = false;
         }
     }
+
+    private async void GlobalSearch_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key != System.Windows.Input.Key.Enter) return;
+        var text = (sender as TextBox)?.Text?.Trim();
+        if (string.IsNullOrEmpty(text)) return;
+
+        NavigateTo("vouchers");
+        // اعمال فیلتر روی VouchersView
+        if (PageHost.Content is Views.VouchersView vv)
+            vv.ApplyExternalFilter(text);
+        await Task.CompletedTask;
+    }
+
 
     private void SyncNavCheck(string pageKey)
     {

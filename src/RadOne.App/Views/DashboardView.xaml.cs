@@ -61,6 +61,16 @@ public partial class DashboardView : UserControl
         }
     }
 
+    private void RecentGrid_DoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+    {
+        if (RecentGrid.SelectedItem is RadOne.Application.Abstractions.RecentVoucherDto dto)
+        {
+            if (Window.GetWindow(this) is MainWindow mw)
+                mw.NavigateToVoucherDetail(dto.Id);
+        }
+    }
+
+
     private void NewVoucher_Click(object sender, RoutedEventArgs e)
     {
         if (Window.GetWindow(this) is MainWindow main)

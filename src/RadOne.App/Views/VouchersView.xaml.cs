@@ -59,6 +59,13 @@ public partial class VouchersView : UserControl
             main.NavigateTo("new-voucher");
     }
 
+    public void ApplyExternalFilter(string text)
+    {
+        SearchBox.Text = text;
+        _ = ReloadAsync();
+    }
+
+
     private async void Search_Click(object sender, RoutedEventArgs e) => await ReloadAsync();
 
     private async void Search_KeyDown(object sender, KeyEventArgs e)

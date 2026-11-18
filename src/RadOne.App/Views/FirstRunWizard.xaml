@@ -19,7 +19,7 @@
         <!-- نشانگر گام‌ها -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
             <Border x:Name="Dot1" Background="{StaticResource Brush.Accent}" Width="28" Height="28" CornerRadius="14" Margin="0,0,8,0">
-                <TextBlock Text="۱" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Text="۱" Foreground="{StaticResource Brush.OnAccent}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>
             <TextBlock Text="شرکت" VerticalAlignment="Center" Margin="0,0,20,0" />
             <Border x:Name="Dot2" Background="{StaticResource Brush.Border}" Width="28" Height="28" CornerRadius="14" Margin="0,0,8,0">

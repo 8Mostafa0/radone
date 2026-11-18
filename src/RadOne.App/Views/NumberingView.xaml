@@ -12,7 +12,7 @@
                             Background="{StaticResource Brush.Warning}"
                             CornerRadius="10" Padding="10,4"
                             Visibility="Collapsed">
-                        <TextBlock Text="قفل شده" FontSize="12" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock Text="قفل شده" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource Brush.OnAccent}" />
                     </Border>
                 </Grid>
 

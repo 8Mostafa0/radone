@@ -55,6 +55,10 @@
                             HorizontalAlignment="Stretch" Margin="0,0,0,8" Click="Close_Click" />
                     <Button x:Name="HistoryBtn" Content="تاریخچه گذارها" Style="{StaticResource Button.Ghost}"
                             HorizontalAlignment="Stretch" Click="History_Click" />
+                    <Button x:Name="AutoClosingBtn" Content="اختتامیه خودکار…" Style="{StaticResource Button.Ghost}"
+                            HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="AutoClosing_Click" />
+                    <Button x:Name="AutoOpeningBtn" Content="افتتاحیه خودکار…" Style="{StaticResource Button.Ghost}"
+                            HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="AutoOpening_Click" />
                     <Button x:Name="EndReopenBtn" Content="پایان بازگشایی" Style="{StaticResource Button.Primary}"
                             HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="EndReopen_Click" Visibility="Collapsed" />
 

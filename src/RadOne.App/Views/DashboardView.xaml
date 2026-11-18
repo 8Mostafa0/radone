@@ -119,7 +119,7 @@
                 <Border Grid.Column="0" Style="{StaticResource Card}">
                     <DockPanel>
                         <TextBlock DockPanel.Dock="Top" Text="آخرین اسناد" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
-                        <DataGrid x:Name="RecentGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                        <DataGrid x:Name="RecentGrid" MouseDoubleClick="RecentGrid_DoubleClick" AutoGenerateColumns="False" IsReadOnly="True"
                                   HeadersVisibility="Column" BorderThickness="0"
                                   FontFamily="{StaticResource Font.Persian}">
                             <DataGrid.Columns>

@@ -206,14 +206,14 @@ public partial class ReportsView : UserControl
             {
                 0 => Infrastructure.Services.PdfExporter.TrialBalance(
                     await _reports.TrialBalanceAsync(filter)),
-                1 => null, // روزنامه PDF ساده‌تر — فعلاً CSV
-                2 => null,
+                1 => Infrastructure.Services.PdfExporter.Journal(await _reports.GeneralLedgerAsync(filter)),
+                2 => Infrastructure.Services.PdfExporter.AccountBalances(await _reports.AccountBalancesAsync(filter)),
                 _ => null
             };
 
             if (bytes is null)
             {
-                StatusText.Text = "خروجی PDF فعلاً برای تراز آزمایشی فعال است.";
+                StatusText.Text = "خطا در تولید PDF.";
                 return;
             }
 

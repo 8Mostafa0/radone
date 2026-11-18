@@ -196,6 +196,16 @@ public partial class VoucherEditViewModel : ObservableObject
             {
                 if (State == VoucherState.Draft)
                 {
+                    var confirm = System.Windows.MessageBox.Show(
+                        "سند قبلی حذف و با محتوای جدید جایگزین می‌شود. ادامه می‌دهید؟",
+                        "تایید بازسازی سند",
+                        System.Windows.MessageBoxButton.OKCancel,
+                        System.Windows.MessageBoxImage.Warning);
+                    if (confirm != System.Windows.MessageBoxResult.OK)
+                    {
+                        StatusText = "انصراف داده شد.";
+                        return;
+                    }
                     await _vouchers.DeleteAsync(id);
                     dto = await _vouchers.CreateAsync(req);
                 }
