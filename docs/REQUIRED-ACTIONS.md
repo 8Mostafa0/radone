@@ -276,7 +276,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چرا** | ARCHITECTURE = MVVM؛ الان فقط ۱ VM |
 | **معیار** | رفتار کاربر ثابت + بیلد سبز |
 | **کامیت اجراکننده** | `refactor(ui): migrate VouchersView to ViewModel` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 #### E2. بازبینی DI همه Viewها
 
@@ -285,7 +285,8 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چه باید شود** | `rg` برای `new …View(` در ناوبری؛ فقط `App.Get<T>()` |
 | **چرا** | ادعای P3-2 باید اثبات شود |
 | **کامیت** | در صورت نقص: `refactor(ui): resolve all views from DI` |
-| **وضعیت** | ⬜ بررسی |
+| **وضعیت** | ✅ — فقط VoucherDetailView با پارامتر 
+ew (موجه) |
 
 #### E3. هشدارهای `BackupService` و بقیه build warnings
 
@@ -293,7 +294,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 |--|--|
 | **چه باید شود** | رفع warningهای nullability/async بدون تغییر رفتار |
 | **کامیت اجراکننده** | `chore: fix remaining build warnings` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 #### E4. اجرای Integration/Acceptance Tests
 
@@ -303,7 +304,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چرا** | ادعای ۶۹/۶۹ باید با لاگ تازه پشتیبانی شود |
 | **معیار** | `Failed: 0` |
 | **کامیت** | `docs: record integration test evidence` یا `fix(test): …` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ — 57+12 تست پاس |
 
 ---
 
@@ -383,7 +384,7 @@ flowchart TD
 - [x] B1–B4 انجام و کامیت‌شده  
 - [x] C1–C4 انجام و کامیت‌شده  
 - [x] D1–D4 انجام و کامیت‌شده  
-- [ ] E1/E3/E4 در صورت الزام کیفیت  
+- [x] E1/E2/E3/E4 انجام و کامیت‌شده  
 - [ ] F1/F2 پس از ثبات  
 - [ ] `PROJECT-PROGRESS-REPORT.md` صادقانه و به‌روز  
 - [ ] `git log` نشان‌دهنده **یک کامیت معنادار به‌ازای هر اقدام**  
