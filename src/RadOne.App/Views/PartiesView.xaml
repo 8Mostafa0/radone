@@ -1,0 +1,99 @@
+<UserControl x:Class="RadOne.App.Views.PartiesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="طرف حساب‌ها" Style="{StaticResource Text.Title}" />
+            <Button Content="+ طرف جدید" Style="{StaticResource Button.Primary}"
+                    HorizontalAlignment="Left" Click="NewParty_Click" />
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="240" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="جستجو:" Style="{StaticResource Text.Body}"
+                       VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox x:Name="SearchBox" Grid.Column="1" Padding="8,6"
+                     FontFamily="{StaticResource Font.Persian}"
+                     BorderBrush="{StaticResource Brush.Border}"
+                     KeyDown="Search_KeyDown" />
+            <Button Grid.Column="3" Content="جستجو" Style="{StaticResource Button.Ghost}"
+                    Click="Search_Click" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="فهرست" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+                    <DataGrid x:Name="PartiesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              SelectionMode="Single" HeadersVisibility="Column" BorderThickness="0" FontFamily="{StaticResource Font.Persian}"
+                              SelectionChanged="Grid_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="کد" Binding="{Binding Code}" Width="80" />
+                            <DataGridTextColumn Header="نام" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="نوع" Binding="{Binding PartyType}" Width="110" />
+                            <DataGridTextColumn Header="تلفن" Binding="{Binding Phone}" Width="110" />
+                            <DataGridCheckBoxColumn Header="فعال" Binding="{Binding IsActive}" Width="60" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock x:Name="FormTitle" Text="طرف جدید" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+
+                    <TextBlock Text="نام *" Style="{StaticResource Text.Caption}" />
+                    <TextBox x:Name="NameBox" Margin="0,4,0,8" Padding="8,6"
+                             FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
+
+                    <TextBlock Text="کد" Style="{StaticResource Text.Caption}" />
+                    <TextBox x:Name="CodeBox" Margin="0,4,0,8" Padding="8,6"
+                             FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
+
+                    <TextBlock Text="نوع" Style="{StaticResource Text.Caption}" />
+                    <ComboBox x:Name="TypeCombo" Margin="0,4,0,8" Padding="8,6"
+                              FontFamily="{StaticResource Font.Persian}" />
+
+                    <TextBlock Text="کد اقتصادی" Style="{StaticResource Text.Caption}" />
+                    <TextBox x:Name="EconomicBox" Margin="0,4,0,8" Padding="8,6"
+                             FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
+
+                    <TextBlock Text="تلفن" Style="{StaticResource Text.Caption}" />
+                    <TextBox x:Name="PhoneBox" Margin="0,4,0,16" Padding="8,6"
+                             FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
+
+                    <TextBlock x:Name="FormError" Foreground="{StaticResource Brush.Danger}"
+                               Style="{StaticResource Text.Caption}" TextWrapping="Wrap"
+                               Visibility="Collapsed" Margin="0,0,0,8" />
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button Content="ذخیره" Style="{StaticResource Button.Primary}" Click="Save_Click" Margin="0,0,8,0" />
+                        <Button Content="پاک‌کردن" Style="{StaticResource Button.Ghost}" Click="Clear_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="3" x:Name="StatusText" Style="{StaticResource Text.Caption}" Margin="0,12,0,0" />
+    </Grid>
+</UserControl>

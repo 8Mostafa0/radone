@@ -1,0 +1,28 @@
+<UserControl x:Class="RadOne.App.Views.BackupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <Grid MaxWidth="640" HorizontalAlignment="Right">
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="پشتیبان‌گیری" Style="{StaticResource Text.Title}" Margin="0,0,0,8" />
+                <TextBlock Text="خروجی کامل دیتابیس به صورت فایل SQL. بازیابی جایگزین همه داده‌های فعلی می‌شود."
+                           Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,16" />
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <Button x:Name="BackupBtn" Content="پشتیبان حالا" Style="{StaticResource Button.Primary}"
+                            Click="Backup_Click" Margin="0,0,8,0" />
+                    <Button Content="به‌روزرسانی فهرست" Style="{StaticResource Button.Ghost}"
+                            Click="Refresh_Click" />
+                </StackPanel>
+
+                <TextBlock Text="فایل‌های پشتیبان" Style="{StaticResource Text.Section}" Margin="0,0,0,8" />
+                <ListBox x:Name="FilesList" Height="280" FontFamily="{StaticResource Font.Persian}"
+                         FontSize="13" BorderBrush="{StaticResource Brush.Border}" />
+
+                <TextBlock x:Name="StatusText" Style="{StaticResource Text.Caption}" Margin="0,12,0,0"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

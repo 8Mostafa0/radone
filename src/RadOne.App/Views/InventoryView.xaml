@@ -1,0 +1,76 @@
+<UserControl x:Class="RadOne.App.Views.InventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="کنترل موجودی" Style="{StaticResource Text.Title}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button Content="+ کالا" Style="{StaticResource Button.Primary}"
+                        Click="NewProduct_Click" Margin="0,0,8,0" />
+                <Button Content="+ حرکت موجودی" Style="{StaticResource Button.Ghost}"
+                        Click="NewMove_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="KpiProducts" Text="کالا: 0" Style="{StaticResource Text.Body}"
+                           FontWeight="SemiBold" Margin="0,0,24,0" />
+                <TextBlock x:Name="KpiBelow" Text="زیر حداقل: 0" Style="{StaticResource Text.Body}"
+                           FontWeight="SemiBold" Foreground="{StaticResource Brush.Warning}" Margin="0,0,24,0" />
+                <TextBlock x:Name="KpiValue" Text="ارزش موجودی: 0" Style="{StaticResource Text.Body}"
+                           FontWeight="SemiBold" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="کالاها" Style="{StaticResource Text.Section}" Margin="0,0,0,8" />
+                    <DataGrid x:Name="ProductsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              SelectionMode="Single" HeadersVisibility="Column" BorderThickness="0" FontFamily="{StaticResource Font.Persian}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="کد" Binding="{Binding Code}" Width="80" />
+                            <DataGridTextColumn Header="نام" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="واحد" Binding="{Binding Unit}" Width="70" />
+                            <DataGridTextColumn Header="موجودی" Binding="{Binding CurrentStock, StringFormat=N3}" Width="90" />
+                            <DataGridTextColumn Header="حداقل" Binding="{Binding MinStock, StringFormat=N3}" Width="80" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="آخرین حرکات" Style="{StaticResource Text.Section}" Margin="0,0,0,8" />
+                    <DataGrid x:Name="MovesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="Column" BorderThickness="0"
+                              FontFamily="{StaticResource Font.Persian}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="تاریخ" Binding="{Binding MoveDate}" Width="90" />
+                            <DataGridTextColumn Header="کالا" Binding="{Binding ProductName}" Width="*" />
+                            <DataGridTextColumn Header="نوع" Binding="{Binding MoveType}" Width="60" />
+                            <DataGridTextColumn Header="تعداد" Binding="{Binding Quantity, StringFormat=N3}" Width="80" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="3" x:Name="StatusText" Style="{StaticResource Text.Caption}" Margin="0,12,0,0" />
+    </Grid>
+</UserControl>

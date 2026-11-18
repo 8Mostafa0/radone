@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>RadOne.App</RootNamespace>
+    <AssemblyName>RadOne</AssemblyName>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.1" />
+    <PackageReference Include="QuestPDF" Version="2024.12.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RadOne.Application\RadOne.Application.csproj" />
+    <ProjectReference Include="..\RadOne.Infrastructure\RadOne.Infrastructure.csproj" />
+    <ProjectReference Include="..\RadOne.Reports\RadOne.Reports.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\assets\fonts\vazirmatn\fonts\ttf\Vazirmatn-Regular.ttf" Link="Resources\Fonts\Vazirmatn-Regular.ttf" />
+    <Resource Include="..\..\assets\fonts\vazirmatn\fonts\ttf\Vazirmatn-Medium.ttf" Link="Resources\Fonts\Vazirmatn-Medium.ttf" />
+    <Resource Include="..\..\assets\fonts\vazirmatn\fonts\ttf\Vazirmatn-SemiBold.ttf" Link="Resources\Fonts\Vazirmatn-SemiBold.ttf" />
+    <Resource Include="..\..\assets\fonts\vazirmatn\fonts\ttf\Vazirmatn-Bold.ttf" Link="Resources\Fonts\Vazirmatn-Bold.ttf" />
+  </ItemGroup>
+
+</Project>
+
+
+
+
+
+

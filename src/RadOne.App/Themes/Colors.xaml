@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- رنگ‌های تم روشن (DESIGN.md) -->
+    <Color x:Key="Color.Background">#F6F7F9</Color>
+    <Color x:Key="Color.Surface">#FFFFFF</Color>
+    <Color x:Key="Color.Ink">#1F2430</Color>
+    <Color x:Key="Color.InkSecondary">#5B6472</Color>
+    <Color x:Key="Color.Border">#E4E7EC</Color>
+    <Color x:Key="Color.Accent">#1B4F72</Color>
+    <Color x:Key="Color.AccentSoft">#E8F1F8</Color>
+    <Color x:Key="Color.Success">#0E7C7B</Color>
+    <Color x:Key="Color.Danger">#C0392B</Color>
+    <Color x:Key="Color.Warning">#D68910</Color>
+    <Color x:Key="Color.ActiveYear">#E8F5F0</Color>
+    <Color x:Key="Color.NavHover">#EEF2F6</Color>
+    <Color x:Key="Color.NavActive">#E8F1F8</Color>
+
+    <SolidColorBrush x:Key="Brush.Background" Color="{StaticResource Color.Background}" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
+    <SolidColorBrush x:Key="Brush.Ink" Color="{StaticResource Color.Ink}" />
+    <SolidColorBrush x:Key="Brush.InkSecondary" Color="{StaticResource Color.InkSecondary}" />
+    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Accent}" />
+    <SolidColorBrush x:Key="Brush.AccentSoft" Color="{StaticResource Color.AccentSoft}" />
+    <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Success}" />
+    <SolidColorBrush x:Key="Brush.Danger" Color="{StaticResource Color.Danger}" />
+    <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Warning}" />
+    <SolidColorBrush x:Key="Brush.ActiveYear" Color="{StaticResource Color.ActiveYear}" />
+    <SolidColorBrush x:Key="Brush.NavHover" Color="{StaticResource Color.NavHover}" />
+    <SolidColorBrush x:Key="Brush.NavActive" Color="{StaticResource Color.NavActive}" />
+
+</ResourceDictionary>

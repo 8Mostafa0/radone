@@ -1,0 +1,151 @@
+<UserControl x:Class="RadOne.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Grid Margin="0,0,0,16">
+                <TextBlock Text="پیشخوان" Style="{StaticResource Text.Title}" />
+                <TextBlock x:Name="YearBadge" Text="" HorizontalAlignment="Left"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource Text.Caption}" />
+            </Grid>
+
+            <!-- KPI -->
+            <UniformGrid Columns="4" Margin="0,0,0,16">
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="جمع بدهکار" Style="{StaticResource Text.Caption}" />
+                        <TextBlock x:Name="KpiDebit" Text="0" Style="{StaticResource Text.Metric}"
+                                   FontSize="22" Margin="0,6,0,0" Foreground="{StaticResource Brush.Danger}" />
+                        <TextBlock Text="ریال — اسناد قطعی" Style="{StaticResource Text.Caption}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="جمع بستانکار" Style="{StaticResource Text.Caption}" />
+                        <TextBlock x:Name="KpiCredit" Text="0" Style="{StaticResource Text.Metric}"
+                                   FontSize="22" Margin="0,6,0,0" Foreground="{StaticResource Brush.Success}" />
+                        <TextBlock Text="ریال — اسناد قطعی" Style="{StaticResource Text.Caption}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="اسناد این ماه" Style="{StaticResource Text.Caption}" />
+                        <TextBlock x:Name="KpiMonth" Text="0" Style="{StaticResource Text.Metric}"
+                                   FontSize="22" Margin="0,6,0,0" />
+                        <TextBlock Text="سند قطعی" Style="{StaticResource Text.Caption}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="اسناد موقت" Style="{StaticResource Text.Caption}" />
+                        <TextBlock x:Name="KpiDraft" Text="0" Style="{StaticResource Text.Metric}"
+                                   FontSize="22" Margin="0,6,0,0" Foreground="{StaticResource Brush.Warning}" />
+                        <TextBlock Text="نیازمند بررسی" Style="{StaticResource Text.Caption}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- KPI دوم: سود/زیان -->
+            <UniformGrid Columns="3" Margin="0,0,0,16">
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="درآمد سال" Style="{StaticResource Text.Caption}" />
+                        <TextBlock x:Name="KpiRevenue" Text="0" FontSize="20" FontWeight="Bold"
+                                   Margin="0,6,0,0" Foreground="{StaticResource Brush.Success}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="هزینه سال" Style="{StaticResource Text.Caption}" />
+                        <TextBlock x:Name="KpiExpense" Text="0" FontSize="20" FontWeight="Bold"
+                                   Margin="0,6,0,0" Foreground="{StaticResource Brush.Danger}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="سود/زیان خالص" Style="{StaticResource Text.Caption}" />
+                        <TextBlock x:Name="KpiNet" Text="0" FontSize="20" FontWeight="Bold"
+                                   Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- نمودار ساده میله‌ای: درآمد vs هزینه -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="درآمد در مقابل هزینه (سال جاری)" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+                    <Grid Height="80">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <!-- درآمد -->
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border Background="{StaticResource Brush.AccentSoft}" CornerRadius="6" VerticalAlignment="Bottom">
+                                <Border x:Name="BarRevenue" Height="10" Background="{StaticResource Brush.Success}"
+                                        VerticalAlignment="Bottom" CornerRadius="6" />
+                            </Border>
+                            <TextBlock Grid.Row="1" x:Name="BarRevenueLabel" Text="درآمد"
+                                       Style="{StaticResource Text.Caption}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                        </Grid>
+                        <!-- هزینه -->
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border Background="#FDECEA" CornerRadius="6" VerticalAlignment="Bottom">
+                                <Border x:Name="BarExpense" Height="10" Background="{StaticResource Brush.Danger}"
+                                        VerticalAlignment="Bottom" CornerRadius="6" />
+                            </Border>
+                            <TextBlock Grid.Row="1" x:Name="BarExpenseLabel" Text="هزینه"
+                                       Style="{StaticResource Text.Caption}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+                        </Grid>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- آخرین اسناد + شروع سریع -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="320" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="آخرین اسناد" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+                        <DataGrid x:Name="RecentGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  HeadersVisibility="Column" BorderThickness="0"
+                                  FontFamily="{StaticResource Font.Persian}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="شماره" Binding="{Binding VoucherNoText}" Width="100" />
+                                <DataGridTextColumn Header="تاریخ" Binding="{Binding VoucherDate}" Width="90" />
+                                <DataGridTextColumn Header="وضعیت" Binding="{Binding State}" Width="80" />
+                                <DataGridTextColumn Header="مبلغ" Binding="{Binding TotalDebit, StringFormat=N0}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="آمار" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+                        <TextBlock x:Name="StatAccounts" Style="{StaticResource Text.Body}" Margin="0,0,0,6" />
+                        <TextBlock x:Name="StatParties" Style="{StaticResource Text.Body}" Margin="0,0,0,16" />
+                        <Button Content="ثبت سند جدید" Style="{StaticResource Button.Primary}"
+                                HorizontalAlignment="Stretch" Click="NewVoucher_Click" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

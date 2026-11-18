@@ -1,0 +1,79 @@
+using System.Windows;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using RadOne.App.Services;
+using RadOne.App.Views;
+using RadOne.Infrastructure;
+using RadOne.Infrastructure.Data;
+using WpfApplication = System.Windows.Application;
+
+namespace RadOne.App;
+
+public partial class App : WpfApplication
+{
+    private static ServiceProvider? _services;
+
+    public static IServiceProvider Services =>
+        _services ?? throw new InvalidOperationException("DI هنوز راه‌اندازی نشده.");
+
+    public static T Get<T>() where T : notnull => Services.GetRequiredService<T>();
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
+        // جلوگیری از کرش با خطای غیرمنتظره (ممیزی C2)
+        RadOne.App.Services.SafeLoad.AttachGlobalHandler(this);
+        RadOne.App.Services.PersianFormat.ApplyCulture();
+
+        var sc = new ServiceCollection();
+        sc.AddSingleton(_ =>
+        {
+            var cs = ConnectionStringProvider.Get();
+            var options = new DbContextOptionsBuilder<RadOneDbContext>()
+                .UseNpgsql(cs)
+                .Options;
+            return new RadOneDbContext(options);
+        });
+        sc.AddSingleton<SessionContext>();
+        // P3-2: ثبت Viewها و ViewModel در DI
+        sc.AddTransient<RadOne.App.ViewModels.VoucherEditViewModel>();
+        sc.AddTransient<Views.VoucherEditView>();
+        sc.AddTransient<Views.VouchersView>();
+        sc.AddTransient<Views.FiscalYearsView>();
+        sc.AddTransient<Views.DashboardView>();
+        sc.AddTransient<Views.ReportsView>();
+        sc.AddTransient<Views.SettingsView>();
+        sc.AddTransient<Views.HelpView>();
+        sc.AddRadOneInfrastructure();
+        sc.AddSingleton<LoginWindow>();
+        sc.AddTransient<MainWindow>();
+        _services = sc.BuildServiceProvider();
+
+        try
+        {
+            using var scope = _services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<RadOneDbContext>();
+            db.Database.EnsureCreated();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                $"اتصال به دیتابیس برقرار نشد:\n{ex.Message}\n\nتنظیمات connection.json را بررسی کنید.",
+                "رادوان — خطا",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+
+        var login = Get<LoginWindow>();
+        MainWindow = login;
+        login.Show();
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _services?.Dispose();
+        base.OnExit(e);
+    }
+}

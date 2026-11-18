@@ -1,0 +1,51 @@
+<UserControl x:Class="RadOne.App.Views.AuditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="لاگ ممیزی" Style="{StaticResource Text.Title}" />
+            <TextBlock Text="رویدادهای مهم سیستم" Style="{StaticResource Text.Caption}"
+                       HorizontalAlignment="Left" VerticalAlignment="Center" />
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="کد رویداد" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox x:Name="EventBox" Width="160" Padding="6,6" Margin="0,0,12,0"
+                         FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
+                <TextBlock Text="کاربر" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox x:Name="ActorBox" Width="120" Padding="6,6" Margin="0,0,12,0"
+                         FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
+                <Button Content="جستجو" Style="{StaticResource Button.Primary}" Click="Search_Click" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <DataGrid x:Name="LogGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      SelectionMode="Single" HeadersVisibility="Column" BorderThickness="0" FontFamily="{StaticResource Font.Persian}"
+                      SelectionChanged="Grid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="زمان" Binding="{Binding OccurredAtLocal}" Width="150" />
+                    <DataGridTextColumn Header="کاربر" Binding="{Binding ActorName}" Width="100" />
+                    <DataGridTextColumn Header="رویداد" Binding="{Binding EventCode}" Width="160" />
+                    <DataGridTextColumn Header="نوع" Binding="{Binding EntityType}" Width="100" />
+                    <DataGridTextColumn Header="شناسه" Binding="{Binding EntityId}" Width="70" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <TextBlock x:Name="StatusText" Style="{StaticResource Text.Caption}" />
+            <Button Content="جزئیات JSON" Style="{StaticResource Button.Ghost}"
+                    HorizontalAlignment="Left" Click="Detail_Click" />
+        </Grid>
+    </Grid>
+</UserControl>

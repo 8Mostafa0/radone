@@ -1,0 +1,256 @@
+<Window x:Class="RadOne.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:RadOne.App.Views"
+        Title="رادوان — نرم‌افزار حسابداری"
+        Width="1280"
+        Height="800"
+        MinWidth="1024"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        Background="{StaticResource Brush.Background}"
+        FontFamily="{StaticResource Font.Persian}"
+        FontSize="14"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <!-- میان‌برهای کیبورد (SCREENS §6 — P2-8) -->
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding NewVoucherCommand, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="P" Modifiers="Control" Command="{Binding PrintCommand, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveCommand, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="F1" Command="{Binding HelpCommand, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="D1" Modifiers="Control" Command="{Binding Nav1Command, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="D2" Modifiers="Control" Command="{Binding Nav2Command, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="D3" Modifiers="Control" Command="{Binding Nav3Command, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="D4" Modifiers="Control" Command="{Binding Nav4Command, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="D5" Modifiers="Control" Command="{Binding Nav5Command, RelativeSource={RelativeSource Self}}" />
+        <KeyBinding Key="Escape" Command="{Binding EscapeCommand, RelativeSource={RelativeSource Self}}" />
+    </Window.InputBindings>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="224" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- نوار کناری راست (در RTL ستون اول = سمت راست) -->
+        <Border Grid.Column="0"
+                Background="{StaticResource Brush.Surface}"
+                BorderBrush="{StaticResource Brush.Border}"
+                BorderThickness="0,0,1,0">
+            <DockPanel>
+                <!-- برند -->
+                <Border DockPanel.Dock="Top"
+                        Padding="16,20,16,12">
+                    <StackPanel>
+                        <TextBlock Text="رادوان"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource Brush.Accent}" />
+                        <TextBlock Text="حسابداری چندشرکتی"
+                                   Style="{StaticResource Text.Caption}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- ناوبری -->
+                <StackPanel DockPanel.Dock="Top" Margin="0,8,0,0">
+                    <RadioButton x:Name="NavDashboard"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="🏠"
+                                 IsChecked="True"
+                                 Content="پیشخوان"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavVouchers"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="📄"
+                                 Content="اسناد"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavNewVoucher"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="➕"
+                                 Content="ثبت سند"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavAccounts"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="🗂"
+                                 Content="سرفصل‌ها"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavParties"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="👥"
+                                 Content="طرف حساب‌ها"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavReports"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="📊"
+                                 Content="گزارش‌ها"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavFinancial"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="📑"
+                                 Content="صورت‌های مالی"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavApproval"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="✅"
+                                 Content="تأیید اسناد"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavInventory"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="📦"
+                                 Content="موجودی"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+
+                    <Separator Margin="12,12" Background="{StaticResource Brush.Border}" />
+
+                    <RadioButton x:Name="NavCompanies"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="🏢"
+                                 Content="شرکت‌ها"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavFiscalYears"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="📅"
+                                 Content="سال مالی"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavNumbering"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="#️⃣"
+                                 Content="شماره‌گذاری"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavAudit"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="🔐"
+                                 Content="لاگ ممیزی"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavBackup"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="💾"
+                                 Content="پشتیبان"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavImport"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="📥"
+                                 Content="ایمپورت"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavSettings"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="⚙"
+                                 Content="تنظیمات"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavHelp"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="؟"
+                                 Content="راهنما"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
+                </StackPanel>
+
+                <!-- فوتر -->
+                <Border DockPanel.Dock="Bottom"
+                        Padding="16,12"
+                        BorderBrush="{StaticResource Brush.Border}"
+                        BorderThickness="0,1,0,0">
+                    <StackPanel>
+                        <TextBlock Text="مدیر سیستم"
+                                   Style="{StaticResource Text.Caption}" />
+                        <TextBlock Text="نسخه ۱.۰ — پیش‌نویس"
+                                   Style="{StaticResource Text.Caption}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <!-- ناحیه محتوا -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="56" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+
+            <!-- نوار بالا (toolbar) — چپ‌به‌راست طبق درخواست -->
+            <Border Grid.Row="0"
+                    FlowDirection="LeftToRight"
+                    Background="{StaticResource Brush.Surface}"
+                    BorderBrush="{StaticResource Brush.Border}"
+                    BorderThickness="0,0,0,1"
+                    Padding="24,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="CompanyLabel"
+                                   Text="شرکت: —"
+                                   Style="{StaticResource Text.Body}"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <Border Background="{StaticResource Brush.ActiveYear}"
+                                CornerRadius="10"
+                                Padding="10,4"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="FiscalYearLabel"
+                                       Text="سال فعال: —"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource Brush.Success}" />
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <Border Background="{StaticResource Brush.Background}"
+                               CornerRadius="8"
+                               Padding="12,8"
+                               VerticalAlignment="Center">
+                            <TextBlock Text="🔍 جستجو…"
+                                       Style="{StaticResource Text.Caption}" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- صفحات -->
+            <ContentControl x:Name="PageHost"
+                            Grid.Row="1"
+                            Margin="24" />
+
+            <!-- نوار وضعیت -->
+            <Border Grid.Row="2"
+                    Background="{StaticResource Brush.Surface}"
+                    BorderBrush="{StaticResource Brush.Border}"
+                    BorderThickness="0,1,0,0"
+                    Padding="24,0">
+                <TextBlock x:Name="StatusLabel"
+                           Text="آماده"
+                           Style="{StaticResource Text.Caption}"
+                           VerticalAlignment="Center" />
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

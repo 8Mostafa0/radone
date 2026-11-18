@@ -1,0 +1,63 @@
+<Window x:Class="RadOne.App.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ورود — رادوان"
+        Width="420"
+        Height="480"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        Background="{StaticResource Brush.Background}"
+        FontFamily="{StaticResource Font.Persian}"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+    <Border Style="{StaticResource Card}" Margin="24">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="رادوان"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource Brush.Accent}"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="نرم‌افزار حسابداری چندشرکتی"
+                       Style="{StaticResource Text.Caption}"
+                       HorizontalAlignment="Center"
+                       Margin="0,6,0,24" />
+
+            <TextBlock Text="نام کاربری" Style="{StaticResource Text.Body}" Margin="0,0,0,6" />
+            <TextBox x:Name="UsernameBox"
+                     FontFamily="{StaticResource Font.Persian}"
+                     FontSize="14"
+                     Padding="10,8"
+                     BorderBrush="{StaticResource Brush.Border}"
+                     BorderThickness="1"
+                     Text="admin" />
+
+            <TextBlock Text="رمز عبور" Style="{StaticResource Text.Body}" Margin="0,16,0,6" />
+            <PasswordBox x:Name="PasswordBox"
+                         FontFamily="{StaticResource Font.Persian}"
+                         FontSize="14"
+                         Padding="10,8"
+                         BorderBrush="{StaticResource Brush.Border}"
+                         BorderThickness="1" />
+
+            <TextBlock x:Name="ErrorText"
+                       Text=""
+                       Foreground="{StaticResource Brush.Danger}"
+                       Style="{StaticResource Text.Caption}"
+                       Margin="0,12,0,0"
+                       TextWrapping="Wrap"
+                       Visibility="Collapsed" />
+
+            <Button x:Name="LoginButton"
+                    Content="ورود"
+                    Style="{StaticResource Button.Primary}"
+                    Margin="0,24,0,0"
+                    HorizontalAlignment="Stretch"
+                    Click="Login_Click" />
+
+            <TextBlock Text="پیش‌فرض: admin / RadOne@1405"
+                       Style="{StaticResource Text.Caption}"
+                       HorizontalAlignment="Center"
+                       Margin="0,16,0,0" />
+        </StackPanel>
+    </Border>
+</Window>

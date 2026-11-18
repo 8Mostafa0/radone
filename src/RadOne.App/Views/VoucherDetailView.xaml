@@ -1,0 +1,86 @@
+<UserControl x:Class="RadOne.App.Views.VoucherDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="→ بازگشت" Style="{StaticResource Button.Ghost}"
+                        Click="Back_Click" Margin="0,0,12,0" />
+                <TextBlock x:Name="TitleText" Text="جزئیات سند" Style="{StaticResource Text.Title}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Button x:Name="UnpostBtn" Content="بازگشت به موقت" Style="{StaticResource Button.Ghost}"
+                        Click="Unpost_Click" Margin="0,0,8,0" Visibility="Collapsed" />
+                <Button x:Name="ReconcileBtn" Content="انطباق…" Style="{StaticResource Button.Ghost}"
+                        Click="Reconcile_Click" Margin="0,0,8,0" Visibility="Collapsed" />
+                <Button x:Name="PdfBtn" Content="چاپ PDF" Style="{StaticResource Button.Ghost}"
+                        Click="Pdf_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- سربرگ -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" /><ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="120" /><ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="140" /><ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="شماره" Style="{StaticResource Text.Caption}" />
+                    <TextBlock x:Name="NoText" Text="—" FontWeight="Bold" FontSize="16" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="تاریخ" Style="{StaticResource Text.Caption}" />
+                    <TextBlock x:Name="DateText" Text="—" FontWeight="SemiBold" />
+                </StackPanel>
+                <StackPanel Grid.Column="4">
+                    <TextBlock Text="وضعیت" Style="{StaticResource Text.Caption}" />
+                    <Border x:Name="StateBadge" CornerRadius="10" Padding="10,4"
+                            HorizontalAlignment="Right" Background="{StaticResource Brush.Accent}">
+                        <TextBlock x:Name="StateText" Text="—" Foreground="White"
+                                   FontSize="12" FontWeight="SemiBold" />
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="6">
+                    <TextBlock Text="شرح" Style="{StaticResource Text.Caption}" />
+                    <TextBlock x:Name="DescText" Text="—" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ردیف‌ها -->
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0">
+            <DataGrid x:Name="LinesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                      HeadersVisibility="Column" BorderThickness="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Binding="{Binding LineNo}" Width="40" />
+                    <DataGridTextColumn Header="کد حساب" Binding="{Binding AccountCode}" Width="90" />
+                    <DataGridTextColumn Header="نام حساب" Binding="{Binding AccountName}" Width="*" />
+                    <DataGridTextColumn Header="طرف" Binding="{Binding PartyName}" Width="140" />
+                    <DataGridTextColumn Header="بدهکار" Binding="{Binding Debit, StringFormat=N0}" Width="120" />
+                    <DataGridTextColumn Header="بستانکار" Binding="{Binding Credit, StringFormat=N0}" Width="120" />
+                    <DataGridTextColumn Header="شرح" Binding="{Binding Description}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- جمع + انطباق -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <TextBlock Text="جمع:" Style="{StaticResource Text.Body}" FontWeight="SemiBold" Margin="0,0,8,0" />
+                <TextBlock x:Name="TotalText" Text="—" FontWeight="Bold" FontSize="16" />
+            </StackPanel>
+            <TextBlock x:Name="StatusText" Style="{StaticResource Text.Caption}" />
+        </Grid>
+    </Grid>
+</UserControl>

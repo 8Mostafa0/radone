@@ -1,0 +1,38 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+artifacts/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS
+.vs/
+*.rsuser
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Test
+TestResults/
+*.trx
+
+# Tools
+tools/pkgs/
+tools/*/bin/
+tools/*/obj/
+
+# Mimocode
+.mimocode/
+
+# Backup files
+*.bak
+*.tmp
+
+# Windows
+Thumbs.db
+Desktop.ini

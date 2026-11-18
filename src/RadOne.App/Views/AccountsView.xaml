@@ -1,0 +1,77 @@
+<UserControl x:Class="RadOne.App.Views.AccountsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="سرفصل‌ها (حساب‌ها)" Style="{StaticResource Text.Title}" />
+            <Button Content="+ سرفصل جدید" Style="{StaticResource Button.Primary}"
+                    HorizontalAlignment="Left" Click="NewAccount_Click" />
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- درخت -->
+            <Border Grid.Column="0" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="درخت حساب‌ها"
+                               Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+                    <TreeView x:Name="AccountsTree" FontFamily="{StaticResource Font.Persian}"
+                              FontSize="13" BorderThickness="0"
+                              SelectedItemChanged="Tree_Selected" />
+                </DockPanel>
+            </Border>
+
+            <!-- فرم -->
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock x:Name="FormTitle" Text="سرفصل جدید" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+
+                    <TextBlock Text="کد *" Style="{StaticResource Text.Caption}" />
+                    <TextBox x:Name="CodeBox" Margin="0,4,0,8" Padding="8,6"
+                             FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
+
+                    <TextBlock Text="نام *" Style="{StaticResource Text.Caption}" />
+                    <TextBox x:Name="NameBox" Margin="0,4,0,8" Padding="8,6"
+                             FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
+
+                    <TextBlock Text="والد (اختیاری)" Style="{StaticResource Text.Caption}" />
+                    <ComboBox x:Name="ParentCombo" Margin="0,4,0,8" Padding="8,6"
+                              FontFamily="{StaticResource Font.Persian}"
+                              DisplayMemberPath="Display" />
+
+                    <TextBlock Text="نوع حساب" Style="{StaticResource Text.Caption}" />
+                    <ComboBox x:Name="TypeCombo" Margin="0,4,0,8" Padding="8,6"
+                              FontFamily="{StaticResource Font.Persian}" />
+
+                    <TextBlock Text="ماهیت" Style="{StaticResource Text.Caption}" />
+                    <ComboBox x:Name="NatureCombo" Margin="0,4,0,16" Padding="8,6"
+                              FontFamily="{StaticResource Font.Persian}" />
+
+                    <TextBlock x:Name="FormError" Foreground="{StaticResource Brush.Danger}"
+                               Style="{StaticResource Text.Caption}" TextWrapping="Wrap"
+                               Visibility="Collapsed" Margin="0,0,0,8" />
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <Button Content="ذخیره" Style="{StaticResource Button.Primary}" Click="Save_Click" Margin="0,0,8,0" />
+                        <Button x:Name="DeactivateBtn" Content="غیرفعال" Style="{StaticResource Button.Ghost}"
+                                Click="Deactivate_Click" Visibility="Collapsed" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="2" x:Name="StatusText" Style="{StaticResource Text.Caption}" Margin="0,12,0,0" />
+    </Grid>
+</UserControl>

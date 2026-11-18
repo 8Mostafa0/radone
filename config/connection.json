@@ -1,0 +1,12 @@
+﻿{
+  "ConnectionStrings": {
+    "RadOne": "Host=localhost;Port=5432;Database=radone;Username=radone;Password=radone_dev_1405",
+    "RadOneTest": "Host=localhost;Port=5432;Database=radone_test;Username=radone;Password=radone_dev_1405"
+  },
+  "Postgres": {
+    "AdminUser": "postgres",
+    "AdminPasswordNote": "رمز admin هنگام نصب winget برابر postgres است",
+    "BinPath": "C:\\Program Files\\PostgreSQL\\17\\bin"
+  },
+  "Notes": "فقط برای توسعه محلی. در production رمزها را تغییر دهید."
+}

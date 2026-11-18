@@ -1,0 +1,80 @@
+<UserControl x:Class="RadOne.App.Views.ImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="ایمپورت اسناد (CSV)" Style="{StaticResource Text.Title}" />
+            <Button Content="انتخاب فایل CSV…" Style="{StaticResource Button.Primary}"
+                    HorizontalAlignment="Left" Click="PickFile_Click" />
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="16">
+            <StackPanel>
+                <TextBlock Text="قالب ستون‌ها (UTF-8):"
+                           Style="{StaticResource Text.Section}" Margin="0,0,0,6" />
+                <TextBlock Text="تاریخ,شرح,حساب_بدهکار,حساب_بستانکار,مبلغ,کد_طرف"
+                           FontFamily="Consolas" FontSize="13"
+                           Background="{StaticResource Brush.Background}" Padding="8"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="نمونه: 1405/08/12,خرید کالا,1100,2100,5000000,"
+                           FontFamily="Consolas" FontSize="12"
+                           Foreground="{StaticResource Brush.InkSecondary}"
+                           Margin="0,8,0,0" TextWrapping="Wrap" />
+                <TextBlock x:Name="FileNameText" Text="فایلی انتخاب نشده"
+                           Style="{StaticResource Text.Caption}" Margin="0,12,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="340" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="خطاهای پیش‌نمایش"
+                               Style="{StaticResource Text.Section}" Margin="0,0,0,8" />
+                    <DataGrid x:Name="ErrorsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="Column" BorderThickness="0" FontFamily="{StaticResource Font.Persian}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ردیف" Binding="{Binding RowNumber}" Width="60" />
+                            <DataGridTextColumn Header="ستون" Binding="{Binding Field}" Width="80" />
+                            <DataGridTextColumn Header="پیام" Binding="{Binding Message}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="خلاصه" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+                    <TextBlock x:Name="TotalText" Text="کل ردیف‌ها: 0" Style="{StaticResource Text.Body}" Margin="0,0,0,6" />
+                    <TextBlock x:Name="ValidText" Text="معتبر: 0" Style="{StaticResource Text.Body}"
+                               Foreground="{StaticResource Brush.Success}" Margin="0,0,0,6" />
+                    <TextBlock x:Name="InvalidText" Text="نامعتبر: 0" Style="{StaticResource Text.Body}"
+                               Foreground="{StaticResource Brush.Danger}" Margin="0,0,0,16" />
+
+                    <Button x:Name="PreviewBtn" Content="پیش‌نمایش خطا" Style="{StaticResource Button.Ghost}"
+                            HorizontalAlignment="Stretch" Margin="0,0,0,8" Click="Preview_Click" />
+                    <Button x:Name="CommitBtn" Content="ثبت ردیف‌های معتبر" Style="{StaticResource Button.Primary}"
+                            HorizontalAlignment="Stretch" IsEnabled="False" Click="Commit_Click" />
+
+                    <TextBlock x:Name="StatusText" Style="{StaticResource Text.Caption}"
+                               TextWrapping="Wrap" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <TextBlock Grid.Row="3" x:Name="FooterText" Style="{StaticResource Text.Caption}" Margin="0,12,0,0" />
+    </Grid>
+</UserControl>
