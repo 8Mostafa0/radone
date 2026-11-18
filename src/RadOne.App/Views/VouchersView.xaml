@@ -20,16 +20,16 @@
         <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="12">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="از" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="0,0,6,0" />
-                <TextBox x:Name="FromBox" Width="100" Padding="6,6" Margin="0,0,12,0"
+                <TextBox x:Name="FromBox" Text="{Binding FromDate, UpdateSourceTrigger=PropertyChanged}" Width="100" Padding="6,6" Margin="0,0,12,0"
                          FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
                 <TextBlock Text="تا" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="0,0,6,0" />
-                <TextBox x:Name="ToBox" Width="100" Padding="6,6" Margin="0,0,12,0"
+                <TextBox x:Name="ToBox" Text="{Binding ToDate, UpdateSourceTrigger=PropertyChanged}" Width="100" Padding="6,6" Margin="0,0,12,0"
                          FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}" />
                 <TextBlock Text="وضعیت" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="0,0,6,0" />
                 <ComboBox x:Name="StateCombo" Width="110" Padding="6,6" Margin="0,0,12,0"
                           FontFamily="{StaticResource Font.Persian}" />
                 <TextBlock Text="جستجو" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="0,0,6,0" />
-                <TextBox x:Name="SearchBox" Width="160" Padding="6,6" Margin="0,0,12,0"
+                <TextBox x:Name="SearchBox" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Width="160" Padding="6,6" Margin="0,0,12,0"
                          FontFamily="{StaticResource Font.Persian}" BorderBrush="{StaticResource Brush.Border}"
                          KeyDown="Search_KeyDown" />
                 <Button Content="جستجو" Style="{StaticResource Button.Primary}" Click="Search_Click" />
@@ -54,7 +54,7 @@
         </Border>
 
         <Grid Grid.Row="3" Margin="0,12,0,0">
-            <TextBlock x:Name="StatusText" Style="{StaticResource Text.Caption}" />
+            <TextBlock x:Name="StatusText" Text="{Binding StatusText}" Style="{StaticResource Text.Caption}" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                 <Button Content="جزئیات" Style="{StaticResource Button.Ghost}" Click="Detail_Click" Margin="0,0,8,0" />
                 <Button x:Name="DeleteDraftBtn" Content="حذف سند موقت" Style="{StaticResource Button.Ghost}" Click="DeleteDraft_Click" Margin="0,0,8,0" IsEnabled="False" />

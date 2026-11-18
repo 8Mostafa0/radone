@@ -40,6 +40,7 @@ public partial class App : WpfApplication
         sc.AddSingleton<SessionContext>();
         // P3-2: ثبت Viewها و ViewModel در DI
         sc.AddTransient<RadOne.App.ViewModels.VoucherEditViewModel>();
+        sc.AddTransient<RadOne.App.ViewModels.VouchersViewModel>();
         sc.AddTransient<Views.VoucherEditView>();
         sc.AddTransient<Views.VouchersView>();
         sc.AddTransient<Views.FiscalYearsView>();
