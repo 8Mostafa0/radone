@@ -16,7 +16,7 @@
 - **یکدستی عدد/تاریخ/ستون** تا انتها نرسیده;
 - **معماری UI** (MVVM/DI) فقط شروع شده.
 
-**این گزارش مبتنی بر گیت است:** هر تغییر = یک commit مرحله‌ای، قابل بازگشت، با معیار پذیرش روشن. پروژه در حال حاضر **مخزن گیت ندارد** → قدم صفر، راه‌اندازی Git است.
+**این گزارش مبتنی بر گیت است:** هر تغییر = یک commit مرحله‌ای، قابل بازگشت، با معیار پذیرش روشن. پروژه دارای مخزن گیت است (از `baseline-uiux`)؛ پروتکل کامیت مرحله‌ای در `REQUIRED-ACTIONS.md §0.1`.
 
 | شاخص | مقدار |
 |------|-------|
@@ -151,7 +151,7 @@ gitgraph
 
 | ID | فاز | شدت | موضوع | وضعیت | commit پیشنهادی |
 |----|-----|-----|-------|-------|-----------------|
-| C5 | P0 | 🟡 | تکمیل `SyncNavCheck` (۱۷ کلید) | ✅ انجام‌شده | `fix(ui): C5 complete SyncNavCheck` |
+| C5 | P0 | 🟡 | تکمیل `SyncNavCheck` (۱۷ کلید) | ⚠️ ناقص (۹/۱۷ در کد) | `fix(ui): C5 complete SyncNavCheck` |
 | C6 | P0 | 🟡 | خروج امن هنگام بستن ورود بدون لاگین | ✅ انجام‌شده | `fix(ui): C6 shutdown on login close` |
 | C7 | P0 | 🟡 | حذف رمز پیش‌پر‌شده در فرم ورود | ✅ انجام‌شده | `fix(ui): C7 remove prefilled password` |
 | C3b | P0 | 🟠 | پاک‌سازی `ex.Message` خام | ✅ انجام‌شده | `fix(ui): C3 route remaining raw ex.Message` |
@@ -164,13 +164,13 @@ gitgraph
 | I8 | P1 | ⚪ | `Brush.OnAccent` | ✅ انجام‌شده | `fix(ui): I8 OnAccent brush` |
 | I6 | P1 | ⚪ | پدینگ‌های خارج شبکه ۸px | ❌ باز | `style(ui): I6 8px grid padding` |
 | M5 | P2 | 🟠 | جستجوی واقعی نوار بالا | ✅ انجام‌شده | `feat(ui): M5 global search box` |
-| M8 | P2 | 🟠 | تأیید حذف/بازسازی Draft | ✅ انجام‌شده | `feat(ui): M8 confirmed draft delete` |
+| M8 | P2 | 🟠 | حذف Draft از فهرست + تأیید | ⚠️ ناقص (فقط بازسازی در فرم) | `feat(ui): M8 confirmed draft delete` |
 | M9 | P2 | 🟡 | پیاده‌سازی «سند نمونه» در ویزارد | ❌ باز | `feat(ui): M9 sample voucher in wizard` |
 | M11 | P2 | 🟡 | کلیک بَج سال فعال | ✅ انجام‌شده | `feat(ui): M11 fiscal year badge click` |
 | M12 | P2 | 🟡 | دابل‌کلیک ردیف اخیر | ✅ انجام‌شده | `feat(ui): M12 dashboard interactions` |
 | M13 | P2 | 🟡 | دکمه اختتامیه/افتتاحیه در سال مالی | ✅ انجام‌شده | `feat(ui): M13 auto vouchers in FY view` |
 | M14 | P2 | 🟡 | PDF روزنامه و مانده | ✅ انجام‌شده | `feat(ui): M14 PDF journal and balances` |
-| M16 | P2 | 🟡 | فیلتر ناوبری نقش (پایه) | ✅ انجام‌شده | `feat(ui): M16 role-based nav filter` |
+| M16 | P2 | 🟡 | فیلتر ناوبری نقش | ⚠️ stub (بدنه خالی) | `feat(ui): M16 role-based nav filter` |
 | P2-4 | P2 | 🟠 | چک‌لیست زنده ۵ گام بازگشایی | ❌ باز | `feat(ui): live reopen checklist` |
 | P2-11 | P2 | 🟡 | نشانگر بارگذاری | ✅ انجام‌شده | `feat(ui): busy indicator in status bar` |
 | P3 | P3 | — | MVVM تدریجی + DI همه Viewها + مستندسازی + هشدار بیلد | 🟡 شروع‌شده | چند commit جدا |
