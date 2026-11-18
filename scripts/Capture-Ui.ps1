@@ -72,14 +72,25 @@ function Invoke-Element($el) {
             $pat.Select(); return $true
         }
     } catch { Log "select pattern failed: $($_.Exception.Message)" }
-    # فالبک: کلیک ماوس روی نقطه قابل کلیک
+    # فالبک: کلیک ماوس روی مرکز BoundingRectangle
     try {
-        $pt = $el.GetClickablePoint()
-        [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point([int]$pt.X, [int]$pt.Y)
-        [CapWin]::MouseClick()
-        Start-Sleep -Milliseconds 200
+        $r = $el.Current.BoundingRectangle
+        if ($r.Width -gt 0 -and $r.Height -gt 0) {
+            $cx = [int]($r.X + $r.Width / 2); $cy = [int]($r.Y + $r.Height / 2)
+            [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point($cx, $cy)
+            [CapWin]::MouseClick()
+            Start-Sleep -Milliseconds 250
+            return $true
+        }
+    } catch { Log "rect click failed: $($_.Exception.Message)" }
+    # فالبک نهایی: فوکوس + کلید فاصله
+    try {
+        $el.SetFocus()
+        Start-Sleep -Milliseconds 100
+        [System.Windows.Forms.SendKeys]::SendWait(' ')
+        Start-Sleep -Milliseconds 250
         return $true
-    } catch { Log "click fallback failed: $($_.Exception.Message)" }
+    } catch { Log "key fallback failed: $($_.Exception.Message)" }
     return $false
 }
 
