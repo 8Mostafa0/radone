@@ -46,6 +46,17 @@ public partial class App : WpfApplication
         sc.AddTransient<Views.ReportsView>();
         sc.AddTransient<Views.SettingsView>();
         sc.AddTransient<Views.HelpView>();
+        sc.AddTransient<Views.AuditView>();
+        sc.AddTransient<Views.BackupView>();
+        sc.AddTransient<Views.ImportView>();
+        sc.AddTransient<Views.CompaniesView>();
+        sc.AddTransient<Views.AccountsView>();
+        sc.AddTransient<Views.PartiesView>();
+        sc.AddTransient<Views.NumberingView>();
+        sc.AddTransient<Views.ApprovalView>();
+        sc.AddTransient<Views.InventoryView>();
+        sc.AddTransient<Views.FinancialStatementsView>();
+        sc.AddTransient<Views.VoucherDetailView>();
         sc.AddRadOneInfrastructure();
         sc.AddSingleton<LoginWindow>();
         sc.AddTransient<MainWindow>();

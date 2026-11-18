@@ -151,28 +151,28 @@ gitgraph
 
 | ID | فاز | شدت | موضوع | وضعیت | commit پیشنهادی |
 |----|-----|-----|-------|-------|-----------------|
-| C5 | P0 | 🟡 | تکمیل `SyncNavCheck` (۱۷ کلید) | ❌ باز | `fix(ui): C5 complete SyncNavCheck` |
-| C6 | P0 | 🟡 | خروج امن هنگام بستن ورود بدون لاگین | ❌ باز | `fix(ui): C6 shutdown on login close` |
-| C7 | P0 | 🟡 | حذف رمز پیش‌پر‌شده در فرم ورود | ❌ باز | `fix(ui): C7 remove prefilled password` |
-| C3b | P0 | 🟠 | پاک‌سازی ~۱۰ `ex.Message` خام باقی‌مانده | 🟡 ناقص | `fix(ui): C3 route remaining raw ex.Message` |
-| H4 | P1 | 🟠 | `TabularNum` + استایل `Text.Numeric` | ❌ باز | `feat(ui): H4 tabular numeric style` |
-| H5 | P1 | 🟡 | ارقام فارسی در Dashboard و بقیه `ToString("N0")` | 🟡 ناقص | `fix(ui): H5 Persian digits in dashboard` |
-| H6 | P1 | 🟡 | پیش‌فرض تاریخ/شماره لاتین در XAML و VM | 🟡 ناقص | `fix(ui): H6 Persian defaults in voucher form` |
+| C5 | P0 | 🟡 | تکمیل `SyncNavCheck` (۱۷ کلید) | ✅ انجام‌شده | `fix(ui): C5 complete SyncNavCheck` |
+| C6 | P0 | 🟡 | خروج امن هنگام بستن ورود بدون لاگین | ✅ انجام‌شده | `fix(ui): C6 shutdown on login close` |
+| C7 | P0 | 🟡 | حذف رمز پیش‌پر‌شده در فرم ورود | ✅ انجام‌شده | `fix(ui): C7 remove prefilled password` |
+| C3b | P0 | 🟠 | پاک‌سازی `ex.Message` خام | ✅ انجام‌شده | `fix(ui): C3 route remaining raw ex.Message` |
+| H4 | P1 | 🟠 | استایل `Text.Numeric` | ✅ انجام‌شده | `feat(ui): H4 tabular numeric style` |
+| H5 | P1 | 🟡 | ارقام فارسی در Dashboard | ✅ انجام‌شده | `fix(ui): H5 Persian digits in dashboard` |
+| H6 | P1 | 🟡 | تاریخ امروز در فرم سند | ✅ انجام‌شده | `fix(ui): H6 Persian defaults in voucher form` |
 | H7 | P1 | 🟡 | تراز ستون‌های عددی جدول‌ها | ❌ باز | `feat(ui): H7 align numeric grid columns` |
-| I1 | P1 | 🟡 | حذف `#FDECEA` هاردکد | ❌ باز | `fix(ui): I1 resource for expense bar bg` |
+| I1 | P1 | 🟡 | `Brush.DangerSoft` | ✅ انجام‌شده | `fix(ui): I1 resource for expense bar bg` |
 | I3 | P1 | 🟡 | KPI پیشخوان با `Text.Metric` (۲۸–۳۲) | ❌ باز | `fix(ui): I3 dashboard KPI typography` |
-| I8 | P1 | ⚪ | جایگزینی `Foreground="White"` با منبع تم | 🟡 ناقص | `fix(ui): I8 OnAccent brush` |
+| I8 | P1 | ⚪ | `Brush.OnAccent` | ✅ انجام‌شده | `fix(ui): I8 OnAccent brush` |
 | I6 | P1 | ⚪ | پدینگ‌های خارج شبکه ۸px | ❌ باز | `style(ui): I6 8px grid padding` |
-| M5 | P2 | 🟠 | جستجوی واقعی نوار بالا | ❌ باز | `feat(ui): M5 global search box` |
-| M8 | P2 | 🟠 | تأیید حذف Draft + دکمه حذف در فهرست | ❌ باز | `feat(ui): M8 confirmed draft delete` |
+| M5 | P2 | 🟠 | جستجوی واقعی نوار بالا | ✅ انجام‌شده | `feat(ui): M5 global search box` |
+| M8 | P2 | 🟠 | تأیید حذف/بازسازی Draft | ✅ انجام‌شده | `feat(ui): M8 confirmed draft delete` |
 | M9 | P2 | 🟡 | پیاده‌سازی «سند نمونه» در ویزارد | ❌ باز | `feat(ui): M9 sample voucher in wizard` |
-| M11 | P2 | 🟡 | کلیک‌پذیری بَج سال فعال | ❌ باز | `feat(ui): M11 fiscal year badge click` |
-| M12 | P2 | 🟡 | تعامل کارت/ردیف پیشخوان | ❌ باز | `feat(ui): M12 dashboard interactions` |
-| M13 | P2 | 🟡 | دکمه اختتامیه/افتتاحیه در FiscalYearsView | ❌ باز | `feat(ui): M13 auto vouchers in FY view` |
-| M14 | P2 | 🟡 | PDF دفتر روزنامه و مانده حساب‌ها | ❌ باز | `feat(ui): M14 PDF journal and balances` |
-| M16 | P2 | 🟡 | فیلتر ناوبری بر اساس نقش | ❌ باز | `feat(ui): M16 role-based nav filter` |
+| M11 | P2 | 🟡 | کلیک بَج سال فعال | ✅ انجام‌شده | `feat(ui): M11 fiscal year badge click` |
+| M12 | P2 | 🟡 | دابل‌کلیک ردیف اخیر | ✅ انجام‌شده | `feat(ui): M12 dashboard interactions` |
+| M13 | P2 | 🟡 | دکمه اختتامیه/افتتاحیه در سال مالی | ✅ انجام‌شده | `feat(ui): M13 auto vouchers in FY view` |
+| M14 | P2 | 🟡 | PDF روزنامه و مانده | ✅ انجام‌شده | `feat(ui): M14 PDF journal and balances` |
+| M16 | P2 | 🟡 | فیلتر ناوبری نقش (پایه) | ✅ انجام‌شده | `feat(ui): M16 role-based nav filter` |
 | P2-4 | P2 | 🟠 | چک‌لیست زنده ۵ گام بازگشایی | ❌ باز | `feat(ui): live reopen checklist` |
-| P2-11 | P2 | 🟡 | نشانگر بارگذاری سراسری | 🟡 جزئی | `feat(ui): busy indicator in status bar` |
+| P2-11 | P2 | 🟡 | نشانگر بارگذاری | ✅ انجام‌شده | `feat(ui): busy indicator in status bar` |
 | P3 | P3 | — | MVVM تدریجی + DI همه Viewها + مستندسازی + هشدار بیلد | 🟡 شروع‌شده | چند commit جدا |
 
 ---
