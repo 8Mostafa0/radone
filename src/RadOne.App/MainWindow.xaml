@@ -113,7 +113,7 @@
                                  GroupName="Nav"
                                  Checked="Nav_Checked" />
 
-                    <Separator Margin="12,12" Background="{StaticResource Brush.Border}" />
+                    <Separator Margin="16,12" Background="{StaticResource Brush.Border}" />
 
                     <RadioButton x:Name="NavCompanies"
                                  Style="{StaticResource Nav.Item}"
