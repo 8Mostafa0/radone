@@ -21,17 +21,24 @@ public partial class SettingsView : UserControl
             : 14.0;
 
         if (System.Windows.Application.Current?.MainWindow is MainWindow mw)
-        {
             mw.FontSize = size;
-            StatusText.Text = $"اندازه فونت به {PersianFormat.Number((long)size)} تغییر کرد.";
-        }
+
+        var prefs = UiPreferences.Load();
+        prefs.FontSize = size;
+        prefs.UsePersianDigits = PersianFormat.UsePersianDigits;
+        prefs.Save();
+        StatusText.Text = $"اندازه فونت به {PersianFormat.Number((long)size)} تغییر و ذخیره شد.";
     }
 
     private void Digits_Changed(object sender, RoutedEventArgs e)
     {
         PersianFormat.UsePersianDigits = DigitsFa.IsChecked == true;
+        var prefs = UiPreferences.Load();
+        prefs.UsePersianDigits = PersianFormat.UsePersianDigits;
+        prefs.FontSize = System.Windows.Application.Current?.MainWindow?.FontSize ?? 14;
+        prefs.Save();
         StatusText.Text = PersianFormat.UsePersianDigits
-            ? "ارقام فارسی فعال شد."
-            : "ارقام لاتین فعال شد.";
+            ? "ارقام فارسی فعال و ذخیره شد."
+            : "ارقام لاتین فعال و ذخیره شد.";
     }
 }

@@ -26,6 +26,7 @@ public partial class App : WpfApplication
         // جلوگیری از کرش با خطای غیرمنتظره (ممیزی C2)
         RadOne.App.Services.SafeLoad.AttachGlobalHandler(this);
         RadOne.App.Services.PersianFormat.ApplyCulture();
+        UiPreferences.Load().Apply();
 
         var sc = new ServiceCollection();
         sc.AddSingleton(_ =>
