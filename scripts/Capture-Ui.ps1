@@ -13,7 +13,9 @@ Add-Type -AssemblyName UIAutomationTypes
 
 Add-Type @'
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Text;
 public static class CapWin {
     [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr hwnd, IntPtr hdc, uint flags);
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
@@ -21,10 +23,30 @@ public static class CapWin {
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hwnd, int cmd);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
+    [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+    [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    [DllImport("user32.dll")] public static extern bool EnumWindows(EnumWindowsProc cb, IntPtr lp);
+    public delegate bool EnumWindowsProc(IntPtr h, IntPtr lp);
+    [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
     public static void MouseClick() {
         mouse_event(0x0002, 0, 0, 0, UIntPtr.Zero);
         System.Threading.Thread.Sleep(50);
         mouse_event(0x0004, 0, 0, 0, UIntPtr.Zero);
+    }
+    // ویزارد به UIA نمی‌آید؛ با Win32 عنوان پیدا می‌شود
+    public static List<IntPtr> FindByTitle(uint processId, string contains) {
+        var res = new List<IntPtr>();
+        EnumWindows((h, l) => {
+            uint p; GetWindowThreadProcessId(h, out p);
+            if (p == processId && IsWindowVisible(h)) {
+                var sb = new StringBuilder(512); GetWindowText(h, sb, 512);
+                if (sb.ToString().IndexOf(contains, StringComparison.Ordinal) >= 0) res.Add(h);
+            }
+            return true;
+        }, IntPtr.Zero);
+        return res;
     }
     [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
 }
@@ -111,23 +133,33 @@ function Test-Blank([System.Drawing.Bitmap]$bmp) {
 function Capture-Window([IntPtr]$hwnd, [string]$path) {
     if ($hwnd -eq [IntPtr]::Zero) { Log "SKIP (no hwnd): $path"; return }
     [CapWin]::ShowWindow($hwnd, 9) | Out-Null
-    [CapWin]::SetForegroundWindow($hwnd) | Out-Null
-    Start-Sleep -Milliseconds 350
+    # چند تلاش برای آوردن پنجره به جلو (قفل foreground ویندوز)
+    $fgOk = $false
+    for ($i = 0; $i -lt 4; $i++) {
+        [CapWin]::SetForegroundWindow($hwnd) | Out-Null
+        Start-Sleep -Milliseconds 250
+        if ([CapWin]::GetForegroundWindow() -eq $hwnd) { $fgOk = $true; break }
+    }
+    if (-not $fgOk) { Log "WARN foreground failed for $(Split-Path $path -Leaf)" }
+    Start-Sleep -Milliseconds 250
     $r = New-Object CapWin+RECT
     [CapWin]::GetWindowRect($hwnd, [ref]$r) | Out-Null
     $w = $r.Right - $r.Left; $h = $r.Bottom - $r.Top
     if ($w -le 0 -or $h -le 0) { Log "SKIP (bad rect $w x $h): $path"; return }
 
-    # CopyFromScreen (درست) اول؛ PrintWindow فقط به‌عنوان فالبک (در WPF افقی برمی‌گرداند)
+    # CopyFromScreen (درست) اول؛ PrintWindow فقط فالبک (در WPF افقی برمی‌گرداند → flip می‌شود)
     $bmp = New-Object System.Drawing.Bitmap($w, $h)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
-    [CapWin]::SetForegroundWindow($hwnd) | Out-Null
-    Start-Sleep -Milliseconds 250
-    try { $g.CopyFromScreen($r.Left, $r.Top, 0, 0, (New-Object System.Drawing.Size($w, $h))) } catch { Log "copyfromscreen failed: $($_.Exception.Message)" }
+    $copied = $false
+    if ($r.Top -ge 0) {
+        [CapWin]::SetForegroundWindow($hwnd) | Out-Null
+        Start-Sleep -Milliseconds 250
+        try { $g.CopyFromScreen($r.Left, $r.Top, 0, 0, (New-Object System.Drawing.Size($w, $h))); $copied = $true } catch { Log "copyfromscreen failed: $($_.Exception.Message)" }
+    }
     $g.Dispose()
     $blank = $true
-    try { $blank = Test-Blank $bmp } catch { $blank = $true }
-    if ($blank) {
+    if ($copied) { try { $blank = Test-Blank $bmp } catch { $blank = $true } }
+    if (-not $copied -or $blank) {
         $bmp.Dispose()
         $bmp = New-Object System.Drawing.Bitmap($w, $h)
         $g = [System.Drawing.Graphics]::FromImage($bmp)
@@ -135,6 +167,8 @@ function Capture-Window([IntPtr]$hwnd, [string]$path) {
         [CapWin]::PrintWindow($hwnd, $hdc, 2) | Out-Null
         $g.ReleaseHdc($hdc)
         $g.Dispose()
+        # PrintWindow در این محیط محتوای WPF را افقی برمی‌گرداند
+        $bmp.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX)
     }
     $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
     $bmp.Dispose()
@@ -196,32 +230,39 @@ try {
     Log 'main window ready'
     Start-Sleep -Milliseconds 1000
 
-    $wz = Wait-Window $pid2 '*شروع رادوان*' 8
-    if ($wz) {
-        Start-Sleep -Milliseconds 800
-        Capture-Window ([IntPtr]$wz.Current.NativeWindowHandle) (Join-Path $OutDir '02-first-run-wizard.png')
-        # «بعداً» فقط در قدم ۳؛ اگر دیده نشد چند بار «بعدی»
-        $skip = Find-Element $wz 'SkipBtn'
-        for ($i = 0; $i -lt 3 -and -not $skip; $i++) {
-            $next = Find-Element $wz 'NextBtn'
-            Invoke-Element $next | Out-Null
-            Start-Sleep -Milliseconds 600
-            $skip = Find-Element $wz 'SkipBtn'
+    # ویزارد اولین اجرا — UIA پنجره‌اش را نمی‌بیند؛ با Win32 عنوان «شروع رادوان»
+    $wzHwnd = [IntPtr]::Zero
+    $dlW = (Get-Date).AddSeconds(15)
+    while ((Get-Date) -lt $dlW -and $wzHwnd -eq [IntPtr]::Zero) {
+        $found = [CapWin]::FindByTitle([uint32]$pid2, 'شروع رادوان')
+        if ($found.Count -gt 0) { $wzHwnd = $found[0] }
+        else { Start-Sleep -Milliseconds 400 }
+    }
+    if ($wzHwnd -ne [IntPtr]::Zero) {
+        Start-Sleep -Milliseconds 700
+        Capture-Window $wzHwnd (Join-Path $OutDir '02-first-run-wizard.png')
+        # بستن با WM_CLOSE (مثل انصراف — بدون نیاز به focus)
+        [CapWin]::PostMessage($wzHwnd, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+        $dlC = (Get-Date).AddSeconds(6)
+        while ((Get-Date) -lt $dlC) {
+            if ([CapWin]::FindByTitle([uint32]$pid2, 'شروع رادوان').Count -eq 0) { break }
+            Start-Sleep -Milliseconds 300
         }
-        if ($skip) { Invoke-Element $skip | Out-Null; Log 'wizard: بعداً clicked' }
-        else { Log 'wizard: SkipBtn not found' }
-        # تا بسته شدن صبر کن
-        $dl2 = (Get-Date).AddSeconds(8)
-        while ((Get-Date) -lt $dl2) {
-            $still = $false
-            foreach ($w in (Get-AppWindows $pid2)) { if ($w.Current.Name -like '*شروع رادوان*') { $still = $true } }
-            if (-not $still) { break }
-            Start-Sleep -Milliseconds 400
+        $left = [CapWin]::FindByTitle([uint32]$pid2, 'شروع رادوان')
+        if ($left.Count -gt 0) {
+            # فالبک: کلیک روی «بعداً» (≈۸۷.۵٪ عرض و ۹۱٪ ارتفاع پنجره ویزارد)
+            $r = New-Object CapWin+RECT
+            [CapWin]::GetWindowRect($left[0], [ref]$r) | Out-Null
+            $cx = [int]($r.Left + ($r.Right - $r.Left) * 0.875)
+            $cy = [int]($r.Top + ($r.Bottom - $r.Top) * 0.91)
+            [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point($cx, $cy)
+            [CapWin]::MouseClick()
+            Start-Sleep -Milliseconds 900
         }
-        Log 'wizard closed'
-        Start-Sleep -Milliseconds 800
-    } else { Log 'wizard not shown' }
-    # اگر بعد از ویزارد ناوبری به‌هم ریخته، دوباره پیشخوان
+        if ([CapWin]::FindByTitle([uint32]$pid2, 'شروع رادوان').Count -eq 0) { Log 'wizard closed' }
+        else { Log 'WARN wizard still open' }
+        Start-Sleep -Milliseconds 600
+    } else { Log 'wizard not shown (win32)' }
     Start-Sleep -Milliseconds 500
 
     # ۳) تک‌تک صفحات ناوبری
@@ -249,6 +290,12 @@ try {
         $id = $pg[0]; $file = $pg[1]
         try {
             Close-StrayDialogs $pid2 $file
+            # «تنظیمات» در اندازه پیش‌فرض زیر پنجره بریده شده و UIA خراب است؛
+            # موقتاً پنجره را بلند می‌کنیم تا آیتم روی صفحه بیاید و کلیک بخورد
+            if ($id -eq 'NavSettings') {
+                [CapWin]::SetWindowPos($mh, [IntPtr]::Zero, 160, -300, 1600, 1300, 0x0004) | Out-Null
+                Start-Sleep -Milliseconds 800
+            }
             $el = Find-Element $main $id
             if (-not $el) { Log "MISSING nav element: $id"; continue }
             if (-not (Invoke-Element $el)) { Log "NOT invokable: $id"; continue }
@@ -258,6 +305,10 @@ try {
             Start-Sleep -Milliseconds $settle
             Close-StrayDialogs $pid2 $file
             Capture-Window $mh (Join-Path $OutDir "$file.png")
+            if ($id -eq 'NavSettings') {
+                [CapWin]::SetWindowPos($mh, [IntPtr]::Zero, 160, 40, 1600, 1000, 0x0004) | Out-Null
+                Start-Sleep -Milliseconds 600
+            }
         } catch { Log "ERROR on ${id}: $($_.Exception.Message)" }
     }
 
