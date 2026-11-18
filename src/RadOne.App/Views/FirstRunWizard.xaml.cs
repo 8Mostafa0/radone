@@ -215,6 +215,45 @@ public partial class FirstRunWizard : Window
         }
     }
 
+    /// <summary>M9: سند نمونه دوخطی صندوق ← بانک (Draft).</summary>
+    private async Task CreateSampleVoucherAsync(long companyId)
+    {
+        var accounts = App.Get<Application.Abstractions.IAccountService>();
+        var vouchers = App.Get<Application.Abstractions.IVoucherService>();
+
+        var tree = await accounts.TreeAsync(companyId);
+        var flat = new List<Application.DTOs.AccountDto>();
+        void Walk(IEnumerable<Application.DTOs.AccountDto> nodes)
+        {
+            foreach (var n in nodes)
+            {
+                if (n.IsLeaf) flat.Add(n);
+                Walk(n.Children);
+            }
+        }
+        Walk(tree);
+
+        var cash = flat.FirstOrDefault(a => a.Code == "1100") ?? flat.FirstOrDefault();
+        var bank = flat.FirstOrDefault(a => a.Code == "1200") ?? flat.Skip(1).FirstOrDefault();
+        if (cash is null || bank is null || cash.Id == bank.Id)
+            return;
+
+        var fy = _session.ActiveFiscalYear;
+        if (fy is null) return;
+
+        await vouchers.CreateAsync(new Application.DTOs.CreateVoucherRequest(
+            companyId, fy.Id,
+            Domain.Primitives.SolarDate.Today.ToString(),
+            Domain.Enums.VoucherKind.Normal,
+            "سند نمونه (ویزارد)",
+            _session.UserId ?? 1,
+            new[]
+            {
+                new Application.DTOs.VoucherLineInput(bank.Id, 5_000_000, 0),
+                new Application.DTOs.VoucherLineInput(cash.Id, 0, 5_000_000)
+            }));
+    }
+
     private async void Finish(bool withSample)
     {
         try
@@ -222,8 +261,18 @@ public partial class FirstRunWizard : Window
             if (_createdCompanyId is long cid)
                 await _firstRun.MarkWizardCompletedAsync(cid);
 
-            // سند نمونه در M5 کامل می‌شود — فعلاً فقط علامت
-            _ = withSample;
+            // M9: ساخت سند نمونه در صورت فعال بودن چک‌باکس
+            if (withSample && _createdCompanyId is long cidForSample)
+            {
+                try
+                {
+                    await CreateSampleVoucherAsync(cidForSample);
+                }
+                catch
+                {
+                    // شکست ساخت نمونه مانع پایان ویزارد نمی‌شود
+                }
+            }
 
             DialogResult = true;
         }
