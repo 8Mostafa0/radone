@@ -58,7 +58,7 @@ public partial class FinancialStatementsView : UserControl
         }
         catch (Exception ex)
         {
-            SummaryLeft.Text = ex.Message;
+            SummaryLeft.Text = ErrorTranslator.ToFarsi(ex);
         }
     }
 

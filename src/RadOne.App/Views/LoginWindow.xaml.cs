@@ -17,8 +17,13 @@ public partial class LoginWindow : Window
         InitializeComponent();
         _auth = auth;
         _session = session;
-        PasswordBox.Password = "RadOne@1405";
         Loaded += async (_, _) => await EnsureDbAsync();
+        // C6: بستن ورود بدون لاگین → خروج کامل از اپ
+        Closing += (_, _) =>
+        {
+            if (!_session.IsAuthenticated)
+                System.Windows.Application.Current.Shutdown();
+        };
     }
 
     private async Task EnsureDbAsync()

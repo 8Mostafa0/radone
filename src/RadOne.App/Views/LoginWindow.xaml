@@ -53,11 +53,6 @@
                     Margin="0,24,0,0"
                     HorizontalAlignment="Stretch"
                     Click="Login_Click" />
-
-            <TextBlock Text="پیش‌فرض: admin / RadOne@1405"
-                       Style="{StaticResource Text.Caption}"
-                       HorizontalAlignment="Center"
-                       Margin="0,16,0,0" />
         </StackPanel>
     </Border>
 </Window>

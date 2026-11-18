@@ -186,7 +186,7 @@ public partial class ReportsView : UserControl
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"خطا در خروجی: {ex.Message}";
+            StatusText.Text = $"خطا در خروجی: {ErrorTranslator.ToFarsi(ex)}";
         }
     }
 
@@ -229,7 +229,7 @@ public partial class ReportsView : UserControl
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"خطا در PDF: {ex.Message}";
+            StatusText.Text = $"خطا در PDF: {ErrorTranslator.ToFarsi(ex)}";
         }
     }
 }

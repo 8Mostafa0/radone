@@ -100,7 +100,7 @@ public partial class PartiesView : UserControl
         }
         catch (Exception ex)
         {
-            FormError.Text = ex.Message;
+            FormError.Text = ErrorTranslator.ToFarsi(ex);
             FormError.Visibility = Visibility.Visible;
         }
     }

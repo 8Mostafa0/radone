@@ -44,7 +44,7 @@ public partial class ImportView : UserControl
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"خطا در خواندن فایل: {ex.Message}";
+            StatusText.Text = $"خطا در خواندن فایل: {ErrorTranslator.ToFarsi(ex)}";
         }
     }
 
@@ -108,7 +108,7 @@ public partial class ImportView : UserControl
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"✗ {ex.Message}";
+            StatusText.Text = $"✗ {ErrorTranslator.ToFarsi(ex)}";
         }
     }
 }

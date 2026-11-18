@@ -76,7 +76,7 @@ public partial class CompaniesView : UserControl
         }
         catch (Exception ex)
         {
-            FormError.Text = ex.Message;
+            FormError.Text = ErrorTranslator.ToFarsi(ex);
             FormError.Visibility = Visibility.Visible;
         }
     }

@@ -18,7 +18,7 @@ public partial class BackupView : UserControl
         InitializeComponent();
         _backup = backup;
         _session = session;
-        Loaded += async (_, _) => await ReloadAsync();
+        Loaded += async (_, _) => await SafeLoad.RunAsync(() => { }, ReloadAsync, msg => StatusText.Text = msg);
     }
 
     private async Task ReloadAsync()
@@ -46,7 +46,7 @@ public partial class BackupView : UserControl
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"✗ {ex.Message}";
+            StatusText.Text = $"✗ {ErrorTranslator.ToFarsi(ex)}";
         }
         finally
         {

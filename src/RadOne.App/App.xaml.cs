@@ -60,7 +60,7 @@ public partial class App : WpfApplication
         catch (Exception ex)
         {
             MessageBox.Show(
-                $"اتصال به دیتابیس برقرار نشد:\n{ex.Message}\n\nتنظیمات connection.json را بررسی کنید.",
+                "اتصال به دیتابیس برقرار نشد.\n\nتنظیمات connection.json را بررسی کنید.",
                 "رادوان — خطا",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
