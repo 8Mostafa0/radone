@@ -159,21 +159,25 @@ public partial class MainWindow : Window
         NavigateTo("fiscal-years");
     }
 
+    /// <summary>
+    /// فیلتر ناوبری بر اساس نقش (M16 — فقط UI).
+    /// کنترل مجوز نهایی همچنان در Domain/Application است.
+    /// طبق DESIGN.md §7: غیرمدیر آیتم‌های مدیریتی را نمی‌بیند.
+    /// </summary>
     private void ApplyRoleFilter()
     {
-        // فقط UI — کنترل مجوز نهایی در Domain است (M16)
         if (_session.User is null) return;
 
-        var isManager = _session.User.IsSystemAdmin;
-        // مشاهده‌گر (غیرمدیر و غیرحسابدار فرضی): مخفی‌سازی عملیاتی
-        // فعلاً فقط مدیر سیستم/مدیر شرکت همه چیز را می‌بیند
-        // نقش کامل نیازمند جدول roles در Session است — UI ساده:
-        var hideForNonManager = !isManager;
-        if (hideForNonManager)
-        {
-            // اگر بخواهیم دقیق‌تر: NavCompanies/NavSettings فقط مدیر
-            // برای سادگی فاز ۱ فعلاً فقط SystemAdmin مخفی‌سازی ندارد
-        }
+        var fullAccess = _session.User.IsSystemAdmin;
+
+        // مخفی‌سازی آیتم‌های مدیریتی برای غیرمدیر
+        NavCompanies.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
+        NavFiscalYears.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
+        NavNumbering.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
+        NavAudit.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
+        NavBackup.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
+        NavImport.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
+        NavSettings.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
     }
 
 
@@ -295,21 +299,32 @@ public partial class MainWindow : Window
     }
 
 
+    /// <summary>نگاشت مشترک کلید صفحه → آیتم ناوبری (B1 — همه ۱۷ کلید).</summary>
+    private RadioButton? NavTargetFor(string pageKey) => pageKey switch
+    {
+        "dashboard" => NavDashboard,
+        "vouchers" => NavVouchers,
+        "new-voucher" => NavNewVoucher,
+        "accounts" => NavAccounts,
+        "parties" => NavParties,
+        "reports" => NavReports,
+        "financial" => NavFinancial,
+        "approval" => NavApproval,
+        "inventory" => NavInventory,
+        "companies" => NavCompanies,
+        "fiscal-years" => NavFiscalYears,
+        "numbering" => NavNumbering,
+        "audit" => NavAudit,
+        "backup" => NavBackup,
+        "import" => NavImport,
+        "settings" => NavSettings,
+        "help" => NavHelp,
+        _ => null
+    };
+
     private void SyncNavCheck(string pageKey)
     {
-        RadioButton? target = pageKey switch
-        {
-            "dashboard" => NavDashboard,
-            "vouchers" => NavVouchers,
-            "new-voucher" => NavNewVoucher,
-            "accounts" => NavAccounts,
-            "parties" => NavParties,
-            "reports" => NavReports,
-            "companies" => NavCompanies,
-            "fiscal-years" => NavFiscalYears,
-            "numbering" => NavNumbering,
-            _ => null
-        };
+        var target = NavTargetFor(pageKey);
         if (target is not null && target.IsChecked != true)
             target.IsChecked = true;
     }
