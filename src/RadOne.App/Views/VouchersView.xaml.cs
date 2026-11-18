@@ -65,6 +65,38 @@ public partial class VouchersView : UserControl
         _ = ReloadAsync();
     }
 
+    private void Grid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (VouchersGrid.SelectedItem is RadOne.Application.DTOs.VoucherDto dto)
+            DeleteDraftBtn.IsEnabled = dto.State == RadOne.Domain.Enums.VoucherState.Draft;
+        else
+            DeleteDraftBtn.IsEnabled = false;
+    }
+
+    private async void DeleteDraft_Click(object sender, RoutedEventArgs e)
+    {
+        if (VouchersGrid.SelectedItem is not RadOne.Application.DTOs.VoucherDto dto)
+            return;
+
+        var result = MessageBox.Show(
+            $"سند {dto.VoucherNoText} حذف شود؟\nشرح: {dto.Description ?? "—"}\n\nاین عملیات قابل بازگشت نیست.",
+            "تایید حذف سند موقت",
+            MessageBoxButton.OKCancel, MessageBoxImage.Warning);
+        if (result != MessageBoxResult.OK) return;
+
+        try
+        {
+            await _vouchers.DeleteAsync(dto.Id);
+            StatusText.Text = $"سند {PersianFormat.ToDigits(dto.VoucherNoText)} حذف شد.";
+            await ReloadAsync();
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text = ErrorTranslator.ToFarsi(ex);
+        }
+    }
+
+
 
     private async void Search_Click(object sender, RoutedEventArgs e) => await ReloadAsync();
 
