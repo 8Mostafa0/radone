@@ -12,6 +12,15 @@ public static class ErrorTranslator
 {
     public static string ToFarsi(Exception ex)
     {
+        // لاگ فنی برای عیب‌یابی (پیام کاربر دست‌نخورده می‌ماند)
+        try
+        {
+            System.IO.File.AppendAllText(
+                System.IO.Path.Combine(AppContext.BaseDirectory, "radone-ui-errors.log"),
+                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {ex}\n\n");
+        }
+        catch { /* لاگ نوشته نشد — ادامه بده */ }
+
         // 1) استثناء دامنه — پیام از قبل فارسی است
         if (ex is DomainException domainEx)
             return domainEx.Message;
