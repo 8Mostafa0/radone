@@ -151,7 +151,7 @@ gitgraph
 
 | ID | فاز | شدت | موضوع | وضعیت | commit پیشنهادی |
 |----|-----|-----|-------|-------|-----------------|
-| C5 | P0 | 🟡 | تکمیل `SyncNavCheck` (۱۷ کلید) | ⚠️ ناقص (۹/۱۷ در کد) | `fix(ui): C5 complete SyncNavCheck` |
+| C5 | P0 | 🟡 | تکمیل `SyncNavCheck` (۱۷ کلید) | ✅ انجام‌شده | `fix(ui): C5 complete SyncNavCheck` |
 | C6 | P0 | 🟡 | خروج امن هنگام بستن ورود بدون لاگین | ✅ انجام‌شده | `fix(ui): C6 shutdown on login close` |
 | C7 | P0 | 🟡 | حذف رمز پیش‌پر‌شده در فرم ورود | ✅ انجام‌شده | `fix(ui): C7 remove prefilled password` |
 | C3b | P0 | 🟠 | پاک‌سازی `ex.Message` خام | ✅ انجام‌شده | `fix(ui): C3 route remaining raw ex.Message` |
@@ -170,7 +170,7 @@ gitgraph
 | M12 | P2 | 🟡 | دابل‌کلیک ردیف اخیر | ✅ انجام‌شده | `feat(ui): M12 dashboard interactions` |
 | M13 | P2 | 🟡 | دکمه اختتامیه/افتتاحیه در سال مالی | ✅ انجام‌شده | `feat(ui): M13 auto vouchers in FY view` |
 | M14 | P2 | 🟡 | PDF روزنامه و مانده | ✅ انجام‌شده | `feat(ui): M14 PDF journal and balances` |
-| M16 | P2 | 🟡 | فیلتر ناوبری نقش | ⚠️ stub (بدنه خالی) | `feat(ui): M16 role-based nav filter` |
+| M16 | P2 | 🟡 | فیلتر ناوبری نقش | ✅ انجام‌شده | `feat(ui): M16 role-based nav filter` |
 | P2-4 | P2 | 🟠 | چک‌لیست زنده ۵ گام بازگشایی | ❌ باز | `feat(ui): live reopen checklist` |
 | P2-11 | P2 | 🟡 | نشانگر بارگذاری | ✅ انجام‌شده | `feat(ui): busy indicator in status bar` |
 | P3 | P3 | — | MVVM تدریجی + DI همه Viewها + مستندسازی + هشدار بیلد | 🟡 شروع‌شده | چند commit جدا |

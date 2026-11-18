@@ -133,7 +133,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **توضیح** | کلیدهای ناقص رایج: `financial`, `approval`, `inventory`, `audit`, `backup`, `import`, `settings`, `help` |
 | **معیار** | `NavigateTo("audit")` → `NavAudit.IsChecked == true` |
 | **کامیت اجراکننده** | `fix(ui): C5 complete SyncNavCheck for all navigation keys` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 #### B2. M16 — فیلتر نقش واقعی (پایان stub)
 
@@ -144,7 +144,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **توضیح** | مخفی‌سازی آیتم‌های ناوبری ممنوع فقط در UI؛ مجوز نهایی در Domain. اگر DTO نقش کافی ندارد، اول آن را روشن کن |
 | **معیار** | کاربر غیرمدیر آیتم ممنوع نمی‌بیند |
 | **کامیت اجراکننده** | `feat(ui): M16 real role-based navigation visibility` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 #### B3. حذف هشدار CS0168
 
@@ -155,7 +155,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **توضیح** | `catch (Exception)` بدون نام، یا استفاده از `ex` در پیام/`ErrorTranslator` |
 | **معیار** | خروجی build بدون `warning CS` |
 | **کامیت اجراکننده** | `chore: fix CS0168 unused exception variable in App startup` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 #### B4. شواهد بیلد/تست پس از B1–B3
 
@@ -165,7 +165,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چرا** | پیش از فاز بعد و پیش از ادعای پیشرفت |
 | **معیار** | build سبز؛ Domain پاس؛ در صورت امکان Integration پاس |
 | **کامیت** | در صورت تغییر فقط سند: `docs: record post-P0 build and test evidence` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده — build 0/0، 69 تست، smoke OK |
 
 ---
 
@@ -380,7 +380,7 @@ flowchart TD
 ## ۵. چک‌لیست پایان کار (اجراکننده)
 
 - [x] A1–A3 انجام و کامیت‌شده  
-- [ ] B1–B4 انجام و کامیت‌شده  
+- [x] B1–B4 انجام و کامیت‌شده  
 - [ ] C1–C3 (و C4 در صورت نیاز)  
 - [ ] D1–D3 (و D4/D5 در صورت نقص)  
 - [ ] E1/E3/E4 در صورت الزام کیفیت  
