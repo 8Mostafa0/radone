@@ -11,8 +11,12 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="کنترل موجودی" Style="{StaticResource Text.Title}" />
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="کنترل موجودی" Style="{StaticResource Text.Title}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
                 <Button Content="+ کالا" Style="{StaticResource Button.Primary}"
                         Click="NewProduct_Click" Margin="0,0,8,0" />
                 <Button Content="+ حرکت موجودی" Style="{StaticResource Button.Ghost}"

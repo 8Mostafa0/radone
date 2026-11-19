@@ -5,8 +5,12 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
             <Grid Margin="0,0,0,16">
-                <TextBlock Text="پیشخوان" Style="{StaticResource Text.Title}" />
-                <TextBlock x:Name="YearBadge" Text="" HorizontalAlignment="Left"
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="پیشخوان" Style="{StaticResource Text.Title}" />
+                <TextBlock Grid.Column="1" x:Name="YearBadge" Text=""
                            VerticalAlignment="Center"
                            Style="{StaticResource Text.Caption}" />
             </Grid>

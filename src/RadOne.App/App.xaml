@@ -1,12 +1,15 @@
 <Application x:Class="RadOne.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:services="clr-namespace:RadOne.App.Services">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <!-- تم رادوان: رنگ‌ها + فونت + استایل‌های مدرن -->
                 <ResourceDictionary Source="Themes/Light.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <!-- مبدل enum فارسی -->
+            <services:PersianEnumConverter x:Key="PersianEnum" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

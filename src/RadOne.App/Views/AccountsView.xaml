@@ -10,9 +10,13 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Margin="0,0,0,16">
-            <TextBlock Text="سرفصل‌ها (حساب‌ها)" Style="{StaticResource Text.Title}" />
-            <Button Content="+ سرفصل جدید" Style="{StaticResource Button.Primary}"
-                    HorizontalAlignment="Left" Click="NewAccount_Click" />
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="سرفصل‌ها (حساب‌ها)" Style="{StaticResource Text.Title}" />
+            <Button Grid.Column="1" Content="+ سرفصل جدید" Style="{StaticResource Button.Primary}"
+                    Click="NewAccount_Click" />
         </Grid>
 
         <Grid Grid.Row="1">

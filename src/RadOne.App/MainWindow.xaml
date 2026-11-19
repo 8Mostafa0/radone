@@ -55,8 +55,11 @@
                     </StackPanel>
                 </Border>
 
-                <!-- ناوبری -->
-                <StackPanel DockPanel.Dock="Top" Margin="0,8,0,0">
+                <!-- ناوبری (P1-6: ScrollViewer برای جلوگیری از بریدگی در ارتفاع کم) -->
+                <ScrollViewer DockPanel.Dock="Top" Margin="0,8,0,0"
+                              VerticalScrollBarVisibility="Auto"
+                              MaxHeight="580">
+                <StackPanel>
                     <RadioButton x:Name="NavDashboard"
                                  Style="{StaticResource Nav.Item}"
                                  Tag="🏠"
@@ -164,6 +167,7 @@
                                  GroupName="Nav"
                                  Checked="Nav_Checked" />
                 </StackPanel>
+                </ScrollViewer>
 
                 <!-- فوتر -->
                 <Border DockPanel.Dock="Bottom"

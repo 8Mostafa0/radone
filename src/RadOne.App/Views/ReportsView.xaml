@@ -13,8 +13,12 @@
 
         <!-- تیتر + تب -->
         <Grid Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="گزارش‌های پایه" Style="{StaticResource Text.Title}" />
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="گزارش‌های پایه" Style="{StaticResource Text.Title}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
                 <Button x:Name="TabTrial" Content="تراز آزمایشی" Style="{StaticResource Button.Primary}"
                         Click="TabTrial_Click" Margin="0,0,8,0" />
                 <Button x:Name="TabJournal" Content="دفتر روزنامه" Style="{StaticResource Button.Ghost}"
@@ -54,8 +58,12 @@
                 BorderBrush="{StaticResource Brush.Border}" BorderThickness="0,1,0,0"
                 Padding="16,10" Margin="0,8,0,0">
             <Grid>
-                <TextBlock x:Name="SummaryLeft" Style="{StaticResource Text.Body}" FontWeight="SemiBold" />
-                <TextBlock x:Name="SummaryRight" HorizontalAlignment="Left"
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" x:Name="SummaryLeft" Style="{StaticResource Text.Body}" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="1" x:Name="SummaryRight"
                            Style="{StaticResource Text.Body}" FontWeight="SemiBold" />
             </Grid>
         </Border>

@@ -11,9 +11,13 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="طرف حساب‌ها" Style="{StaticResource Text.Title}" />
-            <Button Content="+ طرف جدید" Style="{StaticResource Button.Primary}"
-                    HorizontalAlignment="Left" Click="NewParty_Click" />
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="طرف حساب‌ها" Style="{StaticResource Text.Title}" />
+            <Button Grid.Column="1" Content="+ طرف جدید" Style="{StaticResource Button.Primary}"
+                    Click="NewParty_Click" />
         </Grid>
 
         <Grid Grid.Row="1" Margin="0,0,0,12">
@@ -59,6 +63,7 @@
             </Border>
 
             <Border Grid.Column="2" Style="{StaticResource Card}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel>
                     <TextBlock x:Name="FormTitle" Text="طرف جدید" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
 
@@ -91,6 +96,7 @@
                         <Button Content="پاک‌کردن" Style="{StaticResource Button.Ghost}" Click="Clear_Click" />
                     </StackPanel>
                 </StackPanel>
+                </ScrollViewer>
             </Border>
         </Grid>
 

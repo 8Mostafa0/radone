@@ -26,8 +26,7 @@ public partial class BackupView : UserControl
         _files = await _backup.ListAsync();
         FilesList.ItemsSource = _files.Select(f =>
             $"{f.FileName}  —  {FormatSize(f.FileSize)}  —  {PersianFormat.DateTime(DateTime.Parse(f.TakenAtLocal))}").ToList();
-        StatusText.Text = $"{_files.Count} فایل در {Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RadOne", "Backups")}";
+        StatusText.Text = $"{_files.Count} فایل پشتیبان در پوشه Backups";
     }
 
     private static string FormatSize(long bytes) =>

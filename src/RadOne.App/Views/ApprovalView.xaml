@@ -11,9 +11,13 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="گردش تأیید اسناد" Style="{StaticResource Text.Title}" />
-            <Button Content="+ تعریف سطح تأیید" Style="{StaticResource Button.Primary}"
-                    HorizontalAlignment="Left" Click="AddLevel_Click" />
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="گردش تأیید اسناد" Style="{StaticResource Text.Title}" />
+            <Button Grid.Column="1" Content="+ تعریف سطح تأیید" Style="{StaticResource Button.Primary}"
+                    Click="AddLevel_Click" />
         </Grid>
 
         <Grid Grid.Row="1" Margin="0,0,0,12">

@@ -11,9 +11,13 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="فهرست اسناد" Style="{StaticResource Text.Title}" />
-            <Button Content="+ سند جدید" Style="{StaticResource Button.Primary}"
-                    HorizontalAlignment="Left" Click="NewVoucher_Click" />
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="فهرست اسناد" Style="{StaticResource Text.Title}" />
+            <Button Grid.Column="1" Content="+ سند جدید" Style="{StaticResource Button.Primary}"
+                    Click="NewVoucher_Click" />
         </Grid>
 
         <!-- فیلتر -->

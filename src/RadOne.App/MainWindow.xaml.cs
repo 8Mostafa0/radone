@@ -192,7 +192,7 @@ public partial class MainWindow : Window
             : $"سال فعال: {_session.ActiveFiscalYear.Label}";
         StatusLabel.Text = _session.User is null
             ? "آماده"
-            : $"{_session.User.DisplayName} — رادوان M5";
+            : $"{_session.User.DisplayName} — رادوان";
         ApplyRoleFilter();
     }
 

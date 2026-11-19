@@ -31,7 +31,7 @@ public partial class FiscalYearsView : UserControl
         }
 
         var list = await _years.ListAsync(_session.Company.Id);
-        YearsGrid.ItemsSource = list;
+        YearsGrid.ItemsSource = list.Select(f => new { f.Id, f.CompanyId, f.Label, f.StartDate, f.EndDate, Status = RadOne.App.Services.PersianEnum.T(f.Status), f.AllowsVoucherEntry }).ToList();
         StatusText.Text = $"{list.Count} سال مالی";
         ReopenButton.IsEnabled = _session.IsManager;
     }

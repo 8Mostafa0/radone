@@ -11,8 +11,12 @@
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="صورت‌های مالی" Style="{StaticResource Text.Title}" />
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="صورت‌های مالی" Style="{StaticResource Text.Title}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
                 <Button x:Name="TabPL" Content="سود و زیان" Style="{StaticResource Button.Primary}"
                         Click="TabPL_Click" Margin="0,0,8,0" />
                 <Button x:Name="TabBS" Content="ترازنامه" Style="{StaticResource Button.Ghost}"
