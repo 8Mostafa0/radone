@@ -103,7 +103,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **توضیح** | یا `void` معمولی + `Execute` اگر RelayCommand خودش async است و اینجا فقط fire است، **یا** `async` واقعی با `await _vm.DeleteDraftCommand.ExecuteAsync(null)` و مشابه برای دو فرمان دیگر (الگوی CommunityToolkit). ترجیح: `ExecuteAsync` + `await` |
 | **معیار پذیرش** | Rebuild: هیچ `warning CS1998` در `RadOne.App`؛ `dotnet test` Domain+Integration سبز |
 | **کامیت اجراکننده** | `fix(ui): R1 eliminate CS1998 async warnings in VouchersView handlers` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده — build 0/0، CS1998=0 |
 
 ---
 
@@ -216,7 +216,7 @@ flowchart TD
 
 ## ۵. چک‌لیست پایان (اجراکننده)
 
-- [ ] R1 انجام + کامیت + build بدون CS1998  
+- [x] R1 انجام + کامیت + build بدون CS1998  
 - [ ] R2 انجام + کامیت + معیار چک‌لیست  
 - [ ] R3 هم‌ترازی `UI-UX-REMAINING-ACTIONS` + کامیت  
 - [ ] R4 رفع تناقض دو گزارش پیشرفت/نتیجه + کامیت  
