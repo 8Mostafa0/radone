@@ -94,7 +94,7 @@ public partial class ReportsView : UserControl
 
         ReportGrid.ItemsSource = _table.DefaultView;
         SummaryLeft.Text = $"تراز آزمایشی — {r.FiscalYearLabel} | {r.FromDate} تا {r.ToDate}";
-        SummaryRight.Text = $"جمع بدهکار: {r.TotalDebit:N0}  |  جمع بستانکار: {r.TotalCredit:N0}";
+        SummaryRight.Text = $"جمع بدهکار: {PersianFormat.Number(r.TotalDebit)}  |  جمع بستانکار: {PersianFormat.Number(r.TotalCredit)}";
         StatusText.Text = $"{r.Rows.Count} حساب";
     }
 
@@ -123,7 +123,7 @@ public partial class ReportsView : UserControl
 
         ReportGrid.ItemsSource = _table.DefaultView;
         SummaryLeft.Text = $"دفتر روزنامه — {r.FiscalYearLabel} | {r.FromDate} تا {r.ToDate}";
-        SummaryRight.Text = $"جمع بدهکار: {r.TotalDebit:N0}  |  جمع بستانکار: {r.TotalCredit:N0}";
+        SummaryRight.Text = $"جمع بدهکار: {PersianFormat.Number(r.TotalDebit)}  |  جمع بستانکار: {PersianFormat.Number(r.TotalCredit)}";
         StatusText.Text = $"{r.Rows.Count} ردیف";
     }
 

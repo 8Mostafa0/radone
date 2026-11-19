@@ -32,7 +32,7 @@ public partial class InventoryView : UserControl
         MovesGrid.ItemsSource = d.RecentMoves;
         KpiProducts.Text = $"کالا: {d.ProductCount}";
         KpiBelow.Text = $"زیر حداقل: {d.BelowMinCount}";
-        KpiValue.Text = $"ارزش موجودی: {d.TotalStockValue:N0}";
+        KpiValue.Text = $"ارزش موجودی: {PersianFormat.Number(d.TotalStockValue)}";
         StatusText.Text = $"{d.ProductCount} کالا — {d.RecentMoves.Count} حرکت اخیر";
     }
 

@@ -88,8 +88,8 @@ public partial class FinancialStatementsView : UserControl
         Grid.ItemsSource = _table.DefaultView;
         SummaryLeft.Text = $"صورت سود و زیان — {r.FiscalYearLabel} | {r.FromDate} تا {r.ToDate}";
         SummaryRight.Text = r.NetIncome >= 0
-            ? $"سود: {r.NetIncome:N0} ریال"
-            : $"زیان: {Math.Abs(r.NetIncome):N0} ریال";
+            ? $"سود: {PersianFormat.Number(r.NetIncome)} ریال"
+            : $"زیان: {PersianFormat.Number(Math.Abs(r.NetIncome))} ریال";
     }
 
     private async Task LoadBalanceSheetAsync(FinancialReportFilter filter)
@@ -122,7 +122,7 @@ public partial class FinancialStatementsView : UserControl
         SummaryLeft.Text = $"ترازنامه — {r.FiscalYearLabel} تا {r.AsOfDate}";
         SummaryRight.Text = r.IsBalanced
             ? "✓ ترازنامه متوازن است"
-            : $"✗ اختلاف: {Math.Abs(r.TotalAssets - r.TotalLiabilities - r.TotalEquity):N0} ریال";
+            : $"✗ اختلاف: {PersianFormat.Number(Math.Abs(r.TotalAssets - r.TotalLiabilities - r.TotalEquity))} ریال";
         SummaryRight.Foreground = r.IsBalanced
             ? (System.Windows.Media.Brush)FindResource("Brush.Success")
             : (System.Windows.Media.Brush)FindResource("Brush.Danger");

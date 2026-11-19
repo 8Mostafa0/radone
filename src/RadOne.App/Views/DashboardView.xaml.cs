@@ -52,8 +52,8 @@ public partial class DashboardView : UserControl
             var max = Math.Max(d.RevenueThisYear, Math.Max(d.ExpenseThisYear, 1));
             BarRevenue.Height = Math.Max(8, 60 * (double)(d.RevenueThisYear / max));
             BarExpense.Height = Math.Max(8, 60 * (double)(d.ExpenseThisYear / max));
-            BarRevenueLabel.Text = $"درآمد {d.RevenueThisYear:N0}";
-            BarExpenseLabel.Text = $"هزینه {d.ExpenseThisYear:N0}";
+            BarRevenueLabel.Text = $"درآمد {PersianFormat.Number(d.RevenueThisYear)}";
+            BarExpenseLabel.Text = $"هزینه {PersianFormat.Number(d.ExpenseThisYear)}";
         }
         catch (Exception ex)
         {
