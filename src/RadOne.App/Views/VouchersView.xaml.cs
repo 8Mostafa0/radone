@@ -43,9 +43,9 @@ public partial class VouchersView : UserControl
 
     private void Detail_Click(object sender, RoutedEventArgs e) => _vm.OpenDetailCommand.Execute(null);
 
-    private async void DeleteDraft_Click(object sender, RoutedEventArgs e) => _vm.DeleteDraftCommand.Execute(null);
+    private async void DeleteDraft_Click(object sender, RoutedEventArgs e) => await _vm.DeleteDraftCommand.ExecuteAsync(null);
 
-    private async void AutoClosing_Click(object sender, RoutedEventArgs e) => _vm.AutoClosingCommand.Execute(null);
+    private async void AutoClosing_Click(object sender, RoutedEventArgs e) => await _vm.AutoClosingCommand.ExecuteAsync(null);
 
-    private async void AutoOpening_Click(object sender, RoutedEventArgs e) => _vm.AutoOpeningCommand.Execute(null);
+    private async void AutoOpening_Click(object sender, RoutedEventArgs e) => await _vm.AutoOpeningCommand.ExecuteAsync(null);
 }
