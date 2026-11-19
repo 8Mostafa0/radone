@@ -116,7 +116,7 @@ P0 (SolarDate، Transient DbContext، مهاجرت، ErrorTranslator، NumberPre
 | **چرا** | تیتر با ممیزی خودِ `UI-UX-RENDER-AUDIT` و کد ناسازگار بود. |
 | **معیار** | خواندن تیتر + §3–4 با §7–8 و کد، تناقض نداشته باشد |
 | **کامیت** | `U13: docs — correct P1 completeness and link incomplete U-items` |
-| **وضعیت** | ⬜ باز (پس از U11 یا همراه با ذکر صریح) |
+| **وضعیت** | ✅ انجام‌شده |
 
 ---
 
