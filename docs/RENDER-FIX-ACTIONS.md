@@ -103,7 +103,7 @@ P0 (SolarDate، Transient DbContext، مهاجرت، ErrorTranslator، NumberPre
 | **چرا** | `RadOne-1.0.0.zip` مورخ ~۱۷ نوامبر است؛ کامیت‌های رندر ۱۹ نوامبر → بسته P0 ندارد. |
 | **معیار پذیرش** | `LastWriteTime` exe/zip ≥ تاریخ commit مرتبط؛ در صورت امکان smoke کوتاه Release |
 | **کامیت** | `U12: chore — rebuild release package after render fixes` (اگر artifact در مخزن است) |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده — exe+zip تازه، Release smoke OK |
 
 ---
 
