@@ -90,7 +90,7 @@ P0 (SolarDate، Transient DbContext، مهاجرت، ErrorTranslator، NumberPre
 | **توضیح** | فقط لایه نمایش؛ DTO/Domain دست نمی‌خورد. |
 | **معیار پذیرش** | `rg ':N0' src/RadOne.App/Views` صفر یا فقط استثنای مستند؛ در UI گزارش «جمع بدهکار: ۱٬۲۳۴» با ارقام فارسی |
 | **کامیت اجراکننده** | `U11: fix — Persian numbers in report summary lines` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده |
 
 ---
 
