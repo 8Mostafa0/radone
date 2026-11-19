@@ -59,10 +59,7 @@
                             HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="AutoClosing_Click" />
                     <Button x:Name="AutoOpeningBtn" Content="افتتاحیه خودکار…" Style="{StaticResource Button.Ghost}"
                             HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="AutoOpening_Click" />
-                    <Button x:Name="EndReopenBtn" Content="پایان بازگشایی" Style="{StaticResource Button.Primary}"
-                            HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="EndReopen_Click" Visibility="Collapsed" />
-
-                    <!-- P2-4: چک‌لیست زنده ۵ گام بازگشایی -->
+                    <!-- R2: چک‌لیست زنده صادقانه ۵ گام -->
                     <StackPanel x:Name="ReopenChecklist" Visibility="Collapsed" Margin="0,12,0,0">
                         <TextBlock Text="چک‌لیست بازگشایی" Style="{StaticResource Text.Section}" Margin="0,0,0,8" />
                         <CheckBox x:Name="Step1" Content="۱) سال فعال موقتاً بسته شد" IsEnabled="False" Margin="0,0,0,4" />
@@ -70,6 +67,12 @@
                         <CheckBox x:Name="Step3" Content="۳) اصلاحات انجام شد" IsEnabled="False" Margin="0,0,0,4" />
                         <CheckBox x:Name="Step4" Content="۴) سال قبلی دوباره بسته شد" IsEnabled="False" Margin="0,0,0,4" />
                         <CheckBox x:Name="Step5" Content="۵) سال فعلی دوباره فعال شد" IsEnabled="False" Margin="0,0,0,4" />
+                        <Button x:Name="MarkFixesBtn" Content="اصلاحات را انجام دادم (گام ۳)"
+                                Style="{StaticResource Button.Ghost}" HorizontalAlignment="Stretch"
+                                Margin="0,8,0,0" Click="MarkFixes_Click" Visibility="Collapsed" />
+                        <Button x:Name="EndReopenBtn" Content="پایان بازگشایی (گام ۴–۵)" Style="{StaticResource Button.Primary}"
+                                HorizontalAlignment="Stretch" Margin="0,8,0,0" Click="EndReopen_Click"
+                                Visibility="Collapsed" IsEnabled="False" />
                     </StackPanel>
 
                     <Border Background="{StaticResource Brush.ActiveYear}" CornerRadius="8" Padding="12" Margin="0,16,0,0">

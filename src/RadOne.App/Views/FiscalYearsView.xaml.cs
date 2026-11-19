@@ -114,7 +114,7 @@ public partial class FiscalYearsView : UserControl
         {
             await _years.EndReopenAsync(_session.UserId ?? 1);
             StatusText.Text = "بازگشایی پایان یافت — سال فعال فعلی دوباره فعال شد.";
-            UpdateReopenChecklist(sessionActive: false);
+            UpdateReopenChecklist(sessionActive: false); // گام‌های ۴ و ۵ در EndReopen انجام و سپس مخفی می‌شوند
             await ReloadAsync();
         }
         catch (Exception ex)
@@ -179,8 +179,14 @@ public partial class FiscalYearsView : UserControl
         }
     }
 
-    private void UpdateReopenChecklist(bool sessionActive, bool step1 = false, bool step2 = false,
-        bool step4 = false, bool step5 = false)
+    /// <summary>R2: چک‌لیست صادقانه — فقط گام‌های واقعاً انجام‌شده تیک می‌خورند.</summary>
+    private void UpdateReopenChecklist(
+        bool sessionActive,
+        bool step1 = false,
+        bool step2 = false,
+        bool step3 = false,
+        bool step4 = false,
+        bool step5 = false)
     {
         if (ReopenChecklist is null) return;
         ReopenChecklist.Visibility = sessionActive ? Visibility.Visible : Visibility.Collapsed;
@@ -188,15 +194,30 @@ public partial class FiscalYearsView : UserControl
         {
             Step1.IsChecked = step1;
             Step2.IsChecked = step2;
-            Step3.IsChecked = step1 && step2; // اصلاحات دستی
+            Step3.IsChecked = step3;
             Step4.IsChecked = step4;
             Step5.IsChecked = step5;
+
+            // گام ۳ (اصلاحات) باید صریحاً توسط کاربر تأیید شود
+            MarkFixesBtn.Visibility = step3 ? Visibility.Collapsed : Visibility.Visible;
+            MarkFixesBtn.IsEnabled = step1 && step2;
+
+            // پایان بازگشایی فقط وقتی اصلاحات تأیید شده
             EndReopenBtn.Visibility = Visibility.Visible;
+            EndReopenBtn.IsEnabled = step3;
         }
         else
         {
+            MarkFixesBtn.Visibility = Visibility.Collapsed;
             EndReopenBtn.Visibility = Visibility.Collapsed;
         }
+    }
+
+    /// <summary>گام ۳: کاربر تأیید می‌کند اصلاحات انجام شده.</summary>
+    private void MarkFixes_Click(object sender, RoutedEventArgs e)
+    {
+        UpdateReopenChecklist(sessionActive: true, step1: true, step2: true, step3: true);
+        StatusText.Text = "گام ۳ تأیید شد — حالا «پایان بازگشایی» را بزنید.";
     }
 
 
@@ -240,7 +261,7 @@ public partial class FiscalYearsView : UserControl
                 $"{steps}\n\n(پس از پایان اصلاحات، «پایان بازگشایی» را بزنید)",
                 "بازگشایی — گام‌ها");
             StatusText.Text = "نشست بازگشایی آغاز شد";
-            UpdateReopenChecklist(sessionActive: true, step1: true, step2: true);
+            UpdateReopenChecklist(sessionActive: true, step1: true, step2: true, step3: false);
             await ReloadAsync();
         }
         catch (Exception ex)
