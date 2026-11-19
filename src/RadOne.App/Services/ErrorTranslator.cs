@@ -81,6 +81,15 @@ public static class ErrorTranslator
             msg.Contains("22P02"))
             return "مقدار عددی وارد شده معتبر نیست.";
 
+        if (msg.Contains("does not exist", StringComparison.OrdinalIgnoreCase) ||
+            msg.Contains("42P01", StringComparison.OrdinalIgnoreCase) ||
+            msg.Contains("relation", StringComparison.OrdinalIgnoreCase) && msg.Contains("not exist", StringComparison.OrdinalIgnoreCase))
+            return "دادهٔ مورد نیاز این صفحه در دیتابیس ساخته نشده است. ابتدا DbTool را با «init» اجرا کنید یا با مدیر تماس بگیرید.";
+
+        if (msg.Contains("second operation was started", StringComparison.OrdinalIgnoreCase) ||
+            msg.Contains("A second operation", StringComparison.OrdinalIgnoreCase))
+            return "بارگذاری همزمان انجام شد. صفحه را دوباره باز کنید.";
+
         if (msg.Contains("connection", StringComparison.OrdinalIgnoreCase) ||
             msg.Contains("timeout", StringComparison.OrdinalIgnoreCase) ||
             msg.Contains(" refused", StringComparison.OrdinalIgnoreCase))
