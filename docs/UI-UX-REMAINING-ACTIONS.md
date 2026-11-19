@@ -158,22 +158,22 @@ gitgraph
 | H4 | P1 | 🟠 | استایل `Text.Numeric` | ✅ انجام‌شده | `feat(ui): H4 tabular numeric style` |
 | H5 | P1 | 🟡 | ارقام فارسی در Dashboard | ✅ انجام‌شده | `fix(ui): H5 Persian digits in dashboard` |
 | H6 | P1 | 🟡 | تاریخ امروز در فرم سند | ✅ انجام‌شده | `fix(ui): H6 Persian defaults in voucher form` |
-| H7 | P1 | 🟡 | تراز ستون‌های عددی جدول‌ها | ❌ باز | `feat(ui): H7 align numeric grid columns` |
+| H7 | P1 | 🟡 | تراز ستون‌های عددی جدول‌ها | ✅ `15b69b4` | `feat(ui): H7 apply numeric cell style` |
 | I1 | P1 | 🟡 | `Brush.DangerSoft` | ✅ انجام‌شده | `fix(ui): I1 resource for expense bar bg` |
-| I3 | P1 | 🟡 | KPI پیشخوان با `Text.Metric` (۲۸–۳۲) | ❌ باز | `fix(ui): I3 dashboard KPI typography` |
+| I3 | P1 | 🟡 | KPI پیشخوان با `Text.Metric` | ✅ انجام‌شده (P1) | `fix(ui): I3 dashboard KPI typography` |
 | I8 | P1 | ⚪ | `Brush.OnAccent` | ✅ انجام‌شده | `fix(ui): I8 OnAccent brush` |
-| I6 | P1 | ⚪ | پدینگ‌های خارج شبکه ۸px | ❌ باز | `style(ui): I6 8px grid padding` |
+| I6 | P1 | ⚪ | پدینگ‌های خارج شبکه ۸px | ✅ `a39ab15` | `style(ui): I6 snap layout paddings` |
 | M5 | P2 | 🟠 | جستجوی واقعی نوار بالا | ✅ انجام‌شده | `feat(ui): M5 global search box` |
-| M8 | P2 | 🟠 | حذف Draft از فهرست + تأیید | ⚠️ ناقص (فقط بازسازی در فرم) | `feat(ui): M8 confirmed draft delete` |
-| M9 | P2 | 🟡 | پیاده‌سازی «سند نمونه» در ویزارد | ❌ باز | `feat(ui): M9 sample voucher in wizard` |
+| M8 | P2 | 🟠 | حذف Draft از فهرست + تأیید | ✅ `044b4f1` | `feat(ui): M8 delete draft from list` |
+| M9 | P2 | 🟡 | پیاده‌سازی «سند نمونه» در ویزارد | ✅ `eced592` | `feat(ui): M9 create sample voucher` |
 | M11 | P2 | 🟡 | کلیک بَج سال فعال | ✅ انجام‌شده | `feat(ui): M11 fiscal year badge click` |
 | M12 | P2 | 🟡 | دابل‌کلیک ردیف اخیر | ✅ انجام‌شده | `feat(ui): M12 dashboard interactions` |
 | M13 | P2 | 🟡 | دکمه اختتامیه/افتتاحیه در سال مالی | ✅ انجام‌شده | `feat(ui): M13 auto vouchers in FY view` |
 | M14 | P2 | 🟡 | PDF روزنامه و مانده | ✅ انجام‌شده | `feat(ui): M14 PDF journal and balances` |
 | M16 | P2 | 🟡 | فیلتر ناوبری نقش | ✅ انجام‌شده | `feat(ui): M16 role-based nav filter` |
-| P2-4 | P2 | 🟠 | چک‌لیست زنده ۵ گام بازگشایی | ❌ باز | `feat(ui): live reopen checklist` |
+| P2-4 | P2 | 🟠 | چک‌لیست زنده ۵ گام بازگشایی | ✅ `7344611` (صادقانه R2) | `feat(ui): honest live reopen checklist` |
 | P2-11 | P2 | 🟡 | نشانگر بارگذاری | ✅ انجام‌شده | `feat(ui): busy indicator in status bar` |
-| P3 | P3 | — | MVVM تدریجی + DI همه Viewها + مستندسازی + هشدار بیلد | 🟡 شروع‌شده | چند commit جدا |
+| P3 | P3 | — | MVVM + DI + docs + warnings | ✅ `486fd06`+E | `refactor(ui): migrate VouchersView to ViewModel` |
 
 ---
 
