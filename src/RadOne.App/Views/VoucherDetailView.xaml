@@ -75,7 +75,7 @@
         </Border>
 
         <!-- جمع + انطباق -->
-        <Grid Grid.Row="3" Margin="0,12,0,0">
+        <Grid Grid.Row="3" Margin="0,16,0,0">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
                 <TextBlock Text="جمع:" Style="{StaticResource Text.Body}" FontWeight="SemiBold" Margin="0,0,8,0" />
                 <TextBlock x:Name="TotalText" Text="—" FontWeight="Bold" FontSize="16" />

@@ -43,7 +43,7 @@
                        Text=""
                        Foreground="{StaticResource Brush.Danger}"
                        Style="{StaticResource Text.Caption}"
-                       Margin="0,12,0,0"
+                       Margin="0,16,0,0"
                        TextWrapping="Wrap"
                        Visibility="Collapsed" />
 
