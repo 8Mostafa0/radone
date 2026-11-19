@@ -38,8 +38,8 @@
 | **P0-4** پیام‌های فارسی | ✅ | `42P01` + `second operation` — `91b6f8b` |
 | **P0-5** `??????` | ✅ | NumberPreview → `—` |
 | **P0-6** پیشخوان | ✅ | پس از P0-1 — بدون استثنای SolarDate |
-| P1 | ⬜ باز | هم‌پوشانی هدرها، فارسی‌سازی enum، Scroll ناوبری |
-| P2 | ⬜ باز | Style هدر، تست‌ها، یکدست‌سازی |
+| P1 | ✅ | هدر دوستونه ۱۰ صفحه · Scroll ناوبری · PersianEnum · خلاصه گزارش — `5abea4d` |
+| P2 | ✅ جزئی | Margin ۸px — `a48535c` · سناریوهای ACCEPTANCE — `7fc48d1` |
 
 **تست‌ها:** Domain 71/71 · Integration 12/12 · Smoke OK
 
