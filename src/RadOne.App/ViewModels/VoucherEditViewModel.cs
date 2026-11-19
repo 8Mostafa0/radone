@@ -54,7 +54,6 @@ public partial class VoucherEditViewModel : ObservableObject
         _session = session;
 
         Lines.CollectionChanged += (_, _) => Recalc();
-        _ = InitAsync();
     }
 
     public async Task InitAsync()
@@ -78,7 +77,7 @@ public partial class VoucherEditViewModel : ObservableObject
 
         var rule = await _numbering.GetActiveAsync(_session.Company.Id);
         if (rule is not null)
-            NumberPreview = rule.Mode == NumberingMode.YearPrefix ? "۱۴۰۵-??????" : "??????";
+            NumberPreview = "—"; // شماره واقعی پس از ثبت نمایش داده می‌شود
 
         if (Lines.Count == 0)
         {

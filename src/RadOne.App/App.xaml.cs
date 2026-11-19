@@ -29,14 +29,12 @@ public partial class App : WpfApplication
         UiPreferences.Load().Apply();
 
         var sc = new ServiceCollection();
-        sc.AddSingleton(_ =>
+        // P0-2: DbContext Transient — هر تزریق instance جدا (جلوگیری از همزمانی)
+        sc.AddDbContext<RadOneDbContext>(options =>
         {
             var cs = ConnectionStringProvider.Get();
-            var options = new DbContextOptionsBuilder<RadOneDbContext>()
-                .UseNpgsql(cs)
-                .Options;
-            return new RadOneDbContext(options);
-        });
+            options.UseNpgsql(cs);
+        }, ServiceLifetime.Transient);
         sc.AddSingleton<SessionContext>();
         // P3-2: ثبت Viewها و ViewModel در DI
         sc.AddTransient<RadOne.App.ViewModels.VoucherEditViewModel>();
