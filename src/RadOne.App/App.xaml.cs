@@ -1,6 +1,7 @@
 using System.Windows;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using RadOne.App.Services;
 using RadOne.App.Views;
 using RadOne.Infrastructure;
@@ -23,20 +24,19 @@ public partial class App : WpfApplication
         base.OnStartup(e);
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-        // جلوگیری از کرش با خطای غیرمنتظره (ممیزی C2)
         RadOne.App.Services.SafeLoad.AttachGlobalHandler(this);
         RadOne.App.Services.PersianFormat.ApplyCulture();
         UiPreferences.Load().Apply();
 
         var sc = new ServiceCollection();
-        // P0-2: DbContext Transient — هر تزریق instance جدا (جلوگیری از همزمانی)
         sc.AddDbContext<RadOneDbContext>(options =>
         {
             var cs = ConnectionStringProvider.Get();
             options.UseNpgsql(cs);
         }, ServiceLifetime.Transient);
+        sc.AddLogging(b => b.AddConsole().SetMinimumLevel(LogLevel.Warning));
         sc.AddSingleton<SessionContext>();
-        // P3-2: ثبت Viewها و ViewModel در DI
+
         sc.AddTransient<RadOne.App.ViewModels.VoucherEditViewModel>();
         sc.AddTransient<RadOne.App.ViewModels.VouchersViewModel>();
         sc.AddTransient<RadOne.App.ViewModels.FiscalYearsViewModel>();
@@ -82,6 +82,26 @@ public partial class App : WpfApplication
         var login = Get<LoginWindow>();
         MainWindow = login;
         login.Show();
+        StartScheduledBackup();
+    }
+
+    /// <summary>فاز۲: پشتیبان خودکار هر ۲۴ ساعت (ساده، بدون Host).</summary>
+    private static void StartScheduledBackup()
+    {
+        _ = Task.Run(async () =>
+        {
+            while (true)
+            {
+                await Task.Delay(TimeSpan.FromHours(24));
+                try
+                {
+                    using var scope = Services.CreateScope();
+                    var backup = scope.ServiceProvider.GetRequiredService<Application.Abstractions.IBackupService>();
+                    await backup.BackupNowAsync(new Application.DTOs.CreateBackupRequest(0, "خودکار"));
+                }
+                catch { /* بی‌صدا — در صورت نیاز لاگ بعدی */ }
+            }
+        });
     }
 
     protected override void OnExit(ExitEventArgs e)
