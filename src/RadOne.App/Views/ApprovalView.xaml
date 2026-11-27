@@ -10,12 +10,12 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,12">
+        <Grid Grid.Row="0" Style="{StaticResource PageHeader}" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="گردش تأیید اسناد" Style="{StaticResource Text.Title}" />
+            <TextBlock Grid.Column="0" Text="گردش تأیید اسناد" Style="{StaticResource PageHeader.Title}" />
             <Button Grid.Column="1" Content="+ تعریف سطح تأیید" Style="{StaticResource Button.Primary}"
                     Click="AddLevel_Click" />
         </Grid>

@@ -10,12 +10,12 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,12">
+        <Grid Grid.Row="0" Style="{StaticResource PageHeader}" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="کنترل موجودی" Style="{StaticResource Text.Title}" />
+            <TextBlock Grid.Column="0" Text="کنترل موجودی" Style="{StaticResource PageHeader.Title}" />
             <StackPanel Grid.Column="1" Orientation="Horizontal">
                 <Button Content="+ کالا" Style="{StaticResource Button.Primary}"
                         Click="NewProduct_Click" Margin="0,0,8,0" />

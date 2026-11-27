@@ -4,12 +4,12 @@
              FlowDirection="RightToLeft">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel>
-            <Grid Margin="0,0,0,16">
+            <Grid Margin="0,0,0,16" Style="{StaticResource PageHeader}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Text="پیشخوان" Style="{StaticResource Text.Title}" />
+                <TextBlock Grid.Column="0" Text="پیشخوان" Style="{StaticResource PageHeader.Title}" />
                 <TextBlock Grid.Column="1" x:Name="YearBadge" Text=""
                            VerticalAlignment="Center"
                            Style="{StaticResource Text.Caption}" />

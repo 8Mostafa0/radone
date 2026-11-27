@@ -10,8 +10,8 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock Text="ایمپورت اسناد (CSV)" Style="{StaticResource Text.Title}" />
+        <Grid Grid.Row="0" Style="{StaticResource PageHeader}" Margin="0,0,0,12">
+            <TextBlock Text="ایمپورت اسناد (CSV)" Style="{StaticResource PageHeader.Title}" />
             <Button Content="انتخاب فایل CSV…" Style="{StaticResource Button.Primary}"
                     HorizontalAlignment="Left" Click="PickFile_Click" />
         </Grid>

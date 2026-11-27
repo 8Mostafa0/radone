@@ -12,12 +12,12 @@
         </Grid.RowDefinitions>
 
         <!-- تیتر + تب -->
-        <Grid Grid.Row="0" Margin="0,0,0,12">
+        <Grid Grid.Row="0" Style="{StaticResource PageHeader}" Margin="0,0,0,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="گزارش‌های پایه" Style="{StaticResource Text.Title}" />
+            <TextBlock Grid.Column="0" Text="گزارش‌های پایه" Style="{StaticResource PageHeader.Title}" />
             <StackPanel Grid.Column="1" Orientation="Horizontal">
                 <Button x:Name="TabTrial" Content="تراز آزمایشی" Style="{StaticResource Button.Primary}"
                         Click="TabTrial_Click" Margin="0,0,8,0" />
