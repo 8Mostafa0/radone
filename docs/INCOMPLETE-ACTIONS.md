@@ -149,7 +149,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چرا باز است** | Smoke در `FOLLOWUP-RESULT` ثبت شده ولی **پیش/بدون تأیید مجدد پس از U1**؛ بسته ممکن است بدون آخرین تغییر UI باشد. |
 | **معیار پذیرش** | لاگ/تاریخ smoke جدید؛ zip/exe ≥ تاریخ commit مرتبط با U1 (یا صریحاً «بدون نیاز» اگر U1 فقط docs) |
 | **کامیت اجراکننده** | `U5: docs/chore — smoke + package after U1` |
-| **وضعیت** | ✅ — پس از U1: build+test 86/86 · smoke Debug · رفرش بسته در همین چرخه (جزئیات در `INCOMPLETE-PHASE2-ACTIONS` / گزارش نتیجه) |
+| **وضعیت** | ✅ — **بدون کامیت اختصاصی**؛ شاهد: `artifacts/ui-smoke/smoke-log.txt` (۲۰۲۶-۱۱-۲۷ ۲۱:۲۵–۲۱:۲۸) + `artifacts/RadOne-1.0.0/RadOne.exe` (21:27) + `artifacts/RadOne-1.0.0.zip` (21:28) · مرتبط: `76d54c4` (U1) و `7ba43c0` (U25) |
 
 ---
 
