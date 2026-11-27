@@ -5,7 +5,12 @@ using RadOne.Application.DTOs;
 
 namespace RadOne.Infrastructure.Services;
 
-/// <summary>خروجی PDF برای گزارش‌ها و اسناد (فاز ۲).</summary>
+/// <summary>
+/// خروجی PDF برای گزارش‌ها و اسناد (فاز ۲).
+/// U36: ارقام مالی با قالب N0 لاتین می‌مانند — فونت پیش‌فرض QuestPDF/بدون بسته‌سازی Vazirmatn
+/// ارقام فارسی را به‌طور پایدار رندر نمی‌کند؛ «PDF لاتین مجاز» مستند شد.
+/// متن‌های عنوان/ردیف فارسی‌اند و دست نمی‌خورند.
+/// </summary>
 public static class PdfExporter
 {
     static PdfExporter() => QuestPDF.Settings.License = LicenseType.Community;
