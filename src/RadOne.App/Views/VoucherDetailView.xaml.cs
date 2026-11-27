@@ -43,7 +43,7 @@ public partial class VoucherDetailView : UserControl
             Domain.Enums.VoucherState.Draft => "موقت",
             Domain.Enums.VoucherState.Posted => "قطعی",
             Domain.Enums.VoucherState.Reconciled => "منطبق",
-            _ => _voucher.State.ToString()
+            _ => RadOne.App.Services.PersianEnum.T(_voucher.State)
         };
         StateBadge.Background = _voucher.State == Domain.Enums.VoucherState.Draft
             ? (System.Windows.Media.Brush)FindResource("Brush.Accent")
