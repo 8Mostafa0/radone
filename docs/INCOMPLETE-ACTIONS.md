@@ -68,8 +68,8 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **U3** | الحاق رسمی سناریوهای ۸.۵–۸.۱۸ به `ACCEPTANCE.md` | بالا | سند | ⬜ باز |
 | **U4** | رفع تناقض شماره/وضعیت در `FOLLOWUP-ACTIONS` (R6c) و تیتر گزارش‌ها (R1–R5) | متوسط | سند | ⬜ باز |
 | **U5** | تأیید/ثبت مجدد Smoke پس از U1 و رفرش artifacts در صورت نیاز | متوسط | تأیید | ⬜ باز |
-| **U6** | نقش ناوبری غنی‌تر از `IsSystemAdmin` | پایین | کد | ✅ `46399d7` (user_company_roles) |
-| **U7** | مهاجرت `FiscalYearsView` به ViewModel | پایین | کد | ✅ `d9dd343` (U23) |
+| **U6** | نقش ناوبری غنی‌تر از `IsSystemAdmin` | پایین | کد | ✅ `46399d7` (user_company_roles) — جزئیات §2 هم‌تراز |
+| **U7** | مهاجرت `FiscalYearsView` به ViewModel | پایین | کد | ✅ `d9dd343` (U23) — جزئیات §2 هم‌تراز |
 | **U8** | تصمیم درباره `docs/UI-UX-RENDER-AUDIT.md` — کامیت یا حذف (اختیاری) | پایین | سند/گیت | ⬜ اختیاری |
 | **U9** | بازبینی دستی زندهٔ GUI (۸.۱۲ / جریان کامل ۸.۱۶) توسط کاربر نهایی | متوسط | پذیرش | ⬜ بیرونی |
 | **U10** | تم تاریک (I2) | — | خارج دامنه | خارج دامنه |
@@ -163,7 +163,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **محل** | `SessionContext.cs` · `MainWindow.ApplyRoleFilter` · لایه Application/DTO در صورت نیاز |
 | **معیار پذیرش** | دست‌کم ۲ نقش متفاوت، آیتم‌های ناوبری متفاوت ببینند؛ مجوز نهایی Domain |
 | **کامیت** | `U6: feat — richer role model for navigation filter` |
-| **وضعیت** | ⬜ اختیاری باز |
+| **وضعیت** | ✅ `46399d7` — `user_company_roles` + `SessionContext.IsManager/IsAccountant` + `ApplyRoleFilter` (همان جدول §1) |
 
 ---
 
@@ -176,7 +176,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 | **چرا باز** | R6b / پیشنهاد مرحله بعد؛ P3 مداوم. |
 | **معیار پذیرش** | رفتار کاربر ثابت + بیلد سبز + تست‌ها پاس |
 | **کامیت** | `U7: refactor — migrate FiscalYearsView to ViewModel` |
-| **وضعیت** | ⬜ اختیاری باز |
+| **وضعیت** | ✅ `d9dd343` (U23) — سیم‌کشی VM + Reload/Close/Activate/Begin/End (همان جدول §1؛ نازک‌ترکردن کامل‌تر: U34 در `INCOMPLETE-PHASE2-ACTIONS`) |
 
 ---
 
@@ -268,7 +268,7 @@ flowchart TD
 - [ ] **U3** + `U3: docs: …`  
 - [ ] **U4** + `U4: docs: …`  
 - [ ] **U5** + commit مرتبط  
-- [x] U6–U7 انجام شده · U8 در صورت نیاز  
+- [x] U6–U7 انجام شده (جزئیات §2 با جدول §1 هم‌تراز — U35) · U8 در صورت نیاز  
 - [ ] U9 توسط کاربر نهایی  
 - [ ] وضعیت همه ردیف‌های بالا در همین فایل ✅ + `sha`  
 - [ ] `git log` نشان‌دهنده پیشوند/متن **U\<n\>** برای هر اقدام  
