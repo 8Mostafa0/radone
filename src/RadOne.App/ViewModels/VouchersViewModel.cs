@@ -67,7 +67,9 @@ public partial class VouchersViewModel : ObservableObject
             foreach (var v in result.Items)
                 Items.Add(v);
             TotalCount = result.TotalCount;
-            StatusText = $"{PersianFormat.Number(result.TotalCount)} سند";
+            StatusText = result.TotalCount == 0
+                ? "هنوز سندی ثبت نشده — با «+ سند جدید» شروع کنید."
+                : $"{PersianFormat.Number(result.TotalCount)} سند";
         }
         catch (Exception ex)
         {
