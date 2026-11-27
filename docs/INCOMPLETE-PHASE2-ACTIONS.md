@@ -102,7 +102,7 @@ git status
 | **چرا** | U24 فقط Title را در بعضی جاها زده؛ Grid بدون Style یعنی resource ناقص مصرف شده. |
 | **معیار پذیرش** | `rg 'Grid.*PageHeader|StaticResource PageHeader"' src/RadOne.App/Views` → دست‌کم Accounts + CashFlow + Vouchers + Parties |
 | **کامیت** | `U33: style — apply PageHeader grid style to Accounts and CashFlow headers` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده — ۴ Grid |
 
 ---
 
@@ -235,7 +235,7 @@ git status
 
 ## ۵. چک‌لیست پایان (اجراکننده)
 
-- [ ] **U33** + commit  
+- [x] **U33** + commit  
 - [ ] **U35** + commit  
 - [ ] **U1** + commit  
 - [ ] **U2**، **U3** + commit  
