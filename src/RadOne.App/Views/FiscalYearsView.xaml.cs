@@ -127,21 +127,22 @@ public partial class FiscalYearsView : UserControl
         await _vm.BeginReopenCommand.ExecuteAsync(null);
         StatusText.Text = _vm.StatusText;
         await ReloadAsync();
-        // U1: بدون MessageBox لیست گام‌ها — فقط نوار وضعیت + چک‌لیست زنده
-        if (_vm.StatusText.Contains("نشست بازگشایی", StringComparison.Ordinal))
+        // U1+U40: بدون MessageBox — فقط نوار وضعیت + چک‌لیست زنده با پرچم صریح
+        if (_vm.LastBeginReopenSucceeded)
             UpdateReopenChecklist(sessionActive: true, step1: true, step2: true, step3: false);
     }
 
     private async void EndReopen_Click(object sender, RoutedEventArgs e)
     {
         await _vm.EndReopenCommand.ExecuteAsync(null);
-        var success = _vm.StatusText.Contains("پایان", StringComparison.Ordinal);
+        // U40: موفقیت از پرچم VM، نه Contains روی متن
+        var success = _vm.LastEndReopenSucceeded;
         if (success)
         {
             // U1: تیک گام‌های ۴ و ۵ پیش از مخفی‌سازی تا کاربر آن‌ها را ببیند
             UpdateReopenChecklist(sessionActive: true, step1: true, step2: true, step3: true, step4: true, step5: true);
             StatusText.Text = "گام ۴–۵ انجام شد — بازگشایی پایان یافت.";
-            await Task.Delay(700);
+            await Task.Delay(900);
             UpdateReopenChecklist(sessionActive: false);
         }
         else

@@ -19,6 +19,12 @@ public partial class FiscalYearsViewModel : ObservableObject
     [ObservableProperty] private FiscalYearDto? _selected;
     [ObservableProperty] private bool _canManage;
 
+    /// <summary>U40: پرچم صریح — موفقیت آخرین BeginReopen (بدون وابستگی به متن StatusText).</summary>
+    [ObservableProperty] private bool _lastBeginReopenSucceeded;
+
+    /// <summary>U40: پرچم صریح — موفقیت آخرین EndReopen.</summary>
+    [ObservableProperty] private bool _lastEndReopenSucceeded;
+
     public FiscalYearsViewModel(IFiscalYearService years, SessionContext session)
     {
         _years = years;
@@ -93,6 +99,7 @@ public partial class FiscalYearsViewModel : ObservableObject
     [RelayCommand]
     private async Task BeginReopenAsync()
     {
+        LastBeginReopenSucceeded = false;
         if (Selected is null) return;
         if (!_session.IsManager)
         {
@@ -109,6 +116,7 @@ public partial class FiscalYearsViewModel : ObservableObject
         try
         {
             var r = await _years.BeginReopenAsync(Selected.Id, _session.UserId ?? 1, reason);
+            LastBeginReopenSucceeded = true;
             StatusText = $"نشست بازگشایی آغاز شد — {r.Steps.Count} گام";
             await ReloadAsync();
         }
@@ -121,9 +129,11 @@ public partial class FiscalYearsViewModel : ObservableObject
     [RelayCommand]
     private async Task EndReopenAsync()
     {
+        LastEndReopenSucceeded = false;
         try
         {
             await _years.EndReopenAsync(_session.UserId ?? 1);
+            LastEndReopenSucceeded = true;
             StatusText = "بازگشایی پایان یافت.";
             await ReloadAsync();
         }
