@@ -1,4 +1,4 @@
-﻿# اسکریپت ممیزی بصری: اجرای RadOne و اسکرین‌شات تک‌تک صفحات
+# اسکریپت ممیزی بصری: اجرای RadOne و اسکرین‌شات تک‌تک صفحات
 # استفاده: powershell -File scripts/Capture-Ui.ps1 -OutDir artifacts/ui-audit
 param(
     [string]$ExePath = "",
@@ -214,20 +214,55 @@ $pid2 = $proc.Id
 Log "pid: $pid2"
 
 try {
-    # ۱) پنجره ورود
-    $login = Wait-Window $pid2 '*ورود*' 40
-    if (-not $login) { throw 'login window not found' }
+    # ۱) پنجره ورود — از MainWindowHandle پروسه (پایدارتر از UIA در این محیط)
+    $loginHwnd = [IntPtr]::Zero
+    $dl = (Get-Date).AddSeconds(30)
+    while ((Get-Date) -lt $dl -and $loginHwnd -eq [IntPtr]::Zero) {
+        try {
+            $pr = Get-Process -Id $pid2 -ErrorAction Stop
+            Log "wait: title='$($pr.MainWindowTitle)' handle=$($pr.MainWindowHandle)"
+            $hit = $pr.MainWindowTitle.Contains([char]0x0648 + [string][char]0x0631 + [string][char]0x0648 + [string][char]0x062F)
+            Log "  hit=$hit"
+            if ($hit) { $loginHwnd = [IntPtr]$pr.MainWindowHandle; Log "  assigned=$loginHwnd" }
+        } catch { Log "wait err: $($_.Exception.Message)" }
+        if ($loginHwnd -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 400 }
+    }
+    if ($loginHwnd -eq [IntPtr]::Zero) { throw 'login window not found' }
+    Log "login hwnd=$loginHwnd"
     Start-Sleep -Milliseconds 800
-    Capture-Window ([IntPtr]$login.Current.NativeWindowHandle) (Join-Path $OutDir '01-login.png')
+    Capture-Window $loginHwnd (Join-Path $OutDir '01-login.png')
 
-    $lb = Find-Element $login 'LoginButton'
-    if (-not (Invoke-Element $lb)) { throw 'LoginButton not invokable' }
-    Log 'login clicked'
+    # U14: تایپ رمز و کلیک ورود با UIA (تلاش) یا SendKeys
+    try {
+        [CapWin]::SetForegroundWindow($loginHwnd) | Out-Null
+        Start-Sleep -Milliseconds 300
+        # تب تا فیلد رمز: معمولاً Username اول است → Tab → رمز
+        [System.Windows.Forms.SendKeys]::SendWait("{TAB}")
+        Start-Sleep -Milliseconds 200
+        [System.Windows.Forms.SendKeys]::SendWait("RadOne@1405")
+        Start-Sleep -Milliseconds 300
+        [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
+        Log 'login via SendKeys'
+    } catch { Log "SendKeys failed: $($_.Exception.Message)" }
 
     # ۲) ابتدا پنجره اصلی، سپس ویزارد اولین اجرا (کمی بعد از نمایش main می‌آید)
-    $main = Wait-Window $pid2 '*رادوان — نرم‌افزار حسابداری*' 30
-    if (-not $main) { throw 'main window not found' }
-    Log 'main window ready'
+    $main = Wait-Window $pid2 '*رادوان*' 30
+    if (-not $main) {
+        # fallback: بررسی MainWindowTitle
+        $ok = $false
+        $dl2 = (Get-Date).AddSeconds(15)
+        while ((Get-Date) -lt $dl2 -and -not $ok) {
+            try {
+                $pr = Get-Process -Id $pid2 -ErrorAction Stop
+                if ($pr.MainWindowTitle -like '*رادوان*' -and $pr.MainWindowTitle -notlike '*ورود*') { $ok = $true }
+            } catch {}
+            if (-not $ok) { Start-Sleep -Milliseconds 400 }
+        }
+        if (-not $ok) { throw 'main window not found' }
+        Log 'main window ready (via title)'
+    } else {
+        Log 'main window ready'
+    }
     Start-Sleep -Milliseconds 1000
 
     # ویزارد اولین اجرا — UIA پنجره‌اش را نمی‌بیند؛ با Win32 عنوان «شروع رادوان»
