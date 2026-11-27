@@ -375,4 +375,17 @@
         <Setter Property="TextWrapping" Value="Wrap" />
         <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
+
+    <!-- U18: هدر مشترک صفحه — عنوان + اکشن -->
+    <Style x:Key="PageHeader" TargetType="Grid">
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+
+    <Style x:Key="PageHeader.Title" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Persian}" />
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Ink}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
 </ResourceDictionary>

@@ -1,3 +1,4 @@
+using RadOne.App.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
 using RadOne.Application.Abstractions;
@@ -10,6 +11,7 @@ namespace RadOne.App.Views;
 public partial class FiscalYearsView : UserControl
 {
     private readonly IFiscalYearService _years;
+    private readonly FiscalYearsViewModel? _vm;
     private readonly SessionContext _session;
     private FiscalYearDto? _selected;
 
