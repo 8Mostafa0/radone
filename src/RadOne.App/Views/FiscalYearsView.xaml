@@ -41,7 +41,7 @@
                             <DataGridTextColumn Header="از" Binding="{Binding StartDate}" Width="100" />
                             <DataGridTextColumn Header="تا" Binding="{Binding EndDate}" Width="100" />
                             <DataGridTextColumn Header="وضعیت" Binding="{Binding Status}" Width="140" />
-                            <DataGridCheckBoxColumn Header="ثبت مجاز" Binding="{Binding AllowsVoucherEntry}" Width="90" />
+                            <DataGridCheckBoxColumn Header="ثبت مجاز" Binding="{Binding AllowsVoucherEntry, Mode=OneWay}" Width="90" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
