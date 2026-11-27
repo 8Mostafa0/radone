@@ -15,7 +15,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="صورت جریان وجوه" Style="{StaticResource Text.Title}" />
+            <TextBlock Grid.Column="0" Text="صورت جریان وجوه" Style="{StaticResource PageHeader.Title}" />
             <Button Grid.Column="1" Content="اجرای گزارش" Style="{StaticResource Button.Primary}"
                     Click="Run_Click" />
         </Grid>

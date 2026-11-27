@@ -14,7 +14,7 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="سرفصل‌ها (حساب‌ها)" Style="{StaticResource Text.Title}" />
+            <TextBlock Grid.Column="0" Text="سرفصل‌ها (حساب‌ها)" Style="{StaticResource PageHeader.Title}" />
             <Button Grid.Column="1" Content="+ سرفصل جدید" Style="{StaticResource Button.Primary}"
                     Click="NewAccount_Click" />
         </Grid>
