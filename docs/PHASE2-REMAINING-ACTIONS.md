@@ -122,7 +122,7 @@ git status
 | **چرا** | ZIP مورخ ۱۹ نوامبر است؛ فاز ۲ در ۲۷ نوامبر. |
 | **معیار پذیرش** | `LastWriteTime` zip ≥ تاریخ آخرین کامیت محصولی فاز ۲ |
 | **کامیت** | `U25: chore — rebuild release package after phase2` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده — zip/exe تازه + Release smoke |
 
 ---
 
@@ -247,7 +247,7 @@ git status
 
 - [x] **U23** + commit + بیلد بدون CS0169  
 - [x] **U26** + commit  
-- [ ] **U25** + commit  
+- [x] **U25** + commit  
 - [ ] **U24** + commit  
 - [ ] **U31** + commit  
 - [ ] U27–U30، U32 در صورت اولویت  
