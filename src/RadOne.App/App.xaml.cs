@@ -96,10 +96,23 @@ public partial class App : WpfApplication
                 try
                 {
                     using var scope = Services.CreateScope();
+                    var session = scope.ServiceProvider.GetRequiredService<SessionContext>();
+                    // فقط با شرکت فعال (پس از لاگین/انتخاب)
+                    if (session.Company is null)
+                        continue;
                     var backup = scope.ServiceProvider.GetRequiredService<Application.Abstractions.IBackupService>();
-                    await backup.BackupNowAsync(new Application.DTOs.CreateBackupRequest(0, "خودکار"));
+                    await backup.BackupNowAsync(new Application.DTOs.CreateBackupRequest(session.Company.Id, "خودکار"));
                 }
-                catch { /* بی‌صدا — در صورت نیاز لاگ بعدی */ }
+                catch (Exception ex)
+                {
+                    try
+                    {
+                        System.IO.File.AppendAllText(
+                            System.IO.Path.Combine(AppContext.BaseDirectory, "radone-ui-errors.log"),
+                            $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] BACKUP: {ex}\n\n");
+                    }
+                    catch { }
+                }
             }
         });
     }
