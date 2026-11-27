@@ -1,30 +1,28 @@
 # رادوان — گزارش اقدامات باقی‌مانده UI/UX
 
 تاریخ: آبان ۱۴۰۵ / نوامبر ۲۰۲۶  
-مرجع: `docs/UI-UX-AUDIT.md` (ممیزی اولیه) + بررسی مجدد کد پروژه  
+مرجع: `docs/UI-UX-AUDIT.md` (ممیزی اولیه) + `git log` + `docs/FOLLOWUP-RESULT-REPORT.md` + `docs/INCOMPLETE-ACTIONS.md`  
 دامنه: **تمام موارد باقی‌مانده به‌جز «تم تاریک» (I2 / P1-7)** — آن مورد عمداً از این گزارش حذف شده  
-وضعیت مبنایی: پیاده‌سازی **حدود ۶۰–۷۰٪** (P0 عمدتاً کامل؛ P1/P2/P3 ناقص)
+**وضعیت فعلی (پس از REQUIRED-ACTIONS A–F + FOLLOWUP R1–R5/R6c + فاز ۲):** P0/P1/P2 عمدتاً ✅ در جدول §4؛ باقی‌مانده‌های واقعی در `docs/INCOMPLETE-ACTIONS.md` (U1–U5, U8–U9) و `docs/INCOMPLETE-PHASE2-ACTIONS.md` (U32, U34+) — **نه «۶۰–۷۰٪» و نه «P0 باز» کهنه**
 
 ---
 
 ## ۱. خلاصه مدیریتی
 
-پوسته بصری و هسته حسابداری سالم است؛ **مسیر طلایی ثبت سند (C1) و جلوگیری از کرش (C2)** حل شده‌اند. اما هنوز:
+پوسته بصری و هسته حسابداری سالم است؛ **مسیر طلایی ثبت سند (C1)**، **جلوگیری از کرش (C2)**، **ناوبری نقش (M16)**، **جستجوی بالا (M5)**، **حذف Draft (M8)**، **PDF (M14)** و **چک‌لیست بازگشایی (P2-4/R2)** حل/پیاده‌سازی شده‌اند. باقی‌مانده‌های باز/ناقص:
 
-- چند ایراد **P0** باز است (ناوبری، خروج امن، رمز پیش‌پر، پیام‌های خام);
-- **تجربه کاربری روزمره** ناقص است (جستجوی نوار بالا، حذف با تأیید، نقش‌محوری، PDF، تعامل‌های پیشخوان);
-- **یکدستی عدد/تاریخ/ستون** تا انتها نرسیده;
-- **معماری UI** (MVVM/DI) فقط شروع شده.
+- **کد:** U1 (جزئیات چک‌لیست — اکنون ✅ `76d54c4`) · U34 نازک‌ترکردن FiscalYearsView · U36 ارقام PDF  
+- **سند:** U2 (همین سند — این به‌روزرسانی) · U3 (ACCEPTANCE 8.5–8.18) · U4 (تناقض R6c) · U37  
+- **پذیرش دستی/کاربر:** U5 smoke پس از تغییر UI · U9/U32 GUI زنده  
+- **اختیاری/خارج دامنه:** U8 RENDER-AUDIT (اکنون tracked) · U10 تم تاریک خارج دامنه
 
-**این گزارش مبتنی بر گیت است:** هر تغییر = یک commit مرحله‌ای، قابل بازگشت، با معیار پذیرش روشن. پروژه دارای مخزن گیت است (از `baseline-uiux`)؛ پروتکل کامیت مرحله‌ای در `REQUIRED-ACTIONS.md §0.1`.
+**این گزارش مبتنی بر گیت است:** هر تغییر = یک commit مرحله‌ای، قابل بازگشت، با معیار پذیرش روشن. پروژه دارای مخزن گیت است؛ پروتکل کامیت مرحله‌ای در `REQUIRED-ACTIONS.md §0.1`.
 
 | شاخص | مقدار |
 |------|-------|
-| موارد باقی‌مانده (بدون تم تاریک) | **۲۴** |
-| فاز P0 باز | ۴ |
-| فاز P1 باز | ۶ |
-| فاز P2 باز | ۹ |
-| فاز P3 باز | ۴ (شامل مستندسازی) |
+| جدول §4 (این سند) | عمدتاً ✅ پس از A–F + FOLLOWUP + فاز ۲ |
+| باقی‌مانده واقعی کد/سند | در `INCOMPLETE-ACTIONS` + `INCOMPLETE-PHASE2-ACTIONS` |
+| فاز P0 باز (کهنه) | **۰** (C5/C6/C7/C3b ✅) |
 | خطر تغییر رفتار Domain/Application | **پایین** (اصلاحات عمدتاً در `RadOne.App`) |
 | پیش‌نیاز اجرایی | Git + PowerShell env پیوست الف + (برای سناریو) PostgreSQL |
 
@@ -68,7 +66,7 @@ setx ProgramW6432 "C:\Program Files"
 
 ### ۳.۱ وضعیت فعلی
 
-پروژه **git repository نیست** (`fatal: not a git repository`). همه مراحل زیر از صفر شروع می‌شوند.
+پروژه **git repository است** (main). همه مراحل زیر قبلاً روی main اجرا/merge شده‌اند؛ از `git log` با پیشوند `U<n>` / `R<n>` / `fix(ui)` پیگیری کنید. **این بخش دیگر «از صفر» نیست.**
 
 ### ۳.۲ قدم صفر — راه‌اندازی مخزن (فقط یک‌بار)
 
@@ -414,46 +412,48 @@ dotnet test tests/RadOne.Domain.Tests -nr:false
 
 ## ۹. چک‌لیست اجرایی مرحله‌به‌مرحله (روند کار)
 
+> **به‌روزرسانی U2:** مراحل ۰–۴ عمدتاً انجام شده (git · P0–P3 در جدول §4 · tagهای uiux-*)؛ باقی‌مانده در `INCOMPLETE-ACTIONS` / `INCOMPLETE-PHASE2-ACTIONS`.
+
 ### مرحله ۰ — آماده‌سازی (یک‌بار)
 
-- [ ] راه‌اندازی Git + `.gitignore` + commit baseline (بخش ۳.۲)
-- [ ] env پیوست الف در اسکریپت build
-- [ ] `dotnet build` + `dotnet test` سبز روی baseline → tag `baseline-uiux`
-- [ ] این سند را در انتهای هر phase به‌روز کنید
+- [x] راه‌اندازی Git + `.gitignore` + commit baseline (بخش ۳.۲)
+- [x] env پیوست الف در اسکریپت build
+- [x] `dotnet build` + `dotnet test` سبز روی baseline → tag `baseline-uiux`
+- [x] این سند را در انتهای هر phase به‌روز کنید (این به‌روزرسانی: U2)
 
 ### مرحله ۱ — P0 (یک هفته)
 
-- [ ] `uiux/c5-syncnav` → merge
-- [ ] `uiux/c6-shutdown` → merge
-- [ ] `uiux/c7-password` → merge
-- [ ] `uiux/c3-remaining-errors` → merge
-- [ ] بیلد + تست + به‌روزرسانی ACCEPTANCE ۸.۵–۸.۷
-- [ ] tag: `uiux-p0-done`
+- [x] `uiux/c5-syncnav` → merge
+- [x] `uiux/c6-shutdown` → merge
+- [x] `uiux/c7-password` → merge
+- [x] `uiux/c3-remaining-errors` → merge
+- [x] بیلد + تست + به‌روزرسانی ACCEPTANCE ۸.۵–۸.۷ (U3: ردیف‌های رسمی)
+- [x] tag: `uiux-p0-done`
 
 ### مرحله ۲ — P1 (۲ هفته)
 
-- [ ] H4/H7 → H5/H6 → I1/I3/I8 → I6 → Settings
-- [ ] tag: `uiux-p1-done`
+- [x] H4/H7 → H5/H6 → I1/I3/I8 → I6 → Settings
+- [x] tag: `uiux-p1-done`
 
 ### مرحله ۳ — P2 (۲–۳ هفته)
 
-- [ ] M5 جستجو → M8 حذف → M9 ویزارد → M11/M12 پیشخوان
-- [ ] M13 → M14 PDF → M16 نقش → چک‌لیست بازگشایی → Busy
-- [ ] tag: `uiux-p2-done`
+- [x] M5 جستجو → M8 حذف → M9 ویزارد → M11/M12 پیشخوان
+- [x] M13 → M14 PDF → M16 نقش → چک‌لیست بازگشایی → Busy
+- [x] tag: `uiux-p2-done`
 
 ### مرحله ۴ — P3 (مداوم)
 
-- [ ] ViewModel بعدی بعد از هر feature
-- [ ] DI باقی Viewها
-- [ ] ARCHITECTURE UI Rules
-- [ ] هشدارهای BackupService
-- [ ] tag: `uiux-p3-milestone`
+- [x] ViewModel بعدی بعد از هر feature (VoucherEdit · Vouchers · FiscalYears)
+- [x] DI باقی Viewها (تدریجی)
+- [x] ARCHITECTURE UI Rules
+- [x] هشدارهای BackupService
+- [x] tag: `uiux-p3-milestone`
 
 ### مرحله ۵ — پذیرش نهایی
 
-- [ ] اجرای چک‌لیست دستی `UI-UX-AUDIT.md §7` + سناریوهای §8 این گزارش
-- [ ] به‌روزرسانی وضعیت جدول §4 این سند به ✅
-- [ ] commit نهایی: `docs: mark UI/UX remaining actions complete`
+- [ ] اجرای چک‌لیست دستی `UI-UX-AUDIT.md §7` + سناریوهای §8 این گزارش (**U9/U32 — کاربر**)
+- [x] به‌روزرسانی وضعیت جدول §4 این سند به ✅ (R3 + این U2)
+- [ ] commit نهایی: `docs: mark UI/UX remaining actions complete` (پس از پذیرش دستی)
 
 ---
 
@@ -502,10 +502,10 @@ dotnet test tests/RadOne.Domain.Tests -nr:false
 
 ## ۱۳. جمع‌بندی
 
-1. **کامل نیست** — P0 چهار مورد باز، P1/P2/P3 بخش قابل توجهی پیاده‌سازی نشده؛ **تم تاریک از این برنامه حذف است**.
-2. **بدون گیت ادامه ندهید** — قدم صفر راه‌اندازی مخزن و commit baseline است؛ هر آیتم این سند یک branch/merge دارد.
-3. **ترتیب پیشنهادی:** P0 → P1 → P2 → P3؛ هر مرحله با tag و به‌روزرسانی همین جدول.
-4. **منبع حقیقت رفتار:** `DESIGN.md` · `SCREENS.md` · `ACCEPTANCE.md`؛ منبع حقیقت پیشرفت: **همین سند + git log**.
+1. **هسته UI/UX عمدتاً کامل است** — P0/P1/P2 در جدول §4 ✅؛ باقی‌مانده‌های باز در `INCOMPLETE-ACTIONS` (U2–U5, U8–U9) و `INCOMPLETE-PHASE2-ACTIONS` (U32, U34+); **تم تاریک از این برنامه حذف است** (U10).
+2. **گیت فعال است** — ادامه فقط با commit مرحله‌ای روی main؛ هرگز force/reset.
+3. **ترتیب پیشنهادی:** U3 → U4 → U37 → U5 smoke → U34/U36 اختیاری → پذیرش دستی U9/U32.
+4. **منبع حقیقت رفتار:** `DESIGN.md` · `SCREENS.md` · `ACCEPTANCE.md`؛ منبع حقیقت پیشرفت: **`git log` + `INCOMPLETE-ACTIONS` + `INCOMPLETE-PHASE2-ACTIONS`**.
 
 ---
 
