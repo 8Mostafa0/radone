@@ -1,0 +1,99 @@
+# گزارش نتیجه اقدامات — PHASE2-REMAINING (U23–U32)
+
+**تاریخ اجرا:** آبان ۱۴۰۵  
+**اجراکننده:** AI  
+**مرجع دستور:** `docs/PHASE2-REMAINING-ACTIONS.md`  
+**وضعیت کلی:** ✅ **U23–U31 کامل · U32 باز (پذیرش دستی GUI)**
+
+---
+
+## ۱. خلاصه نتیجه
+
+| شماره | موضوع | نتیجه | کامیت |
+|-------|--------|-------|-------|
+| **U23** | سیم‌کشی واقعی `FiscalYearsViewModel` + حذف CS0169 | ✅ | `d9dd343` |
+| **U24** | مصرف `PageHeader` در ۴ View (۶ hit) | ✅ | `b2858f8` · `105acf1` |
+| **U25** | بازساخت Release (exe+zip تازه + smoke) | ✅ | `7ba43c0` |
+| **U26** | اصلاح ادعاهای PHASE2-COMPLETION و STATUS | ✅ | `ea0c0f2` |
+| **U27** | PDF صورت جریان وجوه | ✅ | `e527db2` |
+| **U28** | تست CashFlow + نقش‌ها (۳ تست جدید) | ✅ | `6128fb6` |
+| **U29** | وضعیت/تاریخ فارسی در انتخاب سال | ✅ (در U23) | `d9dd343` |
+| **U30** | لاگ بکاپ + فیلتر شرکت فعال | ✅ | `5edd5a5` |
+| **U31** | تیک U6/U7 در `INCOMPLETE-ACTIONS` | ✅ | `6e5d043` |
+| **U32** | پذیرش دستی GUI | ⬜ باز (نیاز محیط/کاربر) | — |
+
+**تگ:** `phase2-remaining-done`
+
+---
+
+## ۲. جزئیات مهم
+
+### U23 — ViewModel واقعی
+- `FiscalYearsView` حالا `FiscalYearsViewModel` را inject می‌کند
+- `DataContext = _vm` · هندلرها به `RelayCommand` وصل‌اند
+- **CS0169 صفر** (Rebuild: 0 هشدار)
+- U29 هم همین‌جا انجام شد: `PersianEnum.T` + `PersianFormat` در SelectedInfo
+
+### U24 — PageHeader مصرف‌شده
+`CashFlowView` · `VouchersView` · `AccountsView` → `Style="{StaticResource PageHeader}"`
+
+### U25 — بسته تازه
+```
+EXE: 2026-11-27 19:55
+ZIP: 2026-11-27 19:55 (~41.6 MB)
+Release Smoke: OK
+```
+
+### U27–U28 — PDF و تست
+- `PdfExporter.CashFlow` + دکمه «خروجی PDF» در `CashFlowView`
+- `Phase2Tests`: CashFlow (ورودی/خروجی/خالص) + `UserCompanyRole` (IsManager/IsAccountant/CanEditVoucher)
+
+### U30 — بکاپ
+- فقط با **شرکت فعال** (نه CompanyId=0)
+- خطا در `radone-ui-errors.log` (بی‌صدا نیست)
+
+---
+
+## ۳. شواهد کیفیت (اجرای نهایی)
+
+```
+Build:        exit 0
+Warnings:     0 (پس از U23)
+Domain:       71 / 71  ✅
+Integration:  15 / 15  ✅  (+3 تست فاز ۲)
+Smoke:        Debug ✓ · Release ✓
+Tag:          phase2-remaining-done
+```
+
+---
+
+## ۴. کامیت‌های این چرخه
+
+```
+1a08443 docs: add phase2 remaining actions U23-U32
+d9dd343 U23: refactor — wire FiscalYearsView to FiscalYearsViewModel
+ea0c0f2 U26: docs — qualify phase2 completion claims
+7ba43c0 U25: chore — rebuild release package after phase2
+b2858f8 U24: style — apply PageHeader to cash flow and list headers
+105acf1 U24: docs — mark PageHeader applied
+6e5d043 U31: docs — update U6/U7 statuses
+e527db2 U27: feat — PDF export for cash flow
+6128fb6 U28: test — cash flow and company role coverage
+5edd5a5 U30: fix — scheduled backup logging and filter
+14c6d8f docs: mark U27-U30 done
+```
+
+---
+
+## ۵. باقی‌مانده
+
+| مورد | وضعیت |
+|------|-------|
+| **U32** پذیرش دستی GUI فاز ۲ | ⬜ — نیاز به اجرای زنده توسط کاربر (نقش غیرمدیر، جریان وجوه) |
+| **U1–U5، U8–U9** در `INCOMPLETE-ACTIONS` | ⬜ باز (همان شماره‌های قدیمی) |
+| **U10** تم تاریک | خارج دامنه |
+| **فاز ۳** | آماده شروع |
+
+---
+
+*گزارش بر اساس `git log` و اجرای تازه build/test/smoke.*
