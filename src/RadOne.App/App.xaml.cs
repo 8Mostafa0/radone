@@ -56,6 +56,7 @@ public partial class App : WpfApplication
         sc.AddTransient<Views.ApprovalView>();
         sc.AddTransient<Views.InventoryView>();
         sc.AddTransient<Views.FinancialStatementsView>();
+        sc.AddTransient<Views.CashFlowView>();
         sc.AddTransient<Views.VoucherDetailView>();
         sc.AddRadOneInfrastructure();
         sc.AddSingleton<LoginWindow>();

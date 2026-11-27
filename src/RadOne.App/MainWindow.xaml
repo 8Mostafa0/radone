@@ -97,6 +97,12 @@
                                  Content="گزارش‌ها"
                                  GroupName="Nav"
                                  Checked="Nav_Checked" />
+                                        <RadioButton x:Name="NavCashFlow"
+                                 Style="{StaticResource Nav.Item}"
+                                 Tag="💰"
+                                 Content="جریان وجوه"
+                                 GroupName="Nav"
+                                 Checked="Nav_Checked" />
                     <RadioButton x:Name="NavFinancial"
                                  Style="{StaticResource Nav.Item}"
                                  Tag="📑"

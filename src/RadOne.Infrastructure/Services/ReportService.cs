@@ -159,6 +159,44 @@ public sealed class ReportService : IReportService
         return new AccountBalanceReport(company.Name, fy.Label, toDate.ToString(), rows);
     }
 
+    public async Task<CashFlowReport> CashFlowAsync(ReportFilter filter, CancellationToken ct = default)
+    {
+        var (company, fy, fromDate, toDate) = await ResolveAsync(filter, ct);
+
+        // حساب‌های نقدی/بانک (دارایی‌های نقدی): کد 11 صندوق، 12 بانک یا نام حاوی صندوق/بانک/نقد
+        var cashAccounts = await _db.Accounts.AsNoTracking()
+            .Where(a => a.CompanyId == company.Id && a.IsActive && a.AccountType == AccountType.Asset)
+            .Where(a => a.Code.StartsWith("11") || a.Code.StartsWith("12") ||
+                        a.Name.Contains("صندوق") || a.Name.Contains("بانک") || a.Name.Contains("نقد"))
+            .ToListAsync(ct);
+        var cashIds = cashAccounts.Select(a => a.Id).ToList();
+
+        var balances = await BalanceMapAsync(company.Id, fromDate, toDate, includeToDate: true, ct);
+
+        var inflows = new List<CashFlowLine>();
+        var outflows = new List<CashFlowLine>();
+
+        foreach (var a in cashAccounts)
+        {
+            var pair = balances.TryGetValue(a.Id, out var v) ? v : (0m, 0m);
+            var mD = pair.Item1;
+            var mC = pair.Item2;
+            var net = mD - mC;
+            if (net > 0)
+                inflows.Add(new CashFlowLine(a.Code, a.Name, net, 0));
+            else if (net < 0)
+                outflows.Add(new CashFlowLine(a.Code, a.Name, 0, -net));
+        }
+
+        var totalIn = inflows.Sum(i => i.Inflow);
+        var totalOut = outflows.Sum(o => o.Outflow);
+
+        return new CashFlowReport(
+            company.Name, fy.Label, fromDate.ToString(), toDate.ToString(),
+            inflows, outflows, totalIn, totalOut, totalIn - totalOut);
+    }
+
+
     private async Task<(Company Company, FiscalYear Fy, SolarDate From, SolarDate To)>
         ResolveAsync(ReportFilter filter, CancellationToken ct)
     {

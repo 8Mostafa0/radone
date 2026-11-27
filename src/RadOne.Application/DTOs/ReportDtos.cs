@@ -63,3 +63,22 @@ public record ReportFilter(
     long FiscalYearId,
     string? FromDate = null,
     string? ToDate = null);
+
+// ---- صورت جریان وجوه ----
+
+public record CashFlowLine(
+    string AccountCode,
+    string AccountName,
+    decimal Inflow,   // ورودی (بدهکار در حساب دارایی/نقدی)
+    decimal Outflow); // خروجی (بستانکار)
+
+public record CashFlowReport(
+    string CompanyName,
+    string FiscalYearLabel,
+    string FromDate,
+    string ToDate,
+    IReadOnlyList<CashFlowLine> Inflows,
+    IReadOnlyList<CashFlowLine> Outflows,
+    decimal TotalInflow,
+    decimal TotalOutflow,
+    decimal NetCashFlow);

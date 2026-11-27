@@ -98,6 +98,7 @@ public interface IReportService
     Task<TrialBalanceReport> TrialBalanceAsync(ReportFilter filter, CancellationToken ct = default);
     Task<JournalReport> GeneralLedgerAsync(ReportFilter filter, CancellationToken ct = default);
     Task<AccountBalanceReport> AccountBalancesAsync(ReportFilter filter, CancellationToken ct = default);
+    Task<CashFlowReport> CashFlowAsync(ReportFilter filter, CancellationToken ct = default);
 }
 
 public interface IAuditQueryService
