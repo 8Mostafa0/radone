@@ -48,12 +48,25 @@ public partial class DashboardView : UserControl
 
             RecentGrid.ItemsSource = d.RecentVouchers;
 
-            // نمودار نسبی
+            // U17: نمودار — فقط وقتی داده هست نوار نشان بده
+            var hasData = d.RevenueThisYear > 0 || d.ExpenseThisYear > 0;
             var max = Math.Max(d.RevenueThisYear, Math.Max(d.ExpenseThisYear, 1));
-            BarRevenue.Height = Math.Max(8, 60 * (double)(d.RevenueThisYear / max));
-            BarExpense.Height = Math.Max(8, 60 * (double)(d.ExpenseThisYear / max));
-            BarRevenueLabel.Text = $"درآمد {PersianFormat.Number(d.RevenueThisYear)}";
-            BarExpenseLabel.Text = $"هزینه {PersianFormat.Number(d.ExpenseThisYear)}";
+            if (hasData)
+            {
+                BarRevenue.Height = Math.Max(8, 60 * (double)(d.RevenueThisYear / max));
+                BarExpense.Height = Math.Max(8, 60 * (double)(d.ExpenseThisYear / max));
+            }
+            else
+            {
+                BarRevenue.Height = 0;
+                BarExpense.Height = 0;
+            }
+            BarRevenueLabel.Text = hasData
+                ? $"درآمد {PersianFormat.Number(d.RevenueThisYear)}"
+                : "درآمد: داده‌ای ثبت نشده";
+            BarExpenseLabel.Text = hasData
+                ? $"هزینه {PersianFormat.Number(d.ExpenseThisYear)}"
+                : "هزینه: داده‌ای ثبت نشده";
         }
         catch (Exception ex)
         {
