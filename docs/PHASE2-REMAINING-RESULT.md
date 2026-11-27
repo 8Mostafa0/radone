@@ -3,7 +3,8 @@
 **تاریخ اجرا:** آبان ۱۴۰۵  
 **اجراکننده:** AI  
 **مرجع دستور:** `docs/PHASE2-REMAINING-ACTIONS.md`  
-**وضعیت کلی:** ✅ **U23–U31 کامل · U32 باز (پذیرش دستی GUI)**
+**وضعیت کلی:** ✅ **U23–U31 عمدتاً کامل (U24 با U33 تکمیل شد) · U32 باز (پذیرش دستی GUI)**  
+**منبع باقی‌مانده:** همین سند + `docs/INCOMPLETE-ACTIONS.md` (U1–U5, U8–U9) + `docs/INCOMPLETE-PHASE2-ACTIONS.md` (U34+, U37)
 
 ---
 
@@ -12,15 +13,19 @@
 | شماره | موضوع | نتیجه | کامیت |
 |-------|--------|-------|-------|
 | **U23** | سیم‌کشی واقعی `FiscalYearsViewModel` + حذف CS0169 | ✅ | `d9dd343` |
-| **U24** | مصرف `PageHeader` در ۴ View (۶ hit) | ✅ | `b2858f8` · `105acf1` |
+| **U24** | مصرف `PageHeader` در Viewها | ✅ **جزئی → تکمیل با U33** (۴ Grid: Accounts/CashFlow/Vouchers/Parties) | `b2858f8` · `105acf1` · `d5612dd` · `41d1f2e` |
 | **U25** | بازساخت Release (exe+zip تازه + smoke) | ✅ | `7ba43c0` |
 | **U26** | اصلاح ادعاهای PHASE2-COMPLETION و STATUS | ✅ | `ea0c0f2` |
 | **U27** | PDF صورت جریان وجوه | ✅ | `e527db2` |
 | **U28** | تست CashFlow + نقش‌ها (۳ تست جدید) | ✅ | `6128fb6` |
 | **U29** | وضعیت/تاریخ فارسی در انتخاب سال | ✅ (در U23) | `d9dd343` |
 | **U30** | لاگ بکاپ + فیلتر شرکت فعال | ✅ | `5edd5a5` |
-| **U31** | تیک U6/U7 در `INCOMPLETE-ACTIONS` | ✅ | `6e5d043` |
+| **U31** | تیک U6/U7 در `INCOMPLETE-ACTIONS` | ✅ (جزئیات با U35 هم‌تراز شد) | `6e5d043` · `897d989` |
 | **U32** | پذیرش دستی GUI | ⬜ باز (نیاز محیط/کاربر) | — |
+| **U33** | تکمیل PageHeader روی Grid (ادامه U24) | ✅ | `d5612dd` · `41d1f2e` |
+| **U35** | رفع تناقض داخلی U6/U7 در INCOMPLETE-ACTIONS | ✅ | `897d989` |
+| **U1** | تیک گام ۴–۵ قبل از مخفی + کاهش MessageBox | ✅ | `76d54c4` |
+| **U2/U3/U4/U37** | به‌روزرسانی سند‌ها (remaining / ACCEPTANCE / R6c / همین سند) | ✅ در همین چرخه | (sha در `INCOMPLETE-*`) |
 
 **تگ:** `phase2-remaining-done`
 
@@ -34,14 +39,15 @@
 - **CS0169 صفر** (Rebuild: 0 هشدار)
 - U29 هم همین‌جا انجام شد: `PersianEnum.T` + `PersianFormat` در SelectedInfo
 
-### U24 — PageHeader مصرف‌شده
-`CashFlowView` · `VouchersView` · `AccountsView` → `Style="{StaticResource PageHeader}"`
+### U24/U33 — PageHeader مصرف‌شده
+`CashFlowView` · `VouchersView` · `AccountsView` · `PartiesView` → `Style="{StaticResource PageHeader}"` روی **Grid هدر**
 
 ### U25 — بسته تازه
 ```
 EXE: 2026-11-27 19:55
 ZIP: 2026-11-27 19:55 (~41.6 MB)
 Release Smoke: OK
+# پس از U1: رفرش بسته در U5
 ```
 
 ### U27–U28 — PDF و تست
@@ -52,22 +58,25 @@ Release Smoke: OK
 - فقط با **شرکت فعال** (نه CompanyId=0)
 - خطا در `radone-ui-errors.log` (بی‌صدا نیست)
 
+### U1 — چک‌لیست بازگشایی (پس از این گزارش)
+- قبل از مخفی‌سازی: تیک گام‌های ۴ و ۵ + پیام صریح در نوار وضعیت
+- بدون MessageBox لیست گام‌ها در `Reopen_Click`
+
 ---
 
-## ۳. شواهد کیفیت (اجرای نهایی)
+## ۳. شواهد کیفیت (اجرای نهایی پس از U1)
 
 ```
-Build:        exit 0
-Warnings:     0 (پس از U23)
+Build:        exit 0 (MSBuild Debug)
 Domain:       71 / 71  ✅
 Integration:  15 / 15  ✅  (+3 تست فاز ۲)
-Smoke:        Debug ✓ · Release ✓
+Smoke:        پس از U1 — در U5 ثبت
 Tag:          phase2-remaining-done
 ```
 
 ---
 
-## ۴. کامیت‌های این چرخه
+## ۴. کامیت‌های این چرخه (به‌روزرسانی)
 
 ```
 1a08443 docs: add phase2 remaining actions U23-U32
@@ -81,6 +90,11 @@ e527db2 U27: feat — PDF export for cash flow
 6128fb6 U28: test — cash flow and company role coverage
 5edd5a5 U30: fix — scheduled backup logging and filter
 14c6d8f docs: mark U27-U30 done
+e81ee0a docs: add incomplete phase2 actions U33-U37 report
+d5612dd U33: style — apply PageHeader grid style to Accounts and CashFlow headers
+41d1f2e U33: docs — mark PageHeader grid applied
+897d989 U35: docs — align U6/U7 detail statuses with summary table
+76d54c4 U1: feat — show reopen steps 4-5 before hide; reduce steps MessageBox
 ```
 
 ---
@@ -90,10 +104,11 @@ e527db2 U27: feat — PDF export for cash flow
 | مورد | وضعیت |
 |------|-------|
 | **U32** پذیرش دستی GUI فاز ۲ | ⬜ — نیاز به اجرای زنده توسط کاربر (نقش غیرمدیر، جریان وجوه) |
-| **U1–U5، U8–U9** در `INCOMPLETE-ACTIONS` | ⬜ باز (همان شماره‌های قدیمی) |
+| **U1–U5، U8–U9** در `INCOMPLETE-ACTIONS` | U1 ✅ · U2/U3/U4/U5 در این چرخه · U8 tracked · U9 پذیرش کاربر |
+| **U34/U36** | ⬜ اختیاری (`INCOMPLETE-PHASE2-ACTIONS`) |
 | **U10** تم تاریک | خارج دامنه |
 | **فاز ۳** | آماده شروع |
 
 ---
 
-*گزارش بر اساس `git log` و اجرای تازه build/test/smoke.*
+*گزارش بر اساس `git log` و اجرای تازه build/test پس از U1 — به‌روزرسانی U37.*
