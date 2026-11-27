@@ -232,36 +232,70 @@ try {
     Start-Sleep -Milliseconds 800
     Capture-Window $loginHwnd (Join-Path $OutDir '01-login.png')
 
-    # U14: تایپ رمز و کلیک ورود با UIA (تلاش) یا SendKeys
+    # U14: ورود با UIA — یافتن فیلدها با AutomationId و Invoke
     try {
-        [CapWin]::SetForegroundWindow($loginHwnd) | Out-Null
-        Start-Sleep -Milliseconds 300
-        # تب تا فیلد رمز: معمولاً Username اول است → Tab → رمز
-        [System.Windows.Forms.SendKeys]::SendWait("{TAB}")
-        Start-Sleep -Milliseconds 200
-        [System.Windows.Forms.SendKeys]::SendWait("RadOne@1405")
-        Start-Sleep -Milliseconds 300
-        [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
-        Log 'login via SendKeys'
-    } catch { Log "SendKeys failed: $($_.Exception.Message)" }
+        $root = [System.Windows.Automation.AutomationElement]::RootElement
+        $pcond = New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::ProcessIdProperty, $pid2)
+        $winEl = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $pcond)
+        if (-not $winEl) { throw 'login AutomationElement not found' }
+
+        $userEl = Find-Element $winEl 'UsernameBox'
+        $passEl = Find-Element $winEl 'PasswordBox'
+        $btnEl  = Find-Element $winEl 'LoginButton'
+        Log "uia: user=$([bool]$userEl) pass=$([bool]$passEl) btn=$([bool]$btnEl)"
+
+        if ($userEl -and $passEl -and $btnEl) {
+            $vp = $null
+            if ($userEl.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$vp)) {
+                $vp.SetValue('admin'); Log 'username set'
+            }
+            if ($passEl.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$vp)) {
+                $vp.SetValue('RadOne@1405'); Log 'password set'
+            }
+            Start-Sleep -Milliseconds 300
+            if ($btnEl.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$vp)) {
+                $vp.Invoke(); Log 'login invoked'
+            } else {
+                throw 'LoginButton not invokable'
+            }
+        } else {
+            throw 'login elements not found'
+        }
+    } catch { Log "UIA login failed: $($_.Exception.Message)"; throw }
 
     # ۲) ابتدا پنجره اصلی، سپس ویزارد اولین اجرا (کمی بعد از نمایش main می‌آید)
-    $main = Wait-Window $pid2 '*رادوان*' 30
-    if (-not $main) {
-        # fallback: بررسی MainWindowTitle
-        $ok = $false
-        $dl2 = (Get-Date).AddSeconds(15)
-        while ((Get-Date) -lt $dl2 -and -not $ok) {
-            try {
-                $pr = Get-Process -Id $pid2 -ErrorAction Stop
-                if ($pr.MainWindowTitle -like '*رادوان*' -and $pr.MainWindowTitle -notlike '*ورود*') { $ok = $true }
-            } catch {}
-            if (-not $ok) { Start-Sleep -Milliseconds 400 }
-        }
-        if (-not $ok) { throw 'main window not found' }
-        Log 'main window ready (via title)'
-    } else {
-        Log 'main window ready'
+    # U14: تشخیص main با کد کاراکتر (و + ر + ا + د + و + ا + ن) و بدون ورود
+    $okMain = $false
+    $dl2 = (Get-Date).AddSeconds(25)
+    while ((Get-Date) -lt $dl2 -and -not $okMain) {
+        try {
+            $pr = Get-Process -Id $pid2 -ErrorAction Stop
+            $t = $pr.MainWindowTitle
+            $hasRadOne = $t.Contains([string][char]0x0631 + [char]0x0627 + [char]0x062F + [char]0x0648 + [char]0x0627 + [char]0x0646)
+            $hasLogin = $t.Contains([string][char]0x0648 + [char]0x0631 + [char]0x0648 + [char]0x062F)
+            Log "main-wait: title='$t' rad=$hasRadOne login=$hasLogin"
+            if ($hasRadOne -and -not $hasLogin) { $okMain = $true }
+        } catch { Log "main-wait err: $($_.Exception.Message)" }
+        if (-not $okMain) { Start-Sleep -Milliseconds 500 }
+    }
+    if (-not $okMain) { throw 'main window not found' }
+    Log 'main window ready (char-code match)'
+    # hwnd اصلی از پروسه (fallback ممکن است $main UIA نداشته باشد)
+    $mainHwnd = [IntPtr]::Zero
+    try {
+        $prM = Get-Process -Id $pid2 -ErrorAction Stop
+        $mainHwnd = [IntPtr]$prM.MainWindowHandle
+    } catch {}
+    # بازسازی UIA element برای main (چون $main در مسیر fallback null است)
+    if ($null -eq $main) {
+        try {
+            $root2 = [System.Windows.Automation.AutomationElement]::RootElement
+            $hc = New-Object System.Windows.Automation.PropertyCondition(
+                [System.Windows.Automation.AutomationElement]::NativeWindowHandleProperty, [int]$mainHwnd)
+            $main = $root2.FindFirst([System.Windows.Automation.TreeScope]::Children, $hc)
+            Log "main UIA rebuilt=$([bool]$main)"
+        } catch { Log "rebuild main failed: $($_.Exception.Message)" }
     }
     Start-Sleep -Milliseconds 1000
 
@@ -320,7 +354,8 @@ try {
         @('NavSettings',    '18-settings'),
         @('NavHelp',        '19-help')
     )
-    $mh = [IntPtr]$main.Current.NativeWindowHandle
+$mh = if ($main -ne $null) { [IntPtr]$main.Current.NativeWindowHandle } elseif ($mainHwnd -ne [IntPtr]::Zero) { $mainHwnd } else { [IntPtr]::Zero }
+    if ($mh -eq [IntPtr]::Zero) { throw 'main hwnd unavailable' }
     foreach ($pg in $pages) {
         $id = $pg[0]; $file = $pg[1]
         try {

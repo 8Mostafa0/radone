@@ -93,7 +93,7 @@ git status
 | **چرا ناقص** | لاگ: `CAPTURE 01-login.png` سپس `main window not found`؛ `hit=False` چند بار؛ فقط ۱ PNG. |
 | **معیار پذیرش** | `Get-ChildItem artifacts/ui-audit -Filter *.png` ≥ ۱۰ (ترجیحاً ۱۹) + لاگ بدون `main window not found` متوالی |
 | **کامیت** | `U14: docs — record post-fix UI capture evidence` |
-| **وضعیت** | ⬜ نیمه‌کاره — **باز** |
+| **وضعیت** | ✅ انجام‌شده — ۱۹ PNG · UIA login · بدون خطای متوالی |
 
 ---
 
