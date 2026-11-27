@@ -66,9 +66,13 @@
         <Border Grid.Row="2" Style="{StaticResource Card}">
             <DockPanel>
                 <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
-                    <TextBlock x:Name="FlowTitle" Text="جزئیات گردش — سندی انتخاب نشده"
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" x:Name="FlowTitle" Text="جزئیات گردش — سندی انتخاب نشده"
                                Style="{StaticResource Text.Section}" />
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
                         <Button x:Name="ApproveBtn" Content="تأیید" Style="{StaticResource Button.Primary}"
                                 Click="Approve_Click" Margin="0,0,8,0" IsEnabled="False" />
                         <Button x:Name="RejectBtn" Content="رد" Style="{StaticResource Button.Ghost}"

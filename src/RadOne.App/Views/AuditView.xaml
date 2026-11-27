@@ -51,8 +51,6 @@
 
         <Grid Grid.Row="3" Margin="0,16,0,0">
             <TextBlock x:Name="StatusText" Style="{StaticResource Text.Caption}" />
-            <Button Content="جزئیات JSON" Style="{StaticResource Button.Ghost}"
-                    HorizontalAlignment="Left" Click="Detail_Click" />
         </Grid>
     </Grid>
 </UserControl>
