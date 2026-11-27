@@ -120,27 +120,44 @@ public partial class FiscalYearsView : UserControl
     {
         if (_selected is null)
         {
-            MessageBox.Show("اول سال بسته‌ای را انتخاب کنید.", "بازگشایی");
+            StatusText.Text = "اول سال بسته‌ای را انتخاب کنید.";
             return;
         }
         _vm.Selected = _selected;
         await _vm.BeginReopenCommand.ExecuteAsync(null);
         StatusText.Text = _vm.StatusText;
         await ReloadAsync();
+        // U1: بدون MessageBox لیست گام‌ها — فقط نوار وضعیت + چک‌لیست زنده
+        if (_vm.StatusText.Contains("نشست بازگشایی", StringComparison.Ordinal))
+            UpdateReopenChecklist(sessionActive: true, step1: true, step2: true, step3: false);
     }
 
     private async void EndReopen_Click(object sender, RoutedEventArgs e)
     {
         await _vm.EndReopenCommand.ExecuteAsync(null);
-        StatusText.Text = _vm.StatusText;
-        UpdateReopenChecklist(sessionActive: false);
+        var success = _vm.StatusText.Contains("پایان", StringComparison.Ordinal);
+        if (success)
+        {
+            // U1: تیک گام‌های ۴ و ۵ پیش از مخفی‌سازی تا کاربر آن‌ها را ببیند
+            UpdateReopenChecklist(sessionActive: true, step1: true, step2: true, step3: true, step4: true, step5: true);
+            StatusText.Text = "گام ۴–۵ انجام شد — بازگشایی پایان یافت.";
+            await Task.Delay(700);
+            UpdateReopenChecklist(sessionActive: false);
+        }
+        else
+        {
+            StatusText.Text = _vm.StatusText;
+            UpdateReopenChecklist(sessionActive: false);
+        }
         await ReloadAsync();
+        if (success)
+            StatusText.Text = "گام ۴–۵ انجام شد — بازگشایی پایان یافت.";
     }
 
     private async void MarkFixes_Click(object sender, RoutedEventArgs e)
     {
         UpdateReopenChecklist(sessionActive: true, step1: true, step2: true, step3: true);
-        StatusText.Text = "گام ۳ تأیید شد — حالا «پایان بازگشایی» را بزنید.";
+        StatusText.Text = "گام ۳ تأیید شد — حالا «پایان بازگشایی» را بزنید (گام ۴–۵).";
         await Task.CompletedTask;
     }
 
