@@ -43,5 +43,33 @@ public partial class CashFlowView : UserControl
             $"ورودی: {PersianFormat.Number(r.TotalInflow)} | خروجی: {PersianFormat.Number(r.TotalOutflow)} | خالص: {PersianFormat.Number(r.NetCashFlow)}";
     }
 
+    private async void ExportPdf_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (_session.Company is null || _session.ActiveFiscalYear is null) return;
+            var filter = new ReportFilter(
+                _session.Company.Id,
+                _session.ActiveFiscalYear.Id,
+                string.IsNullOrWhiteSpace(FromBox.Text) ? null : FromBox.Text.Trim(),
+                string.IsNullOrWhiteSpace(ToBox.Text) ? null : ToBox.Text.Trim());
+            var r = await _reports.CashFlowAsync(filter);
+            var bytes = Infrastructure.Services.PdfExporter.CashFlow(r);
+            var dlg = new Microsoft.Win32.SaveFileDialog
+            {
+                Filter = "PDF|*.pdf",
+                FileName = $"cashflow-{DateTime.Now:yyyyMMdd-HHmmss}.pdf"
+            };
+            if (dlg.ShowDialog() != true) return;
+            System.IO.File.WriteAllBytes(dlg.FileName, bytes);
+            SummaryLeft.Text = "PDF ذخیره شد.";
+        }
+        catch (Exception ex)
+        {
+            SummaryLeft.Text = ErrorTranslator.ToFarsi(ex);
+        }
+    }
+
+
     private async void Run_Click(object sender, RoutedEventArgs e) => await RunAsync();
 }

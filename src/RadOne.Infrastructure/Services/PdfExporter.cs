@@ -211,6 +211,57 @@ public static class PdfExporter
         return doc.GeneratePdf();
     }
 
+    public static byte[] CashFlow(CashFlowReport r)
+    {
+        var doc = Document.Create(container =>
+        {
+            container.Page(page =>
+            {
+                page.Size(PageSizes.A5.Landscape());
+                page.Margin(16);
+                page.DefaultTextStyle(t => t.FontSize(9));
+
+                page.Header().Text($"جریان وجوه — {r.FiscalYearLabel} — {r.FromDate} تا {r.ToDate}")
+                    .SemiBold().FontSize(11);
+
+                page.Content().Row(row =>
+                {
+                    row.RelativeItem().Column(col =>
+                    {
+                        col.Item().Text("ورودی‌ها").SemiBold();
+                        foreach (var x in r.Inflows)
+                            col.Item().Row(rr =>
+                            {
+                                rr.RelativeItem().Text($"{x.AccountCode} {x.AccountName}");
+                                rr.ConstantItem(80).AlignRight().Text(x.Inflow.ToString("N0"));
+                            });
+                    });
+
+                    row.ConstantItem(16);
+
+                    row.RelativeItem().Column(col =>
+                    {
+                        col.Item().Text("خروجی‌ها").SemiBold();
+                        foreach (var x in r.Outflows)
+                            col.Item().Row(rr =>
+                            {
+                                rr.RelativeItem().Text($"{x.AccountCode} {x.AccountName}");
+                                rr.ConstantItem(80).AlignRight().Text(x.Outflow.ToString("N0"));
+                            });
+                    });
+                });
+
+                page.Footer().AlignCenter().Text(t =>
+                {
+                    t.Span("خالص: ");
+                    t.Span(r.NetCashFlow.ToString("N0")).SemiBold();
+                });
+            });
+        });
+        return doc.GeneratePdf();
+    }
+
+
 
     public static byte[] Voucher(VoucherDto v)
     {

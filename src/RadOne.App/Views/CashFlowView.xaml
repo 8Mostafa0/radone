@@ -16,8 +16,14 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Column="0" Text="صورت جریان وجوه" Style="{StaticResource PageHeader.Title}" />
-            <Button Grid.Column="1" Content="اجرای گزارش" Style="{StaticResource Button.Primary}"
-                    Click="Run_Click" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="خروجی PDF" Style="{StaticResource Button.Ghost}"
+                        Click="ExportPdf_Click" Margin="0,0,8,0" />
+                <Button Content="اجرای گزارش" Style="{StaticResource Button.Primary}"
+                        Click="Run_Click" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="خروجی PDF" Style="{StaticResource Button.Ghost}"
+                    Click="ExportPdf_Click" Margin="8,0,0,0" />
         </Grid>
 
         <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,12" Padding="12">
