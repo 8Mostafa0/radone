@@ -39,9 +39,10 @@
 `H7=15b69b4` · `I6=a39ab15` · `M8=044b4f1` · `M9=eced592` · `P2-4=7344611` · `I3` و `P3` ✅
 
 ### R4 — هم‌ترازی گزارش‌ها
-- `PROJECT-PROGRESS-REPORT`: «F در حال اجرا» → **A–F + FOLLOWUP R1–R3 کامل**
+- `PROJECT-PROGRESS-REPORT`: «F در حال اجرا» → **A–F + FOLLOWUP R1–R5 و R6c کامل**
 - `ACTIONS-RESULT-REPORT`: بخش ۷ FOLLOWUP اضافه شد
 - ادعاها با شاهد build/test تازه هم‌تراز شد
+- (U4 بعدی: همین عبارت در سرصفحه‌ها نهایی شد)
 
 ### R5 — پذیرش §8
 

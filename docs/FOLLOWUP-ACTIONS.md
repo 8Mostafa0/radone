@@ -187,7 +187,7 @@ $env:MSBUILDDISABLENODEREUSE='1'
 |------|----|-----|----------------|-------|
 | R6a | نقش دقیق‌تر از `IsSystemAdmin` (اتصال نقش/شرکت در `SessionContext`) | M16 فعلاً فقط مدیر سیستم/غیرمدیر خشن است | `feat(ui): richer role model for nav filter` | ⬜ باز |
 | R6b | مهاجرت VM بعدی (`FiscalYearsView`) | ادامه P3 معماری | `refactor(ui): migrate FiscalYearsView to ViewModel` | ⬜ باز |
-| R6c | بازساخت artifacts پس از R1/R2 (اگر exe در بسته قدیمی است) | تحویل باید شامل آخرین fix باشد | `chore: refresh release package after R1-R2` | ⬜ باز |
+| R6c | بازساخت artifacts پس از R1/R2 (اگر exe در بسته قدیمی است) | تحویل باید شامل آخرین fix باشد | `chore: refresh release package after R1-R2` | ✅ `5d3df89` |
 | R6d | مرور/رد یا کامیت `docs/UI-UX-RENDER-AUDIT.md` | الان untracked «بیگانه» است | `docs: …` یا حذف صریح با اجازه | ⬜ باز |
 | R6e | تم تاریک (I2) | **خارج از دامنه** — دست نزنید مگر درخواست جدید | — | خارج دامنه |
 

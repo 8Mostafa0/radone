@@ -1,7 +1,7 @@
 # گزارش جامع پیشرفت پروژه رادوان
 
 **تاریخ:** آبان ۱۴۰۵ / نوامبر ۲۰۲۶  
-**وضعیت:** فاز ۱ + فاز ۲ + REQUIRED-ACTIONS (A–F) + FOLLOWUP (R1–R3) کامل — مراجع: `docs/FOLLOWUP-ACTIONS.md` · `docs/ACTIONS-RESULT-REPORT.md`  
+**وضعیت:** فاز ۱ + فاز ۲ + REQUIRED-ACTIONS (A–F) + FOLLOWUP (R1–R5 و R6c؛ R6a/b/d باز) کامل — مراجع: `docs/FOLLOWUP-ACTIONS.md` · `docs/ACTIONS-RESULT-REPORT.md` · `docs/INCOMPLETE-ACTIONS.md` · `docs/INCOMPLETE-PHASE2-ACTIONS.md`  
 **نام موقت:** رادوان (RadOne)  
 **پشته:** C# · WPF (MVVM) · PostgreSQL · .NET 9
 
@@ -215,7 +215,7 @@ RadOne/
 | مهاجرت بقیه Viewها به MVVM | مداوم | فقط `VoucherEditViewModel` |
 | I6 شبکه ۸px | پایین‌اولویت | — |
 
-| FOLLOWUP R1–R3 | ✅ | CS1998 صفر · چک‌لیست صادقانه · جدول‌ها هم‌تراز |
+| FOLLOWUP R1–R5 و R6c | ✅ | CS1998 صفر · چک‌لیست صادقانه · جدول‌ها هم‌تراز · R4/R5 · `5d3df89` |
 | چک‌لیست زنده بازگشایی | جزئی | دکمه پایان وصل است؛ UI زنده ۵ گام ساده |
 | K1 (NuGet env) | مستند | با VS MSBuild کار می‌کند؛ در پیوست گزارش ممیزی راه‌حل هست |
 | PostgreSQL در محیط توسعه | ✅ نصب | نصب و راه‌اندازی شد |
