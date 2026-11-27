@@ -13,6 +13,7 @@ public class RadOneDbContext : DbContext
 
     public DbSet<Company> Companies => Set<Company>();
     public DbSet<User> Users => Set<User>();
+    public DbSet<UserCompanyRole> UserCompanyRoles => Set<UserCompanyRole>();
     public DbSet<FiscalYear> FiscalYears => Set<FiscalYear>();
     public DbSet<FiscalYearEvent> FiscalYearEvents => Set<FiscalYearEvent>();
     public DbSet<NumberingRule> NumberingRules => Set<NumberingRule>();

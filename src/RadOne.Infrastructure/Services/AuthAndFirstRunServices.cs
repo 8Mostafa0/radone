@@ -43,7 +43,18 @@ public sealed class AuthService : IAuthService
             user.Id, user.Username, null,
             after: new { Success = true });
 
-        return new UserSessionDto(user.Id, user.Username, user.DisplayName, user.IsSystemAdmin);
+        // بارگذاری نقش کاربر (user_company_roles) — اول سراسری، سپس شرکت جاری
+        string? roleCode = user.IsSystemAdmin ? "SYSTEM_ADMIN" : null;
+        if (roleCode is null)
+        {
+            var role = await _db.UserCompanyRoles.AsNoTracking()
+                .Where(r => r.UserId == user.Id && r.CompanyId == null)
+                .OrderByDescending(r => r.Id)
+                .FirstOrDefaultAsync(ct);
+            roleCode = role?.RoleCode;
+        }
+
+        return new UserSessionDto(user.Id, user.Username, user.DisplayName, user.IsSystemAdmin, roleCode);
     }
 }
 

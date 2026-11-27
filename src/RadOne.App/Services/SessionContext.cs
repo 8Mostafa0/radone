@@ -40,7 +40,12 @@ public sealed class SessionContext
     }
 
     public long? UserId => User?.UserId;
-    public bool IsManager => User?.IsSystemAdmin == true;
+    public bool IsManager => User?.IsSystemAdmin == true ||
+        User?.RoleCode is "SYSTEM_ADMIN" or "COMPANY_MANAGER";
+
+    public bool IsAccountant => IsManager || User?.RoleCode is "ACCOUNTANT";
+
+    public string? RoleCode => User?.RoleCode ?? (User?.IsSystemAdmin == true ? "SYSTEM_ADMIN" : null);
 
     private void RaiseChanged() => Changed?.Invoke(this, EventArgs.Empty);
 }

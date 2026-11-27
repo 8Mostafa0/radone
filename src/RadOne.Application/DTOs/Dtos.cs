@@ -74,7 +74,8 @@ public record UserSessionDto(
     long UserId,
     string Username,
     string DisplayName,
-    bool IsSystemAdmin);
+    bool IsSystemAdmin,
+    string? RoleCode = null);
 
 public record FirstRunStatus(
     bool NeedsCompany,

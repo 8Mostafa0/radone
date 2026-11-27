@@ -169,7 +169,11 @@ public partial class MainWindow : Window
     {
         if (_session.User is null) return;
 
-        var fullAccess = _session.User.IsSystemAdmin;
+        // نقش واقعی از user_company_roles (در Session) + fallback ادمین
+        var role = _session.RoleCode;
+        var fullAccess = _session.User.IsSystemAdmin || role is "SYSTEM_ADMIN" or "COMPANY_MANAGER";
+        var canEntry = fullAccess || role is "ACCOUNTANT" or "ENTRY_USER";
+        var canViewOnly = !canEntry;
 
         // مخفی‌سازی آیتم‌های مدیریتی برای غیرمدیر
         NavCompanies.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
@@ -179,6 +183,10 @@ public partial class MainWindow : Window
         NavBackup.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
         NavImport.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
         NavSettings.Visibility = fullAccess ? Visibility.Visible : Visibility.Collapsed;
+        // مشاهده‌گر: ثبت سند/تأیید/موجودی مخفی
+        NavNewVoucher.Visibility = canEntry ? Visibility.Visible : Visibility.Collapsed;
+        NavApproval.Visibility = canEntry ? Visibility.Visible : Visibility.Collapsed;
+        NavInventory.Visibility = canEntry || fullAccess ? Visibility.Visible : Visibility.Collapsed;
     }
 
 
