@@ -109,7 +109,7 @@ git status
 | **چرا** | Style در `Controls.xaml` تعریف شده ولی **صفر مصرف** → U18/فاز۲ فقط «ساخت resource» بدون کاربرد. |
 | **معیار پذیرش** | `rg 'StaticResource PageHeader' src/RadOne.App` ≥ ۲ hit در Views |
 | **کامیت** | `U24: style — apply PageHeader to cash flow and list page headers` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ انجام‌شده — ۴ View |
 
 ---
 
@@ -248,7 +248,7 @@ git status
 - [x] **U23** + commit + بیلد بدون CS0169  
 - [x] **U26** + commit  
 - [x] **U25** + commit  
-- [ ] **U24** + commit  
+- [x] **U24** + commit  
 - [ ] **U31** + commit  
 - [ ] U27–U30، U32 در صورت اولویت  
 - [ ] تست‌ها پس از تغییر کدی  
