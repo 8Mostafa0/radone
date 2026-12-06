@@ -117,7 +117,7 @@ Release:      exe+zip 2026-11-27 ~21:27 · Smoke OK
 
 ---
 
-## ۸. پیوست — لیست StringFormat=N0 در XAML (U51)
+## ۸. پیوست — لیست StringFormat=N0 در XAML (U51 ✅ مستند)
 
 | فایل | ردیف‌ها |
 |------|---------|
