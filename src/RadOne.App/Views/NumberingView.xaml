@@ -6,7 +6,7 @@
         <Border Style="{StaticResource Card}">
             <StackPanel>
                 <Grid>
-                    <TextBlock Text="الگوی شماره‌گذاری اسناد" Style="{StaticResource Text.Title}" />
+                    <TextBlock Text="الگوی شماره‌گذاری اسناد" Style="{StaticResource PageHeader.Title}" />
                     <Border x:Name="LockBadge"
                             HorizontalAlignment="Left"
                             Background="{StaticResource Brush.Warning}"

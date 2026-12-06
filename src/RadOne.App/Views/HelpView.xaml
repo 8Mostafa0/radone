@@ -12,7 +12,7 @@
         <!-- فهرست موضوعات -->
         <Border Grid.Column="0" Style="{StaticResource Card}">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Top" Text="راهنما" Style="{StaticResource Text.Section}" Margin="0,0,0,12" />
+                <TextBlock DockPanel.Dock="Top" Text="راهنما" Style="{StaticResource PageHeader.Title}" Margin="0,0,0,12" />
                 <ListBox x:Name="TopicsList" BorderThickness="0"
                          FontFamily="{StaticResource Font.Persian}" FontSize="13"
                          SelectionChanged="Topic_Selected">

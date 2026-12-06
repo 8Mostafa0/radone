@@ -5,7 +5,7 @@
     <Grid MaxWidth="640" HorizontalAlignment="Right">
         <Border Style="{StaticResource Card}">
             <StackPanel>
-                <TextBlock Text="پشتیبان‌گیری" Style="{StaticResource Text.Title}" Margin="0,0,0,8" />
+                <TextBlock Text="پشتیبان‌گیری" Style="{StaticResource PageHeader.Title}" Margin="0,0,0,8" />
                 <TextBlock Text="خروجی کامل دیتابیس به صورت فایل SQL. بازیابی جایگزین همه داده‌های فعلی می‌شود."
                            Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Margin="0,0,0,16" />
 

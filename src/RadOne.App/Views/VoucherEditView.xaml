@@ -11,8 +11,8 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="0,0,0,12">
-            <TextBlock x:Name="TitleText" Text="{Binding Title}" Style="{StaticResource Text.Title}" />
+        <Grid Grid.Row="0" Style="{StaticResource PageHeader}" Margin="0,0,0,12">
+            <TextBlock x:Name="TitleText" Text="{Binding Title}" Style="{StaticResource PageHeader.Title}" />
             <Border x:Name="StateBadge" HorizontalAlignment="Left"
                     Background="{StaticResource Brush.Accent}" CornerRadius="10"
                     Padding="12,4" VerticalAlignment="Center">

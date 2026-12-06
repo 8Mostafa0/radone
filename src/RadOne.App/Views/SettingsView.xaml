@@ -5,7 +5,9 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel MaxWidth="560" HorizontalAlignment="Right">
 
-            <TextBlock Text="تنظیمات" Style="{StaticResource Text.Title}" Margin="0,0,0,16" />
+            <Grid Style="{StaticResource PageHeader}" Margin="0,0,0,16">
+                <TextBlock Text="تنظیمات" Style="{StaticResource PageHeader.Title}" />
+            </Grid>
 
             <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
