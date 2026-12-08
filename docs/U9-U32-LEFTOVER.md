@@ -102,7 +102,7 @@ git status
 | **چرا** | U41 تا ۱۳ فایل رفت؛ صفحات باقی‌مانده ممکن است هنوز هدر دستی داشته باشند. |
 | **معیار پذیرش** | `rg StaticResource PageHeader Views` ≥ ۱۶ فایل یا فهرست صریح «غیرقابل اعمال» |
 | **کامیت** | `U45: style — PageHeader for backup numbering help settings voucher pages` |
-| **وضعیت** | ⬜ باز (بررسی + در صورت نیاز) |
+| **وضعیت** | ✅ `57df8fd` — ۱۹ فایل با PageHeader (Backup/Numbering/Help/Settings/VoucherEdit/VoucherDetail هم اضافه شد) |
 
 ---
 
@@ -115,7 +115,7 @@ git status
 | **چرا** | `results/retest/final/clean` قدیمی FAIL/PARTIAL دارند در حالی که SSOT می‌گوید PASS — خطر سوءتفاهم تحویل. |
 | **معیار پذیرش** | خواننده فوری می‌فهمد منبع فعلی `docs/U9-CLEAN-RESULTS.md` است |
 | **کامیت** | `U46: docs — archive superseded U9 acceptance logs` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ بنر «تاریخی/بازنشسته» + `README.md` در `artifacts/u9-u32-accept/` · در `1fcf398` |
 
 ---
 
@@ -128,7 +128,7 @@ git status
 | **چرا** | U38 متن را به‌روز کرد ولی **markdown خراب** ماند. |
 | **معیار پذیرش** | `rg "\\*\\*\\*\\*" docs/RENDER-FIX-RESULT-REPORT.md` صفر |
 | **کامیت** | `U47: docs — fix broken bold marker in render-fix result header` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ `15087eb` |
 
 ---
 
@@ -168,13 +168,13 @@ git status
 
 ## ۴. چک‌لیست پایان (اجراکننده)
 
-- [ ] **U47** + commit  
-- [ ] **U46** + commit  
-- [ ] **U45** بررسی + در صورت نیاز commit  
+- [x] **U47** + commit `15087eb`  
+- [x] **U46** + commit `1fcf398`  
+- [x] **U45** + commit `57df8fd`  
 - [ ] **U34** در صورت الزام  
 - [ ] **U48** توسط کاربر در صورت تحویل رسمی  
-- [ ] build + tests پس از تغییر کدی  
-- [ ] `git log` با **U\<n\>** · `git status` تمیز  
+- [x] build + tests پس از تغییر کدی (71+15)  
+- [x] `git log` با **U\<n\>** · `git status` تمیز  
 
 ---
 

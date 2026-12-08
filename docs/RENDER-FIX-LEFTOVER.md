@@ -82,7 +82,7 @@ git status
 | **چرا** | سند از درون ناسازگار است؛ §1 با §3/§4/§5/§6 می‌جنگد. |
 | **معیار پذیرش** | خواندن کل فایل بدون تناقض «باز/کامل» برای U14–U20 |
 | **کامیت** | `U49: docs — reconcile render-fix result sections 3-6 with actual U14-U20 evidence` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ `5f3c7a3` |
 
 ---
 
@@ -95,7 +95,7 @@ git status
 | **چرا** | `git status` فقط staged است و commit نشده — کار نیمه. |
 | **معیار پذیرش** | `git status` تمیز |
 | **کامیت** | `U50: docs — commit staged U9 acceptance result logs` |
-| **وضعیت** | ⬜ باز |
+| **وضعیت** | ✅ در `1fcf398` (همراه گزارش leftover — فایل‌ها commit شدند) |
 
 ---
 
@@ -104,8 +104,8 @@ git status
 | | |
 |--|--|
 | **شماره** | **U45** |
-| **وضعیت** | ⬜ باز — Backup/Numbering/Help/Settings/VoucherEdit/VoucherDetail (در `U9-U32-LEFTOVER`) |
-| **ارتباط با U18** | U18 در RENDER-FIX 🟡 است؛ تکمیل U18 = تکمیل U45 |
+| **وضعیت** | ✅ `57df8fd` — Backup/Numbering/Help/Settings/VoucherEdit/VoucherDetail اضافه شد · ۱۹ فایل |
+| **ارتباط با U18** | U18 = تکمیل با U45 ✅ |
 
 ---
 
@@ -114,7 +114,7 @@ git status
 | | |
 |--|--|
 | **شماره** | **U46** |
-| **وضعیت** | ⬜ باز — `results.md`/`retest`/`final` قدیمی کنار SSOT (مرتبط با staged شدن همان فایل‌ها در U50) |
+| **وضعیت** | ✅ بنر + README در `artifacts/u9-u32-accept/` · `1fcf398` |
 
 ---
 
@@ -144,7 +144,7 @@ git status
 | **چه باید شود** | یا مستند صریح در RENDER-FIX که **«~۹ بایندینگ XAML با N0 مجاز/باز است»** (با لیست فایل‌ها)، یا تبدیل به helper/کالچر. |
 | **چرا** | U11 فقط `*.cs` را صفر کرد؛ XAML هنوز لاتین («مجاز» گفته ولی **باز** است). |
 | **کامیت** | `U51: docs — inventory remaining XAML N0 bindings` یا `U51: fix — Persian format remaining XAML money bindings` |
-| **وضعیت** | ⬜ باز (مستند یا اجرا) |
+| **وضعیت** | ✅ `70030c9` — لیست ~۹ بایندینگ در §8 گزارش RENDER-FIX مستند (مجاز در DataGrid) |
 
 ---
 
@@ -173,25 +173,23 @@ git status
 
 ## ۴. چک‌لیست پایان (اجراکننده)
 
-- [ ] **U49** + commit  
-- [ ] **U50** + commit  
-- [ ] **U46** + commit  
-- [ ] **U45** در صورت نیاز + commit  
-- [ ] **U51** مستند یا اجرا + commit  
-- [ ] **U34** / **U48** در صورت الزام  
-- [ ] به‌روز `U9-U32-LEFTOVER.md` (تیک U47)  
-- [ ] build + tests پس از تغییر کدی  
-- [ ] `git log` با **U\<n\>** · `git status` تمیز  
+- [x] **U49** + commit `5f3c7a3`  
+- [x] **U50** + commit `1fcf398`  
+- [x] **U46** + commit `1fcf398`  
+- [x] **U45** + commit `57df8fd`  
+- [x] **U51** مستند + commit `70030c9`  
+- [ ] **U34** اختیاری / **U48** پذیرش انسانی  
+- [x] به‌روز `U9-U32-LEFTOVER.md` (تیک U47/U45/U46)  
+- [x] build + tests پس از تغییر کدی (71+15)  
+- [x] `git log` با **U\<n\>** · `git status` تمیز  
 
 ---
 
 ## ۵. پیام به اجراکننده
 
-> **ادعای §1 گزارش RENDER-FIX بیشتر درست است؛ اما خود سند (§3–§6) ناسازگار و کهنه است.**  
-> **از U49 (هم‌ترازی سند) → U50 (staged) → U46 → U45 شروع کنید.**  
-> U47 قبلاً انجام شده (`15087eb`) — دوباره کار نکنید.  
-> بعد از هر U: معیار → `git commit` با پیام همان شماره → ✅ و sha در همین سند.  
-> گزارش‌دهنده اجرا و کامیت نمی‌زند.
+> **U49–U51 و U45/U46/U47 انجام شد.**  
+> باقی: **U34** اختیاری · **U48** پذیرش انسانی · **U10** خارج دامنه.  
+> گزارش نتیجه: `docs/RENDER-FIX-LEFTOVER-RESULT.md`
 
 ---
 
